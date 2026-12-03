@@ -1,0 +1,177 @@
+/* Every menu takes the layout-studio editor's colours (owner 2026-10-30: "apply the same styling across all
+   menus, like the editor"; "if I'm tired of peach I won't need 1m tokens").
+   ONLY the --zd-ed-* names are used here. They come from layout-studio/app-layout.json ("Send to app"):
+   appLayout.ts editorColourVars sets them on the page. A new accent, background, bar colour or light/dark
+   theme in the editor restyles every menu with no code change. No file (or ?applayout=0) = old look.
+   The menus' own rules already read the shared colour names below (menu-tokens.css), so this file points
+   those names at the editor colours inside the menus only (the drawing area is left alone), then adds the
+   concept look (approved-menu-concepts.zip): rows in their own rounded box with a thin edge, picked
+   choices filled with the accent. Spacing still comes from menu-tokens.css / menu-frame.css. */
+
+/* ---------- Which boxes are menus ---------- */
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel, .zd-dialog, .paperrocket-color-studio, .zd-views, .zd-qopacity-pop, .zd-shots, .zd-mselect-list, .zd-radial-pop, .zd-testtools-menu) {
+  /* shared menu names (menu-tokens.css) */
+  --zd-m-surface: var(--zd-ed-bg);
+  --zd-m-surface-2: var(--zd-ed-surface);
+  --zd-m-line: var(--zd-ed-line);
+  --zd-m-ink: var(--zd-ed-fg);
+  --zd-m-muted: var(--zd-ed-muted);
+  --zd-m-accent: var(--zd-ed-accent);
+  --zd-m-accent-soft: color-mix(in srgb, var(--zd-ed-accent) 22%, var(--zd-ed-surface));
+  --zd-m-on-accent: var(--zd-ed-on-accent);
+  --zd-m-halo: transparent;
+  --zd-m-switch-off: var(--zd-ed-surface);
+  --zd-m-switch-on: var(--zd-ed-accent);
+  --zd-m-knob-off: var(--zd-ed-muted);
+  --zd-m-knob-on: var(--zd-ed-on-accent);
+  /* the Quiet layout's names */
+  --zd-q-surface: var(--zd-ed-bg);
+  --zd-q-surface-2: var(--zd-ed-surface);
+  --zd-q-line: var(--zd-ed-line);
+  --zd-q-ink: var(--zd-ed-fg);
+  --zd-q-muted: var(--zd-ed-muted);
+  --zd-q-accent: var(--zd-ed-accent);
+  --zd-q-accent-soft: color-mix(in srgb, var(--zd-ed-accent) 22%, var(--zd-ed-surface));
+  --zd-q-on-accent: var(--zd-ed-on-accent);
+  --zd-q-halo: transparent;
+  /* older names some dialogs read */
+  --zd-surface: var(--zd-ed-bg);
+  --zd-inset: var(--zd-ed-surface);
+  --zd-text: var(--zd-ed-fg);
+  --zd-text-2: var(--zd-ed-muted);
+  --zd-selected: color-mix(in srgb, var(--zd-ed-accent) 22%, var(--zd-ed-surface));
+  --zd-selected-text: var(--zd-ed-fg);
+  --zd-line: var(--zd-ed-line);
+  --zd-divider: var(--zd-ed-line);
+  --zd-hover: color-mix(in srgb, var(--zd-ed-fg) 7%, transparent);
+  --zd-pop: var(--zd-ed-bg);
+  --zd-pop-line: var(--zd-ed-line);
+  --zd-pop-field: var(--zd-ed-surface);
+  --zd-pick-bg: var(--zd-ed-accent);
+  --zd-pick-ring: var(--zd-ed-accent);
+  --zd-accent: var(--zd-ed-accent);
+  --zd-ic-base: var(--zd-ed-fg);
+  background-color: var(--zd-ed-bg) !important;
+  color: var(--zd-ed-fg);
+  border-color: var(--zd-ed-line) !important;
+  accent-color: var(--zd-ed-accent);
+}
+/* Title bars and bodies have their own fill in some files; they show the menu colour. */
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel-head, .zd-dialog-header, .zd-cs-head, .zd-views-head, .zd-panel-body, .zd-dialog-body, .zd-cs-body) {
+  background-color: transparent !important;
+  color: var(--zd-ed-fg);
+}
+
+/* ---------- Rows: each in its own rounded box with a thin edge (concept) ---------- */
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel, .zd-dialog, .paperrocket-color-studio) :is(.zd-row, .zd-dialog-row, .zd-link-row, .zd-switch-row, .zd-cm-pattern-open) {
+  background: color-mix(in srgb, var(--zd-ed-surface) 70%, var(--zd-ed-bg)) !important;
+  border: var(--zd-ed-row-edge, 1px) solid var(--zd-ed-line) !important;
+  border-radius: var(--zd-ed-row-r, 12px) !important;
+  color: var(--zd-ed-fg) !important;
+  box-shadow: none !important;
+}
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel, .zd-dialog, .paperrocket-color-studio) :is(.zd-row, .zd-dialog-row, .zd-link-row, .zd-cm-pattern-open):hover {
+  background: var(--zd-ed-surface) !important;
+}
+/* Second lines and section labels use the hint colour. */
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel, .zd-dialog, .paperrocket-color-studio) :is(.zd-row-sub, .zd-dialog-row-sub, .zd-panel-subtitle, .zd-group-label, .zd-section-title, .zd-dialog-section-title, .zd-dialog-note) {
+  color: var(--zd-ed-muted) !important;
+}
+
+/* ---------- Choice bars (tabs, segments): a sunk track, the picked one filled with the accent ---------- */
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel, .zd-dialog, .paperrocket-color-studio) :is(.zd-tabs, .zd-qtabs, .zd-cs-tabs, .zd-cm-segment, .zd-dialog-choices, .zd-seg, .seg) {
+  background: color-mix(in srgb, var(--zd-ed-surface) 70%, var(--zd-ed-bg)) !important;
+  border: var(--zd-ed-row-edge, 1px) solid var(--zd-ed-line) !important;
+  border-radius: var(--zd-ed-row-r, 12px) !important;
+  box-shadow: none !important;
+}
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel, .zd-dialog, .paperrocket-color-studio) :is(.zd-tabs, .zd-qtabs, .zd-cs-tabs, .zd-cm-segment, .zd-dialog-choices, .zd-seg, .seg) > button {
+  color: var(--zd-ed-fg) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+/* Picked: one rule for every way the menus mark it. */
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel, .zd-dialog, .paperrocket-color-studio) :is(.zd-tabs, .zd-qtabs, .zd-cs-tabs, .zd-cm-segment, .zd-dialog-choices, .zd-seg, .seg) > button:is([aria-selected='true'], [aria-pressed='true'], [aria-checked='true'], [data-active='true'], [data-on='true'], .zd-tab-on, .is-active, .active, .on, .selected) {
+  background: var(--zd-ed-accent) !important;
+  color: var(--zd-ed-on-accent) !important;
+}
+
+/* ---------- Tiles (Add shapes, Erase choices, brush tiles, transform buttons) ---------- */
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel, .zd-dialog) :is(.zd-shape-tile, .zd-transform-btn, .zd-brush-tile, .zd-model-tile) {
+  background: color-mix(in srgb, var(--zd-ed-surface) 70%, var(--zd-ed-bg)) !important;
+  border: var(--zd-ed-row-edge, 1px) solid var(--zd-ed-line) !important;
+  border-radius: var(--zd-ed-row-r, 12px) !important;
+  color: var(--zd-ed-fg) !important;
+  box-shadow: none !important;
+}
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel, .zd-dialog) :is(.zd-shape-tile, .zd-transform-btn, .zd-brush-tile, .zd-row, .zd-dialog-row):is([aria-selected='true'], [aria-pressed='true'], [aria-checked='true'], [data-active='true'], .is-active, .active, .selected) {
+  background: color-mix(in srgb, var(--zd-ed-accent) 22%, var(--zd-ed-surface)) !important;
+  border-color: var(--zd-ed-accent) !important;
+}
+
+/* Older dialogs (Make a surface shapes and others) draw their own choice boxes with fixed colours; any
+   on/off choice button in a dialog gets the same box, and the picked one the accent. */
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) .zd-dialog button[aria-pressed]:not(.zd-switch, .zd-dialog-icon, .zd-dialog-primary):not(:is(.zd-tabs, .zd-qtabs, .zd-cs-tabs, .zd-cm-segment, .zd-dialog-choices, .zd-seg, .seg) > *) {
+  background: color-mix(in srgb, var(--zd-ed-surface) 70%, var(--zd-ed-bg)) !important;
+  border: 1px solid var(--zd-ed-line) !important;
+  color: var(--zd-ed-fg) !important;
+}
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) .zd-dialog button[aria-pressed='true']:not(.zd-switch, .zd-dialog-icon, .zd-dialog-primary):not(:is(.zd-tabs, .zd-qtabs, .zd-cs-tabs, .zd-cm-segment, .zd-dialog-choices, .zd-seg, .seg) > *) {
+  background: color-mix(in srgb, var(--zd-ed-accent) 22%, var(--zd-ed-surface)) !important;
+  border-color: var(--zd-ed-accent) !important;
+}
+
+/* ---------- Switches: accent when on ---------- */
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel, .zd-dialog, .paperrocket-color-studio) .zd-switch[aria-checked='true'] {
+  background: var(--zd-ed-accent) !important;
+  border-color: var(--zd-ed-accent) !important;
+}
+
+/* ---------- Buttons inside dialogs ---------- */
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) .zd-dialog .zd-dialog-primary {
+  background: var(--zd-ed-accent) !important;
+  color: var(--zd-ed-on-accent) !important;
+  border-color: var(--zd-ed-accent) !important;
+}
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) .zd-dialog :is(.zd-dialog-secondary, .zd-dialog-value, .zd-layers-add .add-row),
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) .zd-panel .zd-layers-add .add-row {
+  background: color-mix(in srgb, var(--zd-ed-surface) 70%, var(--zd-ed-bg)) !important;
+  border: 1px solid var(--zd-ed-line) !important;
+  color: var(--zd-ed-fg) !important;
+}
+/* Text boxes. */
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel, .zd-dialog, .paperrocket-color-studio) :is(input[type='text'], input[type='search'], input:not([type]), input[type='number'], textarea, select) {
+  background: color-mix(in srgb, var(--zd-ed-surface) 70%, var(--zd-ed-bg)) !important;
+  border: 1px solid var(--zd-ed-line) !important;
+  color: var(--zd-ed-fg) !important;
+}
+/* Sliders take the accent. */
+html[data-app-layout='on'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel, .zd-dialog, .paperrocket-color-studio, .zd-qopacity-pop) input[type='range'] {
+  accent-color: var(--zd-ed-accent);
+}
+
+/* Switches that are off: a clear outline so the pill shows against any card or sheet (owner 2026-11-01, "barely see the pills"). Outline does not move the knob. */
+html body .zd-switch:not([aria-checked='true']) {
+  outline: 2px solid color-mix(in srgb, var(--zd-ed-fg, var(--zd-text, #333)) 60%, transparent);
+  outline-offset: -2px;
+}
+
+/* Owner 2026-11-18 dark look ('try closer to this' picture): bars the same #1f1f1f as the menus, and every
+   chosen button, tab, tile and row gets the picture's cyan edge (--zd-ed-ring) around its dark teal fill. */
+html[data-editor-theme='dark'] .zd-applayout-bar { background: var(--zd-ed-bg); }
+html[data-editor-theme='dark'] body .zd-applayout .zd-applayout-brick .zd-btn:not(.zd-applayout-setting, .zd-applayout-mark):is([data-active='true'], [aria-pressed='true']),
+html[data-editor-theme='dark'] body :is([aria-selected='true'], [aria-pressed='true'], [aria-checked='true'], [data-active='true']):is(.m-tile, .m-row, .m-pill, .m-choice, .zd-row, .zd-shape-tile, .zd-brush-tile, .zd-transform-btn) {
+  box-shadow: none !important; /* owner 2026-11-18: no light line round the chosen one */
+}
+html[data-editor-theme='dark'] body .zd-applayout .zd-applayout-brick .zd-btn.zd-applayout-setting[aria-pressed='true']::after { background: var(--zd-ed-ring) !important; }
+html[data-editor-theme='dark'] body .mk-frame .m-tile[aria-pressed=true] { outline: none !important; }
+html[data-editor-theme='dark'] body .mk-frame .m-radio[aria-checked='true'],
+html[data-editor-theme='dark'] body .mk-frame .m-radio[aria-checked='true'] .m-radio-dot { border-color: var(--zd-ed-ring) !important; }
+html[data-editor-theme='dark'] body .mk-frame .m-radio[aria-checked='true'] .m-radio-dot::after { background: var(--zd-ed-ring) !important; }
+
+/* The brush pictures are dark strokes, so on the Dark theme their tiles keep a light backing (the light look's
+   bar grey) or the strokes vanish; the chosen one keeps it too and shows the cyan edge. */
+html[data-editor-theme='dark'] .m-tile[data-testid^='brush-'] {
+  background: #cfd0d0 !important;
+}

@@ -1,0 +1,1341 @@
+[
+ {
+  "name": "Twin · Glass",
+  "matcapId": "glass_crystal_clear",
+  "matcapName": "Glass",
+  "params": {
+   "color": "#0d1118",
+   "roughness": 0.1,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.04,
+   "sheen": 0.5,
+   "sheenColor": "#5a6d7e",
+   "sheenRoughness": 0.35
+  },
+  "note": "Close glossy smoked glass feel with cool edge sheen, though real refraction is omitted for mobile speed.",
+  "glass": {
+   "params": {
+    "color": "#f4f8ff",
+    "roughness": 0.03,
+    "metalness": 0,
+    "transmission": 1,
+    "thickness": 0.6,
+    "ior": 1.5,
+    "attenuationColor": "#3a4c66",
+    "attenuationDistance": 4.2,
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.03,
+    "specularIntensity": 1,
+    "envMapIntensity": 1.0
+   },
+   "gradient": {
+    "centre": "#f4f8ff",
+    "edge": "#9ec4e6",
+    "power": 2.2,
+    "edgeGlow": 0
+   }
+  }
+ },
+ {
+  "name": "Twin · Glow",
+  "matcapId": "bright_neon_cyan",
+  "matcapName": "Glow",
+  "params": {
+   "color": "#0093ff",
+   "roughness": 0.32,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.08,
+   "emissive": "#0093ff",
+   "emissiveIntensity": 0.28
+  },
+  "note": "Matches the electric blue body and soft clearcoated glow well under scene lighting."
+ },
+ {
+  "name": "Twin · Lava",
+  "matcapId": "bright_hot_lava",
+  "matcapName": "Lava",
+  "params": {
+   "color": "#ee4733",
+   "roughness": 0.34,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.09,
+   "emissive": "#ee4733",
+   "emissiveIntensity": 0.26
+  },
+  "note": "Captures the hot orange-red punch and soft glossy coat cleanly."
+ },
+ {
+  "name": "Twin · Frosted Cyan",
+  "matcapId": "glass_frosted_cyan",
+  "matcapName": "Frosted Cyan",
+  "params": {
+   "color": "#0a3a52",
+   "roughness": 0.15,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.16,
+   "sheen": 0.85,
+   "sheenColor": "#51e6fe",
+   "sheenRoughness": 0.35,
+   "specularColor": "#c8e6ed"
+  },
+  "note": "Bright cyan sheen approximates the icy frosted rim without expensive transmission.",
+  "glass": {
+   "params": {
+    "color": "#e0fbff",
+    "roughness": 0.38,
+    "metalness": 0,
+    "transmission": 1,
+    "thickness": 0.6,
+    "ior": 1.45,
+    "attenuationColor": "#0a7fb0",
+    "attenuationDistance": 2.45,
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.2,
+    "specularIntensity": 1,
+    "envMapIntensity": 1.0
+   },
+   "gradient": {
+    "centre": "#e0fbff",
+    "edge": "#51e6fe",
+    "power": 2.2,
+    "edgeGlow": 0.25
+   }
+  }
+ },
+ {
+  "name": "Twin · Ruby Rose",
+  "matcapId": "glass_ruby_rose",
+  "matcapName": "Ruby Rose",
+  "params": {
+   "color": "#780522",
+   "roughness": 0.1,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.04,
+   "sheen": 0.35,
+   "sheenColor": "#821939",
+   "sheenRoughness": 0.35
+  },
+  "note": "Very close deep ruby glass finish once paired with the app's automatic transparency.",
+  "glass": {
+   "params": {
+    "color": "#ffe0e8",
+    "roughness": 0.03,
+    "metalness": 0,
+    "transmission": 1,
+    "thickness": 0.6,
+    "ior": 1.62,
+    "attenuationColor": "#b0102e",
+    "attenuationDistance": 1.57,
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.03,
+    "specularIntensity": 1,
+    "envMapIntensity": 1.0,
+    "dispersion": 0.3
+   }
+  }
+ },
+ {
+  "name": "Twin · Emerald Bottle",
+  "matcapId": "glass_emerald_bottle",
+  "matcapName": "Emerald Bottle",
+  "params": {
+   "color": "#0c592e",
+   "roughness": 0.1,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.04,
+   "sheen": 0.3,
+   "sheenColor": "#20633e",
+   "sheenRoughness": 0.35
+  },
+  "note": "Closely matches rich green bottle glass with crisp room reflections.",
+  "glass": {
+   "params": {
+    "color": "#e6ffef",
+    "roughness": 0.04,
+    "metalness": 0,
+    "transmission": 1,
+    "thickness": 0.6,
+    "ior": 1.52,
+    "attenuationColor": "#0f8a44",
+    "attenuationDistance": 1.75,
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.03,
+    "specularIntensity": 1,
+    "envMapIntensity": 1.0
+   }
+  }
+ },
+ {
+  "name": "Twin · Amethyst Tint",
+  "matcapId": "glass_amethyst_tint",
+  "matcapName": "Amethyst Tint",
+  "params": {
+   "color": "#521673",
+   "roughness": 0.1,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.04,
+   "sheen": 0.35,
+   "sheenColor": "#5b2778",
+   "sheenRoughness": 0.35
+  },
+  "note": "Strong match for tinted purple crystal glass with clean white speculars.",
+  "glass": {
+   "params": {
+    "color": "#f2e6ff",
+    "roughness": 0.04,
+    "metalness": 0,
+    "transmission": 1,
+    "thickness": 0.6,
+    "ior": 1.55,
+    "attenuationColor": "#7a22b0",
+    "attenuationDistance": 1.75,
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.03,
+    "specularIntensity": 1,
+    "envMapIntensity": 1.0
+   }
+  }
+ },
+ {
+  "name": "Twin · Luminescent Milk",
+  "matcapId": "glass_milk_opal",
+  "matcapName": "Luminescent Milk",
+  "params": {
+   "color": "#e6cdb4",
+   "roughness": 0.3,
+   "metalness": 0.35,
+   "envMapIntensity": 0.9,
+   "clearcoat": 0.8,
+   "clearcoatRoughness": 0.08,
+   "iridescence": 1,
+   "iridescenceIOR": 1.6,
+   "iridescenceThicknessRange": [
+    250,
+    550
+   ]
+  },
+  "note": "Milk opal: creamy body with an aqua opal film at the edges.",
+  "gradient": {
+   "centre": "#ecd2b8",
+   "middle": "#c8d0d0",
+   "edge": "#5cd8f0",
+   "power": 1.8
+  },
+  "dichroic": {
+   "scale": 0.5,
+   "swirl": 0.4
+  },
+  "glass": {
+   "params": {
+    "color": "#fff6ec",
+    "roughness": 0.32,
+    "metalness": 0,
+    "transmission": 0.7,
+    "thickness": 0.6,
+    "ior": 1.48,
+    "attenuationColor": "#e6cbaa",
+    "attenuationDistance": 4.9,
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.2,
+    "specularIntensity": 1,
+    "envMapIntensity": 1.0
+   },
+   "gradient": {
+    "centre": "#fff6ec",
+    "edge": "#8bdae8",
+    "power": 2.2,
+    "edgeGlow": 0.15
+   }
+  }
+ },
+ {
+  "name": "Twin · Liquid Honey",
+  "matcapId": "glass_honey_amber",
+  "matcapName": "Liquid Honey",
+  "params": {
+   "color": "#bd5d16",
+   "roughness": 0.1,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.04,
+   "sheen": 0.35,
+   "sheenColor": "#b4670f",
+   "sheenRoughness": 0.35
+  },
+  "note": "Very close syrupy golden-amber gloss with bright liquid highlights.",
+  "glass": {
+   "params": {
+    "color": "#fff0d8",
+    "roughness": 0.03,
+    "metalness": 0,
+    "transmission": 1,
+    "thickness": 0.6,
+    "ior": 1.49,
+    "attenuationColor": "#e07010",
+    "attenuationDistance": 1.57,
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.03,
+    "specularIntensity": 1,
+    "envMapIntensity": 1.0
+   }
+  }
+ },
+ {
+  "name": "Twin · Smoky Obsidian",
+  "matcapId": "glass_smoky_obsidian",
+  "matcapName": "Smoky Obsidian",
+  "params": {
+   "color": "#08080a",
+   "roughness": 0.05,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.02,
+   "specularIntensity": 1
+  },
+  "note": "Near-exact twin with jet-black depth and razor-sharp white highlights.",
+  "glass": {
+   "params": {
+    "color": "#e8e8ea",
+    "roughness": 0.02,
+    "metalness": 0,
+    "transmission": 1,
+    "thickness": 0.6,
+    "ior": 1.5,
+    "attenuationColor": "#1a1a1e",
+    "attenuationDistance": 0.63,
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.03,
+    "specularIntensity": 1,
+    "envMapIntensity": 1.0
+   }
+  }
+ },
+ {
+  "name": "Twin · Neon Edge",
+  "matcapId": "glass_neon_edge",
+  "matcapName": "Neon Edge",
+  "params": {
+   "color": "#04050d",
+   "roughness": 0.06,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.03,
+   "sheen": 1,
+   "sheenColor": "#037b88",
+   "sheenRoughness": 0.22,
+   "specularColor": "#8ff7ff"
+  },
+  "note": "Teal grazing sheen mimics the neon rim well, though it reacts to lights rather than glowing uniformly.",
+  "glass": {
+   "params": {
+    "color": "#e8f0ff",
+    "roughness": 0.02,
+    "metalness": 0,
+    "transmission": 1,
+    "thickness": 0.6,
+    "ior": 1.5,
+    "attenuationColor": "#0a0c20",
+    "attenuationDistance": 0.7,
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.03,
+    "specularIntensity": 1,
+    "envMapIntensity": 1.0
+   },
+   "gradient": {
+    "centre": "#e8f0ff",
+    "edge": "#00e6ff",
+    "power": 3.2,
+    "edgeGlow": 0.9
+   }
+  }
+ },
+ {
+  "name": "Twin · Dichroic Rainbow",
+  "matcapId": "dopamine_dichroic_sunset_cyan",
+  "matcapName": "Dichroic Rainbow",
+  "params": {
+   "color": "#40c8b0",
+   "roughness": 0.28,
+   "metalness": 1,
+   "envMapIntensity": 1.6,
+   "clearcoat": 0.6,
+   "clearcoatRoughness": 0.05,
+   "iridescence": 1,
+   "iridescenceIOR": 2.0,
+   "iridescenceThicknessRange": [
+    200,
+    950
+   ]
+  },
+  "note": "Dichroic: full metal reflection through a patchy thin-film coating, coral centre to teal to cobalt edge.",
+  "gradient": {
+   "centre": "#ff8a5c",
+   "middle": "#26d6c0",
+   "edge": "#2f48ff",
+   "power": 1.3
+  },
+  "dichroic": {
+   "scale": 0.64,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Cyber Opal",
+  "matcapId": "dopamine_cyber_opal",
+  "matcapName": "Cyber Opal",
+  "params": {
+   "color": "#e8b8d0",
+   "roughness": 0.34,
+   "metalness": 1,
+   "envMapIntensity": 1.6,
+   "iridescence": 1,
+   "iridescenceIOR": 1.7,
+   "iridescenceThicknessRange": [
+    250,
+    650
+   ]
+  },
+  "note": "Opal: pale rose metal, soft wide patches of pink, lilac and sky blue.",
+  "gradient": {
+   "centre": "#ffc2dc",
+   "middle": "#c0b0ff",
+   "edge": "#6ab0ff",
+   "power": 1.4
+  },
+  "dichroic": {
+   "scale": 0.56,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Iridescent Soap",
+  "matcapId": "dopamine_soap_bubble",
+  "matcapName": "Iridescent Soap",
+  "params": {
+   "color": "#f4f4f8",
+   "roughness": 0.12,
+   "metalness": 0.85,
+   "envMapIntensity": 1.5,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.03,
+   "iridescence": 1,
+   "iridescenceIOR": 1.6,
+   "iridescenceThicknessRange": [
+    250,
+    750
+   ]
+  },
+  "note": "Soap: bright white metal under a strong swirling soap film (see-through glass version left out: it hides on a plain background).",
+  "gradient": {
+   "centre": "#ffffff",
+   "middle": "#f0e8ff",
+   "edge": "#c8fff0",
+   "power": 1.5
+  },
+  "dichroic": {
+   "scale": 0.7,
+   "swirl": 0.5
+  }
+ },
+ {
+  "name": "Twin · Mermaid Scales",
+  "matcapId": "dopamine_mermaid_scale",
+  "matcapName": "Mermaid Scales",
+  "params": {
+   "color": "#4a9ad8",
+   "roughness": 0.3,
+   "metalness": 1,
+   "envMapIntensity": 1.6,
+   "iridescence": 1,
+   "iridescenceIOR": 1.9,
+   "iridescenceThicknessRange": [
+    300,
+    800
+   ]
+  },
+  "note": "Mermaid: aqua to blue to violet metal with a teal-green coating.",
+  "gradient": {
+   "centre": "#3cf0c8",
+   "middle": "#3c78f0",
+   "edge": "#7a2cd8",
+   "power": 1.4
+  },
+  "dichroic": {
+   "scale": 0.8,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Chameleon Purple-Gold",
+  "matcapId": "dopamine_chameleon_velvet",
+  "matcapName": "Chameleon Purple-Gold",
+  "params": {
+   "color": "#b020a8",
+   "roughness": 0.32,
+   "metalness": 1,
+   "envMapIntensity": 1.6,
+   "clearcoat": 0.5,
+   "clearcoatRoughness": 0.06,
+   "iridescence": 1,
+   "iridescenceIOR": 1.9,
+   "iridescenceThicknessRange": [
+    420,
+    620
+   ]
+  },
+  "note": "Chameleon: purple metal whose coating flips to gold facing the light and cyan at the edges.",
+  "gradient": {
+   "centre": "#c020b8",
+   "middle": "#8a10b0",
+   "edge": "#20a0ff",
+   "power": 1.6
+  },
+  "dichroic": {
+   "scale": 0.5,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Juicy Cherry",
+  "matcapId": "dopamine_cherry_gummy",
+  "matcapName": "Juicy Cherry",
+  "params": {
+   "color": "#d80237",
+   "roughness": 0.15,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.03,
+   "specularColor": "#fff7f7"
+  },
+  "note": "Near-exact glossy candy red with a tight, wet clearcoat highlight."
+ },
+ {
+  "name": "Twin · Electric Lime",
+  "matcapId": "dopamine_lime_jelly",
+  "matcapName": "Electric Lime",
+  "params": {
+   "color": "#28d69f",
+   "roughness": 0.24,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.05,
+   "specularColor": "#fefff2"
+  },
+  "note": "Strong twin for the bright mint-lime gummy look with crisp sheen."
+ },
+ {
+  "name": "Twin · Bubblegum Gloss",
+  "matcapId": "dopamine_bubblegum_gloss",
+  "matcapName": "Bubblegum Gloss",
+  "params": {
+   "color": "#f03293",
+   "roughness": 0.32,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.07,
+   "sheen": 0.45,
+   "sheenColor": "#8e1baf",
+   "sheenRoughness": 0.45
+  },
+  "note": "Matches the hot pink candy gloss closely with a subtle magenta-violet rim."
+ },
+ {
+  "name": "Twin · Cotton Candy",
+  "matcapId": "dopamine_cotton_candy",
+  "matcapName": "Cotton Candy",
+  "params": {
+   "color": "#c9cdf3",
+   "roughness": 0.38,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.09,
+   "sheen": 0.55,
+   "sheenColor": "#c9bbde",
+   "sheenRoughness": 0.55
+  },
+  "note": "Very close soft pastel periwinkle coat with a gentle lilac edge."
+ },
+ {
+  "name": "Twin · Blue Raspberry",
+  "matcapId": "dopamine_blue_raspberry",
+  "matcapName": "Blue Raspberry",
+  "params": {
+   "color": "#0e5ee0",
+   "roughness": 0.22,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.05,
+   "sheen": 0.5,
+   "sheenColor": "#500d91",
+   "sheenRoughness": 0.4
+  },
+  "note": "Captures the vivid blue candy shine and purple edge tint accurately."
+ },
+ {
+  "name": "Twin · Holographic Rainbow",
+  "matcapId": "dopamine_holo_foil",
+  "matcapName": "Holographic Rainbow",
+  "params": {
+   "color": "#7f8cff",
+   "roughness": 0.24,
+   "metalness": 1,
+   "envMapIntensity": 1.6,
+   "iridescence": 1,
+   "iridescenceIOR": 2.3,
+   "iridescenceThicknessRange": [
+    150,
+    1300
+   ]
+  },
+  "note": "Holo foil: metal, very wide coating range so every patch is a different rainbow colour.",
+  "gradient": {
+   "centre": "#7cffd8",
+   "middle": "#5468ff",
+   "edge": "#ff2ea6",
+   "power": 1.2
+  },
+  "dichroic": {
+   "scale": 0.96,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Laser Pop",
+  "matcapId": "dopamine_laser_neon",
+  "matcapName": "Laser Pop",
+  "params": {
+   "color": "#e0207a",
+   "roughness": 0.28,
+   "metalness": 1,
+   "envMapIntensity": 1.6,
+   "iridescence": 1,
+   "iridescenceIOR": 2.1,
+   "iridescenceThicknessRange": [
+    250,
+    600
+   ]
+  },
+  "note": "Laser: hot magenta metal, acid-yellow centre, indigo edge, tight coating bands.",
+  "gradient": {
+   "centre": "#e8ff3a",
+   "middle": "#ff1e7a",
+   "edge": "#3238c8",
+   "power": 1.3
+  },
+  "dichroic": {
+   "scale": 1.04,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Unicorn Stardust",
+  "matcapId": "dopamine_unicorn_stardust",
+  "matcapName": "Unicorn Stardust",
+  "params": {
+   "color": "#d8b0e8",
+   "roughness": 0.34,
+   "metalness": 1,
+   "envMapIntensity": 1.6,
+   "iridescence": 1,
+   "iridescenceIOR": 1.75,
+   "iridescenceThicknessRange": [
+    200,
+    700
+   ]
+  },
+  "note": "Unicorn: pastel pink to lilac to sky metal with soft rainbow patches.",
+  "gradient": {
+   "centre": "#ffb8e0",
+   "middle": "#c0a8ff",
+   "edge": "#5ad0ff",
+   "power": 1.4
+  },
+  "dichroic": {
+   "scale": 0.64,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Glow Alien",
+  "matcapId": "dopamine_alien_slime",
+  "matcapName": "Glow Alien",
+  "params": {
+   "color": "#56c033",
+   "roughness": 0.34,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.08,
+   "emissive": "#56c033",
+   "emissiveIntensity": 0.18,
+   "sheen": 0.4,
+   "sheenColor": "#335168",
+   "sheenRoughness": 0.5
+  },
+  "note": "Soft green glow and cool rim sheen faithfully match the vinyl toy feel."
+ },
+ {
+  "name": "Twin · Shooting Star",
+  "matcapId": "dopamine_shooting_star",
+  "matcapName": "Shooting Star",
+  "params": {
+   "color": "#4ab0d0",
+   "roughness": 0.3,
+   "metalness": 1,
+   "envMapIntensity": 1.6,
+   "iridescence": 0.9,
+   "iridescenceIOR": 1.8,
+   "iridescenceThicknessRange": [
+    350,
+    650
+   ]
+  },
+  "note": "Shooting star: cyan metal core, crimson edge, cool blue coating.",
+  "gradient": {
+   "centre": "#4cf2ff",
+   "middle": "#2c6a96",
+   "edge": "#e01a2e",
+   "power": 1.6
+  },
+  "dichroic": {
+   "scale": 0.56,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Marshmallow Puffy",
+  "matcapId": "dopamine_marshmallow_puff",
+  "matcapName": "Marshmallow Puffy",
+  "params": {
+   "color": "#fec6e0",
+   "roughness": 0.4,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.1,
+   "sheen": 0.7,
+   "sheenColor": "#f393b7",
+   "sheenRoughness": 0.65
+  },
+  "note": "Soft pink sheen and broad clearcoat capture the plush pastel candy look."
+ },
+ {
+  "name": "Twin · Sour Apple",
+  "matcapId": "dopamine_sour_apple_gummy",
+  "matcapName": "Sour Apple",
+  "params": {
+   "color": "#39d476",
+   "roughness": 0.22,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.05,
+   "sheen": 0.3,
+   "sheenColor": "#49b937",
+   "sheenRoughness": 0.4
+  },
+  "note": "Very close crisp apple-green candy finish."
+ },
+ {
+  "name": "Twin · Deep Chrome 1",
+  "matcapId": "matcap_39433a_65866e_86bf8b_bff8d8",
+  "matcapName": "Deep Chrome",
+  "params": {
+   "color": "#7ca384",
+   "roughness": 0.24,
+   "metalness": 1
+  },
+  "note": "Close sage-tinted chrome that reflects the soft white room cleanly."
+ },
+ {
+  "name": "Twin · Deep Chrome 2",
+  "matcapId": "matcap_403a34_b0936e_7f979c_7e6956",
+  "matcapName": "Deep Chrome",
+  "params": {
+   "color": "#998c74",
+   "roughness": 0.26,
+   "metalness": 1
+  },
+  "note": "Accurate warm pewter-bronze chrome finish."
+ },
+ {
+  "name": "Twin · Dark Chrome 1",
+  "matcapId": "matcap_474643_696f7d_a9abb8_8b8c93",
+  "matcapName": "Dark Chrome",
+  "params": {
+   "color": "#808694",
+   "roughness": 0.24,
+   "metalness": 1
+  },
+  "note": "Strong match for cool blue-slate dark chrome."
+ },
+ {
+  "name": "Twin · Dark Chrome 2",
+  "matcapId": "matcap_4f4f4f_9c9c9c_121212_7c7c7c",
+  "matcapName": "Dark Chrome",
+  "params": {
+   "color": "#717171",
+   "roughness": 0.28,
+   "metalness": 1
+  },
+  "note": "Very close neutral gunmetal chrome with medium reflection spread."
+ },
+ {
+  "name": "Twin · Deep Gold",
+  "matcapId": "matcap_513a11_cdbeb5_c8811c_9a733f",
+  "matcapName": "Deep Gold",
+  "params": {
+   "color": "#c0a27e",
+   "roughness": 0.24,
+   "metalness": 1
+  },
+  "note": "Closely matches muted antique champagne gold under warm key lighting."
+ },
+ {
+  "name": "Twin · Dark Chrome 3",
+  "matcapId": "matcap_5b574e_586967_807c6f_6a746c",
+  "matcapName": "Dark Chrome",
+  "params": {
+   "color": "#727c76",
+   "roughness": 0.26,
+   "metalness": 1
+  },
+  "note": "Slightly lifted olive-slate metal keeps dark chrome reflections readable."
+ },
+ {
+  "name": "Twin · Dark Chrome 4",
+  "matcapId": "matcap_605352_e9ccc5_c7a8a3_a89291",
+  "matcapName": "Dark Chrome",
+  "params": {
+   "color": "#d3b7b1",
+   "roughness": 0.22,
+   "metalness": 1
+  },
+  "note": "Near-exact rose-silver metallic chrome twin."
+ },
+ {
+  "name": "Twin · Dark Chrome 5",
+  "matcapId": "matcap_647171_1f3349_2a475c_87a5ad",
+  "matcapName": "Dark Chrome",
+  "params": {
+   "color": "#3f5d78",
+   "roughness": 0.25,
+   "metalness": 1
+  },
+  "note": "Lightened slightly from the very dark steel blue so metallic reflections stay vivid."
+ },
+ {
+  "name": "Twin · Dark Chrome 6",
+  "matcapId": "matcap_6d6d6d_3e3e3e_c0c0c0_949494",
+  "matcapName": "Dark Chrome",
+  "params": {
+   "color": "#7a7a7a",
+   "roughness": 0.22,
+   "metalness": 1
+  },
+  "note": "Close medium-dark silver chrome with bright room reflections."
+ },
+ {
+  "name": "Twin · Medium Chrome 1",
+  "matcapId": "matcap_747a6f_292e2a_aca79f_45453b",
+  "matcapName": "Medium Chrome",
+  "params": {
+   "color": "#6b6d66",
+   "roughness": 0.25,
+   "metalness": 1
+  },
+  "note": "Slightly brightened warm charcoal chrome to preserve metallic contrast."
+ },
+ {
+  "name": "Twin · Medium Chrome 2",
+  "matcapId": "matcap_807068_c3b0ab_443e3b_ac9c94",
+  "matcapName": "Medium Chrome",
+  "params": {
+   "color": "#9c8d88",
+   "roughness": 0.28,
+   "metalness": 1
+  },
+  "note": "Very close warm taupe-nickel metal look."
+ },
+ {
+  "name": "Twin · Dark Gold",
+  "matcapId": "matcap_855d08_dac31b_bf9b0c_af860c",
+  "matcapName": "Dark Gold",
+  "params": {
+   "color": "#cbaf15",
+   "roughness": 0.25,
+   "metalness": 1
+  },
+  "note": "Strong match for deep saturated yellow gold."
+ },
+ {
+  "name": "Twin · Medium Chrome 3",
+  "matcapId": "matcap_8e907c_b1b5a7_d7dbd0_cccfba",
+  "matcapName": "Medium Chrome",
+  "params": {
+   "color": "#b8bcae",
+   "roughness": 0.24,
+   "metalness": 1
+  },
+  "note": "Very close silver chrome with a subtle warm greenish tint."
+ },
+ {
+  "name": "Twin · Medium Chrome 4",
+  "matcapId": "matcap_9f9f9f_e4e4e4_d4d4d4_cccccc",
+  "matcapName": "Medium Chrome",
+  "params": {
+   "color": "#d9d9d9",
+   "roughness": 0.45,
+   "metalness": 1
+  },
+  "note": "Near-exact twin for soft satin-brushed aluminum chrome."
+ },
+ {
+  "name": "Twin · Medium Gold 1",
+  "matcapId": "matcap_bdb466_f3edc3_e3dd9f_ece3aa",
+  "matcapName": "Medium Gold",
+  "params": {
+   "color": "#eae4b1",
+   "roughness": 0.46,
+   "metalness": 1
+  },
+  "note": "Very close pale satin champagne gold finish."
+ },
+ {
+  "name": "Twin · Medium Gold 2",
+  "matcapId": "matcap_eded06_b5b504_cccc04_d4d404",
+  "matcapName": "Medium Gold",
+  "params": {
+   "color": "#c0c004",
+   "roughness": 0.26,
+   "metalness": 1
+  },
+  "note": "Matches the bold brassy yellow-olive gold tone closely."
+ },
+ {
+  "name": "Twin · Medium Gold 3",
+  "matcapId": "matcap_fbb82d_fbedbf_fbde7d_fb7e05",
+  "matcapName": "Medium Gold",
+  "params": {
+   "color": "#fbe4a0",
+   "roughness": 0.22,
+   "metalness": 1
+  },
+  "note": "Near-exact bright polished yellow gold."
+ },
+ {
+  "name": "Twin · Anime 3-Tone",
+  "matcapId": "toon_anime_3tone",
+  "matcapName": "Anime 3-Tone",
+  "params": {
+   "color": "#facd23",
+   "roughness": 0.78,
+   "metalness": 0,
+   "emissive": "#facd23",
+   "emissiveIntensity": 0.08
+  },
+  "note": "Soft matte yellow approximation because a lit PBR material cannot produce hard 3-band toon steps."
+ },
+ {
+  "name": "Twin · Warm Comic",
+  "matcapId": "toon_warm_comic",
+  "matcapName": "Warm Comic",
+  "params": {
+   "color": "#e78259",
+   "roughness": 0.8,
+   "metalness": 0,
+   "sheen": 0.35,
+   "sheenColor": "#905974",
+   "sheenRoughness": 0.7
+  },
+  "note": "Soft coral matte with plum edge sheen; hard comic cel-shading cannot be copied by a lit material."
+ },
+ {
+  "name": "Twin · Cyber Neon",
+  "matcapId": "toon_cyber_cel",
+  "matcapName": "Cyber Neon",
+  "params": {
+   "color": "#6186c1",
+   "roughness": 0.76,
+   "metalness": 0,
+   "sheen": 0.4,
+   "sheenColor": "#452d6d",
+   "sheenRoughness": 0.65,
+   "emissive": "#6186c1",
+   "emissiveIntensity": 0.08
+  },
+  "note": "Soft matte periwinkle approximation because stepped neon toon bands cannot be reproduced in PBR."
+ },
+ {
+  "name": "Twin · Pastel Dream",
+  "matcapId": "toon_pastel_anime",
+  "matcapName": "Pastel Dream",
+  "params": {
+   "color": "#f49cb0",
+   "roughness": 0.82,
+   "metalness": 0,
+   "sheen": 0.45,
+   "sheenColor": "#ab94d7",
+   "sheenRoughness": 0.7
+  },
+  "note": "Soft pink-lilac matte version since flat-stepped pastel toon shading is not possible on a lit material."
+ },
+ {
+  "name": "Twin · Cyberpunk Magenta",
+  "matcapId": "bright_neon_magenta",
+  "matcapName": "Cyberpunk Magenta",
+  "params": {
+   "color": "#a300e2",
+   "roughness": 0.22,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.05,
+   "emissive": "#a300e2",
+   "emissiveIntensity": 0.24
+  },
+  "note": "Strong match with punchy glowing purple-magenta colour and glossy reflections."
+ },
+ {
+  "name": "Twin · Sunburst Gold",
+  "matcapId": "bright_sunburst_yellow",
+  "matcapName": "Sunburst Gold",
+  "params": {
+   "color": "#ff8900",
+   "roughness": 0.32,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.08,
+   "emissive": "#ff8900",
+   "emissiveIntensity": 0.22
+  },
+  "note": "Closely replicates the vibrant luminous orange-gold finish."
+ },
+ {
+  "name": "Twin · Toxic Acid",
+  "matcapId": "bright_acid_green",
+  "matcapName": "Toxic Acid",
+  "params": {
+   "color": "#25d373",
+   "roughness": 0.24,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.05,
+   "emissive": "#25d373",
+   "emissiveIntensity": 0.25
+  },
+  "note": "Matches the radioactive neon-green body and glossy sheen well."
+ },
+ {
+  "name": "Twin · Electric Ultraviolet",
+  "matcapId": "bright_ultraviolet",
+  "matcapName": "Electric Ultraviolet",
+  "params": {
+   "color": "#803bbd",
+   "roughness": 0.34,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.09,
+   "emissive": "#803bbd",
+   "emissiveIntensity": 0.22
+  },
+  "note": "Very close vivid ultraviolet gloss with subtle self-lit depth."
+ },
+ {
+  "name": "Twin · Classic Clay",
+  "matcapId": "clay_studio",
+  "matcapName": "Classic Clay",
+  "params": {
+   "color": "#9c9c9e",
+   "roughness": 0.88,
+   "metalness": 0,
+   "specularIntensity": 0.25
+  },
+  "note": "Near-exact neutral sculpting clay matte finish."
+ },
+ {
+  "name": "Twin · Terracotta Clay",
+  "matcapId": "clay_brown",
+  "matcapName": "Terracotta Clay",
+  "params": {
+   "color": "#6a362f",
+   "roughness": 0.9,
+   "metalness": 0,
+   "specularIntensity": 0.2
+  },
+  "note": "Very close earthy red-brown unglazed clay twin."
+ },
+ {
+  "name": "Twin · Muddy Earth",
+  "matcapId": "clay_muddy",
+  "matcapName": "Muddy Earth",
+  "params": {
+   "color": "#2c2018",
+   "roughness": 0.94,
+   "metalness": 0,
+   "specularIntensity": 0.15
+  },
+  "note": "Near-exact dry dark soil matte finish."
+ },
+ {
+  "name": "Twin · Dark Ceramic",
+  "matcapId": "ceramic_dark",
+  "matcapName": "Dark Ceramic",
+  "params": {
+   "color": "#24262b",
+   "roughness": 0.7,
+   "metalness": 0,
+   "specularIntensity": 1,
+   "specularColor": "#fffff6"
+  },
+  "note": "Close charcoal stoneware tone, though the highlight is softer without a glossy glaze coat."
+ },
+ {
+  "name": "Twin · Lightbulb Ceramic",
+  "matcapId": "ceramic_lightbulb",
+  "matcapName": "Lightbulb Ceramic",
+  "params": {
+   "color": "#8e9198",
+   "roughness": 0.72,
+   "metalness": 0,
+   "specularIntensity": 0.9,
+   "specularColor": "#ffffff"
+  },
+  "note": "Close cool grey matte ceramic with a softer broad highlight."
+ },
+ {
+  "name": "Twin · Basic Studio 1",
+  "matcapId": "basic_1",
+  "matcapName": "Basic Studio",
+  "params": {
+   "color": "#797979",
+   "roughness": 0.82,
+   "metalness": 0,
+   "specularIntensity": 0.35
+  },
+  "note": "Near-exact neutral studio grey clay."
+ },
+ {
+  "name": "Twin · Basic Studio 2",
+  "matcapId": "basic_2",
+  "matcapName": "Basic Studio",
+  "params": {
+   "color": "#736557",
+   "roughness": 0.84,
+   "metalness": 0,
+   "specularIntensity": 0.35
+  },
+  "note": "Near-exact warm taupe studio matte."
+ },
+ {
+  "name": "Twin · Basic Dark",
+  "matcapId": "basic_dark",
+  "matcapName": "Basic Dark",
+  "params": {
+   "color": "#0c0c0c",
+   "roughness": 0.9,
+   "metalness": 0,
+   "specularIntensity": 0.25
+  },
+  "note": "Very close flat charcoal-black matte surface."
+ },
+ {
+  "name": "Twin · Basic Side",
+  "matcapId": "basic_side",
+  "matcapName": "Basic Side",
+  "params": {
+   "color": "#323232",
+   "roughness": 0.74,
+   "metalness": 0,
+   "specularIntensity": 0.85,
+   "specularColor": "#dadada"
+  },
+  "note": "Matches the dark satin grey tone, though lighting follows the scene key rather than staying fixed to the side."
+ },
+ {
+  "name": "Twin · Imperial Jade",
+  "matcapId": "jade",
+  "matcapName": "Imperial Jade",
+  "params": {
+   "color": "#5a703c",
+   "roughness": 0.38,
+   "metalness": 0,
+   "clearcoat": 0.65,
+   "clearcoatRoughness": 0.22,
+   "specularColor": "#8fa179",
+   "sheen": 0.25,
+   "sheenColor": "#445729",
+   "sheenRoughness": 0.6
+  },
+  "note": "Waxy polished green stone matches the surface well, minus true internal jade subsurface glow."
+ },
+ {
+  "name": "Twin · Lustrous Pearl",
+  "matcapId": "pearl",
+  "matcapName": "Lustrous Pearl",
+  "params": {
+   "color": "#c8c8cc",
+   "roughness": 0.3,
+   "metalness": 0.6,
+   "envMapIntensity": 1.0,
+   "clearcoat": 0.6,
+   "clearcoatRoughness": 0.12,
+   "iridescence": 0.8,
+   "iridescenceIOR": 1.5,
+   "iridescenceThicknessRange": [
+    250,
+    450
+   ]
+  },
+  "note": "Pearl: silvery nacre, half metal, faint pink-green film.",
+  "gradient": {
+   "centre": "#d8d8dc",
+   "edge": "#8c9094",
+   "power": 1.6
+  },
+  "dichroic": {
+   "scale": 0.88,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Amber Resin",
+  "matcapId": "resin",
+  "matcapName": "Amber Resin",
+  "params": {
+   "color": "#7f201b",
+   "roughness": 0.24,
+   "metalness": 0,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.06,
+   "specularColor": "#fff6f5",
+   "emissive": "#4a0e0a",
+   "emissiveIntensity": 0.12
+  },
+  "note": "Deep crimson-amber gloss and faint inner glow capture resin depth well without transmission.",
+  "glass": {
+   "params": {
+    "color": "#ffe6d0",
+    "roughness": 0.06,
+    "metalness": 0,
+    "transmission": 1,
+    "thickness": 0.6,
+    "ior": 1.54,
+    "attenuationColor": "#9a2a12",
+    "attenuationDistance": 1.4,
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.03,
+    "specularIntensity": 1,
+    "envMapIntensity": 1.0
+   }
+  }
+ },
+ {
+  "name": "Twin · Subsurface Skin",
+  "matcapId": "skin",
+  "matcapName": "Subsurface Skin",
+  "params": {
+   "color": "#997e71",
+   "roughness": 0.62,
+   "metalness": 0,
+   "sheen": 0.45,
+   "sheenColor": "#bc9f91",
+   "sheenRoughness": 0.65,
+   "specularIntensity": 0.3
+  },
+  "note": "Soft warm sheen approximates organic skin tone, though true subsurface scattering is unavailable."
+ },
+ {
+  "name": "Twin · Normal Vector",
+  "matcapId": "check_normal_y",
+  "matcapName": "Normal Vector",
+  "params": {
+   "color": "#b3b0f7",
+   "roughness": 0.38,
+   "metalness": 0.1,
+   "clearcoat": 0.5,
+   "clearcoatRoughness": 0.25,
+   "iridescence": 1,
+   "iridescenceIOR": 1.45,
+   "iridescenceThicknessRange": [
+    180,
+    480
+   ],
+   "sheen": 0.5,
+   "sheenColor": "#a6a3e1",
+   "sheenRoughness": 0.5
+  },
+  "note": "Iridescent lavender gives a pastel directional tint, but an RGB normal-vector shader cannot be copied by a lit material."
+ },
+ {
+  "name": "Twin · Deep Blue",
+  "matcapId": "gem_sapphire",
+  "matcapName": "Deep Blue",
+  "params": {
+   "color": "#184980",
+   "roughness": 0.25,
+   "metalness": 0.08,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.07,
+   "sheen": 0.45,
+   "sheenColor": "#1b338e",
+   "sheenRoughness": 0.4
+  },
+  "note": "Very close rich sapphire gem gloss with a deep cobalt rim.",
+  "glass": {
+   "params": {
+    "color": "#e0ecff",
+    "roughness": 0.03,
+    "metalness": 0,
+    "transmission": 1,
+    "thickness": 0.6,
+    "ior": 1.77,
+    "attenuationColor": "#1a4ab0",
+    "attenuationDistance": 1.57,
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.03,
+    "specularIntensity": 1,
+    "envMapIntensity": 1.0,
+    "dispersion": 0.4
+   }
+  }
+ },
+ {
+  "name": "Twin · Amethyst Crystal",
+  "matcapId": "gem_amethyst",
+  "matcapName": "Amethyst Crystal",
+  "params": {
+   "color": "#7461c9",
+   "roughness": 0.14,
+   "metalness": 0.05,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.05,
+   "sheen": 0.65,
+   "sheenColor": "#8c78ed",
+   "sheenRoughness": 0.35,
+   "emissive": "#382875",
+   "emissiveIntensity": 0.12
+  },
+  "note": "Glossy violet body and luminous lilac edge closely match crystal sparkle without refraction.",
+  "glass": {
+   "params": {
+    "color": "#efe8ff",
+    "roughness": 0.03,
+    "metalness": 0,
+    "transmission": 1,
+    "thickness": 0.6,
+    "ior": 1.55,
+    "attenuationColor": "#7461c9",
+    "attenuationDistance": 2.1,
+    "clearcoat": 1,
+    "clearcoatRoughness": 0.03,
+    "specularIntensity": 1,
+    "envMapIntensity": 1.0,
+    "dispersion": 0.35
+   }
+  }
+ }
+]

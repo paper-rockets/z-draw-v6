@@ -1,0 +1,124 @@
+/* Quiet look (MAIN_SCREEN_MOVE_PLAN.md step 5b). Colours, font and corners copied from the mock
+   concept-refinement/claude-ui/ui.css (body[data-look="quiet"]). Only applies to <html data-layout="quiet">;
+   the classic layout keeps its own tokens from shell.css. :root[...] beats html.light.ui-grey. */
+:root[data-layout='quiet']:not(.dark) {
+  --pr-menu-rgb: 251 250 246;
+  --pr-menu-border-rgb: 48 58 54;
+  --pr-menu-border-opacity: .12;
+  --pr-menu-shadow-rgb: 48 58 54;
+  --pr-menu-shadow-opacity: .18;
+}
+
+/* Dark Quiet: warm charcoal, same teal (lighter so it reads on dark). */
+:root[data-layout='quiet'].dark {
+  --pr-menu-rgb: 50 49 45;
+  --pr-menu-border-rgb: 255 255 255;
+  --pr-menu-border-opacity: .11;
+  --pr-menu-shadow-rgb: 0 0 0;
+  --pr-menu-shadow-opacity: .45;
+}
+
+/* Map the Quiet values onto the tokens every shell control already reads. */
+:root[data-layout='quiet'] {
+  --zd-surface: var(--zd-q-surface);
+  --zd-inset: var(--zd-q-surface-2);
+  --zd-workspace: var(--zd-q-bg);
+  --zd-text: var(--zd-q-ink);
+  --zd-text-2: var(--zd-q-muted);
+  --zd-muted: var(--zd-q-muted);
+  --zd-selected: var(--zd-q-accent-soft);
+  --zd-selected-text: var(--zd-q-accent);
+  --zd-accent: var(--zd-q-accent);
+  --zd-line: var(--zd-q-line);
+  --zd-divider: var(--zd-q-line);
+  --zd-hover: var(--zd-q-surface-2);
+  --zd-shadow: var(--zd-q-shadow);
+  --zd-pop: var(--zd-q-surface);
+  --zd-pop-line: var(--zd-q-line);
+  --zd-pop-field: var(--zd-q-surface-2);
+  --zd-tour-accent: var(--zd-q-accent);
+  --zd-bar-radius: 14px;
+  --zd-cell-radius: 10px;
+}
+:root[data-layout='quiet'] .zd-dialog,
+:root[data-layout='quiet'] .zd-replay,
+:root[data-layout='quiet'] .zd-views {
+  --zd-accent: var(--zd-q-accent);
+  --zd-replay-accent: var(--zd-q-accent);
+  --zd-replay-on-accent: var(--zd-q-on-accent);
+  --zd-views-accent: var(--zd-q-accent);
+  --zd-views-on-accent: var(--zd-q-on-accent);
+}
+
+/* Font: Geist (bundled locally from @fontsource-variable/geist). */
+:root[data-layout='quiet'] body,
+:root[data-layout='quiet'] .paperrocket-ui,
+:root[data-layout='quiet'] .zd-dialog,
+:root[data-layout='quiet'] .pr-surface {
+  font-family: var(--zd-font-ui);
+}
+:root[data-layout='quiet'] body { background: var(--zd-q-bg); color: var(--zd-q-ink); }
+:root[data-layout='quiet'] ::selection { background: var(--zd-q-accent); color: var(--zd-q-on-accent); }
+:root[data-layout='quiet'] input[type='range'] { accent-color: var(--zd-q-accent); }
+
+/* Islands: same solid surface, soft shadow, no border, 14px corners. */
+:root[data-layout='quiet'] .zd-header-left,
+:root[data-layout='quiet'] .zd-qgroup,
+:root[data-layout='quiet'] .zd-qhistory,
+:root[data-layout='quiet'] .zd-qpaint {
+  background: var(--zd-q-surface);
+  color: var(--zd-q-ink);
+  border: 0;
+  border-radius: 14px;
+  box-shadow: var(--zd-q-shadow);
+}
+:root[data-layout='quiet'] .zd-qgroup .zd-rail-btn,
+:root[data-layout='quiet'] .zd-qhistory .zd-rail-btn,
+:root[data-layout='quiet'] .zd-qpaint .zd-dock-cell {
+  color: var(--zd-q-ink);
+  border-radius: 10px;
+  transition: background 140ms, color 140ms, transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+:root[data-layout='quiet'] .zd-qgroup .zd-rail-btn:active,
+:root[data-layout='quiet'] .zd-qhistory .zd-rail-btn:active,
+:root[data-layout='quiet'] .zd-qpaint .zd-dock-cell:active { transform: scale(0.95); }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-layout='quiet'] .zd-qgroup .zd-rail-btn:hover,
+  :root[data-layout='quiet'] .zd-qhistory .zd-rail-btn:hover:not(:disabled),
+  :root[data-layout='quiet'] .zd-qpaint .zd-dock-cell:hover { background: var(--zd-q-surface-2); }
+}
+:root[data-layout='quiet'] .zd-qgroup .zd-rail-btn[data-active='true'],
+:root[data-layout='quiet'] .zd-qgroup .zd-rail-btn[aria-pressed='true'],
+:root[data-layout='quiet'] .zd-qpaint .zd-dock-cell[data-active='true'],
+:root[data-layout='quiet'] .zd-qpaint .zd-dock-cell[aria-pressed='true'] {
+  background: var(--zd-q-accent-soft);
+  color: var(--zd-q-accent);
+}
+:root[data-layout='quiet'] .zd-qgroup svg,
+:root[data-layout='quiet'] .zd-qhistory svg { width: 22px; height: 22px; }
+:root[data-layout='quiet'] .zd-header-left .zd-project { color: var(--zd-q-ink); }
+:root[data-layout='quiet'] .zd-header-left .zd-project-name { font-size: var(--text-menu-body); font-weight: 600; letter-spacing: -0.01em; }
+:root[data-layout='quiet'] .zd-status { color: var(--zd-q-muted); }
+
+/* First-use tip: same solid island look; on phone it sits below the tool row, never on it. */
+:root[data-layout='quiet'] [data-testid='first-stroke-hint'] > div { border: 0; border-radius: 14px; box-shadow: var(--zd-q-shadow); }
+/* Undo/Redo island: 44px buttons like every other island (phone rail rules made them taller). */
+:root[data-layout='quiet'] .zd-qhistory .zd-rail-btn,
+:root[data-layout='quiet'] .zd-qgroup .zd-rail-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+/* Colour pop-out: same island look. */
+:root[data-layout='quiet'] .zd-colour-pop { border: 0; border-radius: 14px; box-shadow: var(--zd-q-shadow), 0 0 0 1px var(--zd-q-line); }
+/* All Quiet islands share one size (as the mock). The tool groups and paint strip never used the
+   UI-scale zoom, so the menu island and bottom strip drop it too (it also hit the Sheet button twice). */
+:root[data-layout='quiet'] .zd-header,
+:root[data-layout='quiet'] .zd-dock,
+:root[data-layout='quiet'] .zd-dock .zd-plane { zoom: 1; }
+
+/* While a slider in the Scene panel is held (sky, sun, clouds...) the panel fades so the scene behind it can be seen. */
+.zd-panel[data-sheet-id='layers'][data-peek='true'] {
+  opacity: 0.1;
+  transition: opacity 0.12s ease;
+}
+.zd-panel[data-sheet-id='layers'] { transition: opacity 0.2s ease; }
+
+/* View (owner 2026-10-31, "show live"): after a navigator choice is tapped the View menu fades for a moment so
+   the navigator under it can be seen, then comes back. It does not take taps while faded. */

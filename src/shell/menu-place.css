@@ -1,0 +1,28 @@
+/* Position authority for measured menus, at every width (owner 2026-10-26: no phone layout, so the 640 px cut-off went too). */
+html:root[data-layout='quiet'] body [data-menu-placed]:not(.mk-frame),
+html:root[data-layout='quiet'] body #mody-color-studio-modal[data-menu-placed]:not(.mk-frame) {
+  position: fixed !important;
+  inset: auto !important;
+  left: var(--zd-menu-left) !important;
+  top: var(--zd-menu-top) !important;
+  max-height: min(var(--zd-menu-max-height), 700px) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+  translate: none !important;
+}
+html:root[data-layout='quiet'] body .zd-dialog-position[data-menu-placed]:not(.mk-frame) > .zd-dialog {
+  max-height: var(--zd-menu-max-height) !important;
+  min-height: 0;
+}
+html:root[data-layout='quiet'] body .zd-cm[data-menu-placed]:not(.mk-frame) .zd-cm-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Owner 2026-10-31: a menu gets narrower only when a side toolbar column leaves it less room (menuPlace.ts).
+   The id-free :not() pair outranks the menu size rules in menu-sizes.css. */
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) [data-menu-placed]:not(.mk-frame) {
+  max-width: var(--zd-menu-max-width, none) !important;
+}

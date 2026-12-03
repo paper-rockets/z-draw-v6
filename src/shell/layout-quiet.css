@@ -1,0 +1,130 @@
+/* New "Quiet" main-screen layout. Only applies when <html data-layout="quiet">.
+   Step 0: the wrapper adds no box, so nothing moves. Later steps add rules below. */
+.zd-quiet-shell {
+  display: contents;
+}
+
+/* Step 1: top left = menu + file name + Saved in one white island. */
+html[data-layout='quiet'] { --zd-status-h: 0px; }
+html[data-layout='quiet'] .zd-header-left {
+  flex-direction: row;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px 4px 4px;
+  background: var(--zd-surface);
+  border-radius: var(--zd-bar-radius);
+  box-shadow: var(--zd-shadow);
+}
+html[data-layout='quiet'] .zd-header-left .zd-project {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  height: 44px;
+  padding: 0 10px 0 8px;
+}
+html[data-layout='quiet'] .zd-status {
+  min-height: 0;
+  padding: 0 6px 0 0;
+  flex-wrap: nowrap;
+  font-size: var(--text-menu-label);
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Step 2: top right = tool groups; bottom left = Undo/Redo. Same buttons and ids as the old rail. */
+html[data-layout='quiet'] .zd-qtools {
+  position: fixed;
+  z-index: 44;
+  top: calc(var(--zd-safe-top) + var(--zd-gap));
+  right: calc(var(--zd-safe-right) + var(--zd-gap));
+  display: flex;
+  gap: 8px;
+}
+html[data-layout='quiet'] .zd-qgroup,
+html[data-layout='quiet'] .zd-qhistory {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  background: var(--zd-surface);
+  border-radius: var(--zd-bar-radius);
+  box-shadow: var(--zd-shadow);
+}
+html[data-layout='quiet'] .zd-qhistory {
+  position: fixed;
+  z-index: 44;
+  left: calc(var(--zd-safe-left) + var(--zd-gap));
+  bottom: calc(var(--zd-safe-bottom, 0px) + var(--zd-gap));
+}
+html[data-layout='quiet'] .zd-qtools[data-hidden='true'],
+html[data-layout='quiet'] .zd-qhistory[data-hidden='true'] { opacity: 0; pointer-events: none; }
+html[data-layout='quiet'] .zd-qgroup .zd-rail-btn,
+html[data-layout='quiet'] .zd-qhistory .zd-rail-btn {
+  position: static;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+html[data-layout='quiet'] .zd-qgroup .zd-rail-btn[data-active='true'] { background: var(--zd-selected); }
+html[data-layout='quiet'] .zd-qgroup .zd-label,
+html[data-layout='quiet'] .zd-qhistory .zd-label { display: none; }
+
+/* Step 3: left strip = Brush, Colour, Size, Opacity, Pressure, Eyedropper (the old dock cells, same ids). */
+html[data-layout='quiet'] .zd-qpaint {
+  position: fixed;
+  z-index: 44;
+  left: calc(var(--zd-safe-left) + var(--zd-gap));
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  background: var(--zd-surface);
+  border-radius: var(--zd-bar-radius);
+  box-shadow: var(--zd-shadow);
+}
+html[data-layout='quiet'] .zd-qpaint[data-hidden='true'] { opacity: 0; pointer-events: none; }
+html[data-layout='quiet'] .zd-qpaint .zd-dock-cell {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-radius: 12px;
+}
+html[data-layout='quiet'] .zd-qpaint .zd-dock-cell::before,
+html[data-layout='quiet'] .zd-qpaint .zd-dock-cell::after { display: none; }
+html[data-layout='quiet'] .zd-qpaint .zd-dock-cell[data-active='true'] { background: var(--zd-selected); }
+html[data-layout='quiet'] .zd-qpaint .zd-label,
+html[data-layout='quiet'] .zd-qpaint .zd-size-value { display: none; }
+html[data-layout='quiet'] .zd-qpaint .zd-dock-cell svg { width: 22px; height: 22px; }
+html[data-layout='quiet'] .zd-qopacity-wrap { position: relative; }
+html[data-layout='quiet'] .zd-qopacity-pop {
+  position: absolute;
+  left: calc(100% + 14px);
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: var(--zd-menu-s);
+  padding: 8px 14px;
+  background: var(--zd-pop, var(--zd-surface));
+  border: 1px solid var(--zd-line);
+  border-radius: 16px;
+  box-shadow: var(--zd-shadow);
+}
+html[data-layout='quiet'] .zd-qopacity-pop .zd-range { flex: 1; min-width: 0; }
+html[data-layout='quiet'] .zd-qopacity-value { font-size: var(--text-menu-label); min-width: 36px; text-align: right; }
+
+/* Phone: the tool groups drop one row below the menu island; both scale down to compact 36px controls. */

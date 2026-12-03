@@ -1,0 +1,405 @@
+/* Quiet layout, V17 look: a large quiet canvas, thin icons, restrained cyan active states and no permanent
+   boxes around the main tools. Light and Dark share one set of semantic tokens. Imported last, after the
+   phone rules. Only applies to <html data-layout="quiet">. */
+
+/* Main tools have no container: no fill, no shadow, no pill. Menus below keep their own opaque surface. */
+:root[data-layout='quiet'] .zd-header-left,
+:root[data-layout='quiet'] .zd-qgroup,
+:root[data-layout='quiet'] .zd-qhistory,
+:root[data-layout='quiet'] .zd-qpaint,
+:root[data-layout='quiet'] .paperrocket-bottom-dock .zd-dock {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+/* Keep vector edges clean: no blurred halo around toolbar icons. */
+:root[data-layout='quiet'] .zd-qgroup svg,
+:root[data-layout='quiet'] .zd-qhistory svg,
+:root[data-layout='quiet'] .zd-qpaint svg,
+:root[data-layout='quiet'] .zd-dock .zd-dock-cell svg,
+:root[data-layout='quiet'] .zd-header-left svg {
+  filter: none;
+}
+:root[data-layout='quiet'] .zd-qgroup .zd-rail-btn,
+:root[data-layout='quiet'] .zd-qhistory .zd-rail-btn,
+:root[data-layout='quiet'] .zd-qpaint .zd-dock-cell,
+:root[data-layout='quiet'] .zd-dock .zd-dock-cell { color: var(--zd-q-ink); }
+:root[data-layout='quiet'] .zd-qgroup .zd-rail-btn[data-active='true'],
+:root[data-layout='quiet'] .zd-qpaint .zd-dock-cell[data-active='true'],
+:root[data-layout='quiet'] .zd-dock .zd-dock-cell[data-active='true'] {
+  background: transparent;
+  color: var(--zd-q-accent);
+}
+:root[data-layout='quiet'] .zd-qhistory .zd-rail-btn:disabled { opacity: 0.35; }
+:root[data-layout='quiet'] .zd-qgroup .zd-rail-btn:focus-visible,
+:root[data-layout='quiet'] .zd-qhistory .zd-rail-btn:focus-visible,
+:root[data-layout='quiet'] .zd-qpaint .zd-dock-cell:focus-visible,
+:root[data-layout='quiet'] .zd-dock .zd-dock-cell:focus-visible {
+  outline: 2px solid var(--zd-q-accent);
+  outline-offset: -2px;
+}
+
+/* The movable left cluster: brush column with Undo / Redo directly below it. */
+html:root[data-layout='quiet'] .zd-qcluster {
+  --zd-q-cluster-gap: 6px;
+  position: fixed;
+  z-index: 44;
+  left: calc(var(--zd-safe-left) + var(--zd-gap));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--zd-q-cluster-gap);
+}
+html:root[data-layout='quiet'] .zd-qcluster[data-scroll='true'] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+html:root[data-layout='quiet'] .zd-qcluster .zd-qpen,
+html:root[data-layout='quiet'] .zd-qcluster .zd-qpaint,
+html:root[data-layout='quiet'] .zd-qcluster .zd-qhistory {
+  position: static;
+  transform: none;
+  left: auto;
+  top: auto;
+  bottom: auto;
+  padding: 0;
+  margin: 0;
+  gap: var(--zd-q-cluster-gap);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* Equalized square touch targets and centered icons for all tools in the left cluster */
+html:root[data-layout='quiet'] .zd-qcluster :is(.zd-rail-btn, .zd-dock-cell, .zd-qvs, .zd-qopacity-wrap) {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  max-width: 44px !important;
+  max-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+html:root[data-layout='quiet'] .zd-qcluster :is(.zd-label, .zd-qvs-name, .zd-qvs-num, .zd-size-value) {
+  display: none !important;
+}
+html:root[data-layout='quiet'] .zd-qcluster .zd-qvs-face {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 !important;
+}
+
+/* Active marks stay inside the shared target. Icon rhythm itself comes from the group gap, never per-icon margins. */
+html:root[data-layout='quiet'] .zd-qcluster :is(.zd-rail-btn, .zd-dock-cell, .zd-qvs)[data-active='true']::after,
+html:root[data-layout='quiet'] .zd-qcluster :is(.zd-rail-btn, .zd-dock-cell, .zd-qvs)[aria-pressed='true']::after {
+  bottom: 5px !important;
+}
+:root[data-layout='quiet'] .zd-qcluster[data-adjusting='true'] {
+  outline: 1.5px dashed var(--zd-q-accent);
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+:root[data-layout='quiet'] .zd-qcluster-adjust { display: flex; align-items: center; gap: 4px; }
+:root[data-layout='quiet'] .zd-qcluster-grip {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 44px;
+  cursor: ns-resize;
+  touch-action: none;
+  color: var(--zd-q-accent);
+  border-radius: 12px;
+}
+:root[data-layout='quiet'] .zd-qcluster-grip:focus-visible { outline: 2px solid var(--zd-q-accent); }
+:root[data-layout='quiet'] .zd-qcluster-done {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: var(--text-menu-label);
+  color: var(--zd-q-accent);
+  border-radius: 12px;
+}
+
+/* Quiet context menus keep an opaque surface and a restrained shadow. */
+:root[data-layout='quiet'] .zd-colour-pop,
+:root[data-layout='quiet'] .zd-qopacity-pop { background: var(--zd-q-surface); }
+
+/* Top right: one row of six tools. Paired modes (Draw Shape / Assist, Erase part / whole) sit just under it. */
+:root[data-layout='quiet'] .zd-qtools { gap: 0; }
+:root[data-layout='quiet'] .zd-qpair {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  display: flex;
+  gap: 2px;
+  margin-top: 2px;
+}
+:root[data-layout='quiet'] .zd-qchip {
+  min-height: 44px;
+  min-width: 52px;
+  padding: 0 10px;
+  font-size: var(--text-menu-label);
+  font-weight: 500;
+  color: var(--zd-q-muted);
+  background: transparent;
+  border-radius: 12px;
+  text-shadow: 0 0 3px var(--zd-q-halo), 0 0 2px var(--zd-q-halo);
+}
+:root[data-layout='quiet'] .zd-qchip[data-active='true'] { color: var(--zd-q-accent); font-weight: 600; }
+:root[data-layout='quiet'] .zd-qchip:focus-visible { outline: 2px solid var(--zd-q-accent); outline-offset: -2px; }
+
+/* Colour menu: hue ring around the shade square (both layouts: the menu is shared). */
+.zd-colour-wheel { --zd-colour-wheel-size: 200px; --zd-colour-wheel-hole: 75px; --zd-colour-wheel-hole-edge: 76px; --zd-colour-wheel-square: 104px; --zd-colour-wheel-square-half: 52px; position: relative; width: var(--zd-colour-wheel-size); height: var(--zd-colour-wheel-size); margin: 6px auto 10px; }
+html:root[data-layout='quiet'] body .mk-frame.mk-colour .zd-colour-wheel { --zd-colour-wheel-size: 284px; --zd-colour-wheel-hole: 108px; --zd-colour-wheel-hole-edge: 109px; --zd-colour-wheel-square: 146px; --zd-colour-wheel-square-half: 73px; margin: 0 auto; }
+.zd-colour-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--zd-m-hue-ramp));
+  -webkit-mask: radial-gradient(circle, transparent 0 var(--zd-colour-wheel-hole, 75px), var(--zd-m-black) var(--zd-colour-wheel-hole-edge, 76px));
+  mask: radial-gradient(circle, transparent 0 var(--zd-colour-wheel-hole, 75px), var(--zd-m-black) var(--zd-colour-wheel-hole-edge, 76px));
+  touch-action: none;
+  cursor: pointer;
+}
+.zd-colour-ring:focus-visible { outline: 2px solid var(--zd-q-accent); outline-offset: 2px; }
+.zd-colour-wheel .zd-colour-sv {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--zd-colour-wheel-square, 104px);
+  height: var(--zd-colour-wheel-square, 104px);
+  margin: calc(0px - var(--zd-colour-wheel-square-half, 52px)) 0 0 calc(0px - var(--zd-colour-wheel-square-half, 52px));
+  z-index: 1;
+}
+.zd-colour-ring .zd-colour-knob { width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+
+/* Size and opacity read as buttons (a small picture and the number), like the concept. Dragging up or down on them
+   still changes the value and a tap still opens the panel, so no function is lost. */
+.zd-qvs-face { display: none; }
+:root[data-layout='quiet'] .zd-qvs {
+  width: 44px;
+  height: 62px;
+  margin: 0;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+:root[data-layout='quiet'] .zd-qvs .zd-qvs-track,
+:root[data-layout='quiet'] .zd-qvs .zd-qvs-val,
+:root[data-layout='quiet'] .zd-qvs-size::after { display: none; }
+:root[data-layout='quiet'] .zd-qvs-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--zd-q-ink);
+  pointer-events: none;
+}
+:root[data-layout='quiet'] .zd-qvs[data-active='true'] .zd-qvs-face,
+:root[data-layout='quiet'] .zd-qvs-on .zd-qvs-face { color: var(--zd-q-accent); }
+:root[data-layout='quiet'] .zd-qvs-num { font-size: var(--text-menu-tiny); font-variant-numeric: tabular-nums; color: var(--zd-q-muted); }
+:root[data-layout='quiet'] .zd-qvs-checker {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--zd-m-check-a) 0 25%, var(--zd-m-check-b) 0 50%) 0 0 / 8px 8px;
+  box-shadow: 0 0 0 1px var(--zd-q-line);
+}
+:root[data-layout='quiet'] .zd-qvs[data-look='true'] .zd-qvs-checker { background: var(--brush-look) center / cover no-repeat; }
+:root[data-layout='quiet'] .zd-qvs:focus-visible { outline: 2px solid var(--zd-q-accent); outline-offset: -2px; border-radius: 12px; }
+
+/* Home button, top left. */
+:root[data-layout='quiet'] .zd-qhome {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--zd-q-ink);
+  background: transparent;
+}
+/* Undo / Redo continue the same uninterrupted rhythm as the paint controls. */
+html:root[data-layout='quiet'] .zd-qcluster .zd-qhistory { position: relative; }
+
+/* One icon style everywhere (V17): thin line, one size, same family. Phone keeps tighter spacing. */
+:root[data-layout='quiet'] { --zd-q-icon: 24px; --zd-q-gap: 6px; }
+html[data-layout='quiet'] :is(.zd-qgroup .zd-rail-btn, .zd-qhistory .zd-rail-btn, .zd-qpaint .zd-dock-cell, .zd-dock .zd-dock-cell, .zd-qhome, .zd-btn.zd-reset-view, .zd-qvs-face, .zd-plane-handle .zd-qsheet-icon, .zd-selection-bar button) svg:not(.zd-qsheet-caret) {
+  width: var(--zd-q-icon);
+  height: var(--zd-q-icon);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+html[data-layout='quiet'] .zd-qvs-face svg circle[fill='currentColor'] { stroke: none; }
+/* Same gaps between buttons in all three groups. */
+:root[data-layout='quiet'] .zd-qgroup,
+:root[data-layout='quiet'] .zd-qcluster .zd-qpaint,
+:root[data-layout='quiet'] .zd-qcluster .zd-qhistory { gap: var(--zd-q-gap); }
+html[data-layout='quiet'] .zd-dock .zd-dock-bar { gap: var(--zd-q-gap); }
+/* Sheet / Surface / In the air: no grey box; the active mode is identified by colour only. */
+html[data-layout='quiet'] .zd-qseg { background: transparent; padding: 0; gap: 2px; }
+html[data-layout='quiet'] .zd-qseg button {
+  position: relative;
+  background: transparent;
+  box-shadow: none;
+  color: var(--zd-q-muted);
+}
+html[data-layout='quiet'] .zd-qseg button[aria-pressed='true'] {
+  background: transparent;
+  box-shadow: none;
+  color: var(--zd-q-accent);
+  font-weight: 600;
+}
+html[data-layout='quiet'] .zd-qseg button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--zd-q-accent);
+}
+
+/* Bottom strip stays light: Sheet menu, the Sheet / Surface / In the air pill and one Add button.
+   The old "Where to draw" cell repeats the pill; Guide moved to the top-right row. */
+html[data-layout='quiet'] .zd-dock [data-testid='dock-where'] { display: none; }
+
+/* Guide panel (top right): Sheet, Surface / In the air and the guide tools. No bottom bar any more. */
+:root[data-layout='quiet'] .zd-qguide {
+  position: fixed;
+  z-index: 46;
+  top: calc(var(--zd-safe-top, 0px) + 64px);
+  right: calc(var(--zd-safe-right, 0px) + var(--zd-gap, 8px));
+  width: min(var(--zd-menu-m), calc(100vw - 16px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 10px 10px;
+  background: var(--zd-q-surface);
+  border: 1px solid var(--zd-q-line);
+  border-radius: 14px;
+  color: var(--zd-q-ink);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 18%);
+}
+:root[data-layout='quiet'] .zd-qguide-head { display: flex; align-items: center; justify-content: space-between; font-size: var(--text-menu-title); font-weight: 600; }
+:root[data-layout='quiet'] .zd-qguide-x { width: 36px; height: 36px; min-width: 36px; border-radius: 10px; color: var(--zd-q-muted); }
+:root[data-layout='quiet'] .zd-qguide .zd-plane.paperrocket-plane-widget { position: static; width: auto; padding: 0; background: transparent; border: 0; box-shadow: none; }
+:root[data-layout='quiet'] .zd-qguide .zd-btn.zd-plane-handle { min-height: 44px; padding: 0 8px; flex-direction: row; gap: 6px; background: transparent; color: var(--zd-q-ink); font-size: var(--text-menu-body); }
+:root[data-layout='quiet'] .zd-qguide .zd-qseg { flex-wrap: wrap; }
+:root[data-layout='quiet'] .zd-qguide-row {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px; width: 100%;
+  font-size: var(--text-menu-body); color: var(--zd-q-ink); border-radius: 10px; text-align: left;
+  border-top: 1px solid var(--zd-q-line);
+}
+:root[data-layout='quiet'] .zd-qguide-row svg { width: var(--zd-q-icon); height: var(--zd-q-icon); stroke-width: 1.35; }
+
+/* Bottom centre: one mode pill, icons only (In the air, Sheet, Surface), like the reference. Same 44px targets and
+   24px icons as the other tool groups, on a solid surface. Hidden while a selection bar or guide owns the bottom. */
+:root[data-layout='quiet'] .zd-qmodes-dock {
+  position: fixed;
+  z-index: 44;
+  left: 50%;
+  bottom: calc(var(--zd-safe-bottom, 0px) + 16px);
+  transform: translateX(-50%);
+}
+:root[data-layout='quiet'] .zd-qmodes-dock[data-hidden='true'],
+html[data-layout='quiet']:has([data-selection-action-bar]) .zd-qmodes-dock,
+html[data-layout='quiet']:has([data-quiet-guide]) .zd-qmodes-dock { display: none; }
+:root[data-layout='quiet'] .zd-qmodes {
+  display: flex;
+  gap: var(--zd-q-gap);
+  padding: 4px;
+  background: var(--zd-q-surface);
+  border: 1px solid var(--zd-q-line);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 14%);
+}
+:root[data-layout='quiet'] .zd-qmode {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--zd-q-muted);
+  background: transparent;
+  transition: background-color 160ms ease-out, color 160ms ease-out;
+}
+:root[data-layout='quiet'] .zd-qmode svg { width: var(--zd-q-icon); height: var(--zd-q-icon); stroke-width: 1.35; }
+:root[data-layout='quiet'] .zd-qmode:hover { color: var(--zd-q-ink); }
+:root[data-layout='quiet'] .zd-qmode[aria-pressed='true'] { background: var(--zd-q-accent-soft); color: var(--zd-q-accent); }
+:root[data-layout='quiet'] .zd-qmode:focus-visible { outline: 2px solid var(--zd-q-accent); outline-offset: -2px; }
+:root[data-layout='quiet'] .zd-qmode:active { transform: scale(0.97); }
+:root[data-layout='quiet'] .zd-qmode-text { font-size: var(--text-menu-label); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-layout='quiet'] .zd-qmode { transition: none; }
+  :root[data-layout='quiet'] .zd-qmode:active { transform: none; }
+}
+
+/* Select job: the same solid pill as the draw modes. Move / Bend tabs on top, action icons underneath. */
+
+/* Owner: no pill. Bottom icons float like the other tool groups: no container, cyan when active, faint halo. */
+:root[data-layout='quiet'] .zd-qmodes {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+:root[data-layout='quiet'] .zd-qmode { color: var(--zd-q-ink); }
+:root[data-layout='quiet'] .zd-qmode[aria-pressed='true'] { background: transparent; color: var(--zd-q-accent); }
+:root[data-layout='quiet'] .zd-qmode svg {
+  filter: none;
+}
+
+/* The owner's colourful icon set (AppIcon). Bodies are cream in Dark and deep ink in Light so they read on
+   both; holes take the canvas colour. Active tools get a small cyan bar under the icon (no box). */
+:root.dark { --zd-ic-cut: var(--zd-q-bg); }
+.zd-appicon { display: inline-grid; place-items: center; flex: 0 0 auto; width: var(--zd-q-icon, 24px); height: var(--zd-q-icon, 24px); line-height: 0; }
+.zd-appicon { color: var(--zd-ic-base); }
+.zd-appicon svg { width: 100% !important; height: 100% !important; display: block; }
+html[data-layout='quiet'] :is(.zd-qgroup .zd-rail-btn, .zd-qpaint .zd-dock-cell) { position: relative; }
+html[data-layout='quiet'] :is(.zd-qgroup .zd-rail-btn, .zd-qpaint .zd-dock-cell)[data-active='true']::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 14px;
+  height: 2px;
+  margin-left: -7px;
+  border-radius: 1px;
+  background: var(--zd-q-accent);
+}
+/* Brush button: the owner's brush-shape icon in the quiet layout; the classic layout keeps its live stroke preview. */
+.zd-brush-icon { display: none; }
+html[data-layout='quiet'] .zd-qpaint .zd-brush-icon { display: inline-grid; }
+html[data-layout='quiet'] .zd-qpaint [data-testid='dock-brush'] .zd-brush-mini { display: none; }
+/* Colourful icons: an active tool is marked only by the cyan bar under it, never a grey box. */
+html[data-layout='quiet'] :is(.zd-qgroup .zd-rail-btn, .zd-qpaint .zd-dock-cell)[aria-pressed='true'],
+html[data-layout='quiet'] :is(.zd-qgroup .zd-rail-btn, .zd-qpaint .zd-dock-cell)[data-active='true'] { background: transparent; box-shadow: none; }
+html[data-layout='quiet'] :is(.zd-qgroup .zd-rail-btn, .zd-qpaint .zd-dock-cell)[aria-pressed='true']::after {
+  content: ''; position: absolute; left: 50%; bottom: 3px; width: 14px; height: 2px; margin-left: -7px; border-radius: 1px; background: var(--zd-q-accent);
+}
+
+/* Pen button: first button of the left strip (moved from the top-right row). */
+html[data-layout='quiet'] .zd-qpen { display: flex; justify-content: center; }
+html[data-layout='quiet'] .zd-qpen .zd-rail-btn { position: relative; width: 36px; height: 36px; min-width: 36px; min-height: 36px; padding: 0; background: transparent; border: 0; box-shadow: none; display: inline-flex; align-items: center; justify-content: center; }
+html[data-layout='quiet'] .zd-qpen .zd-label { display: none; }
+html[data-layout='quiet'] .zd-qpen .zd-appicon { width: var(--zd-q-icon, 24px); height: var(--zd-q-icon, 24px); display: inline-flex; }
+html[data-layout='quiet'] .zd-qpen .zd-appicon svg { width: 100%; height: 100%; }
+html[data-layout='quiet'] .zd-qpen .zd-rail-btn[data-active='true']::after {
+  content: ''; position: absolute; left: 50%; bottom: 3px; width: 14px; height: 2px; margin-left: -7px; border-radius: 1px; background: var(--zd-q-accent);
+}
+/* Pen moved to the left strip (.zd-qpen): same floating look as the rest of the strip. */
+html[data-layout='quiet'] .zd-qpen { background: transparent; border: 0; box-shadow: none; }
+html[data-layout='quiet'] .zd-qpen .zd-rail-btn { position: relative; background: transparent !important; box-shadow: none; color: var(--zd-q-ink); }
+html[data-layout='quiet'] .zd-qpen .zd-rail-btn .zd-label { display: none; }
+html[data-layout='quiet'] .zd-qpen .zd-rail-btn[aria-pressed='true']::after {
+  content: ''; position: absolute; left: 50%; bottom: 3px; width: 14px; height: 2px; margin-left: -7px; border-radius: 1px; background: var(--zd-q-accent);
+}

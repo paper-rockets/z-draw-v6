@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shader Demos Viewer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #101216;
+      color: #e2e8f0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    header {
+      background: #181b22;
+      border-bottom: 1px solid #2d323f;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .title {
+      font-weight: 600;
+      font-size: 14px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      background: #2563eb;
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: #232733;
+      color: #cbd5e1;
+      border: 1px solid #333a4c;
+      padding: 6px 12px;
+      font-size: 13px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: #2f3445;
+      color: #fff;
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #3b82f6;
+      font-weight: 600;
+    }
+    .tab-btn.highlight {
+      border-color: #f59e0b;
+      color: #fde68a;
+    }
+    .tab-btn.highlight.active {
+      background: #d97706;
+      border-color: #fbbf24;
+      color: #fff;
+    }
+    .direct-links {
+      margin-left: auto;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .direct-links a {
+      color: #60a5fa;
+      text-decoration: none;
+      margin-left: 8px;
+    }
+    .direct-links a:hover {
+      text-decoration: underline;
+    }
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #0a0b10;
+    }
+    @media (max-width: 900px) {
+      header {
+        padding: 8px 10px;
+        gap: 6px;
+      }
+      .direct-links {
+        display: none;
+      }
+      .tab-btn {
+        padding: 5px 8px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">
+      Shader Demos
+      <span class="badge">8 Live Demos</span>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn highlight active" onclick="switchShader('nexus_glass')">✨ 1. Liquid Wobble Glass</button>
+      <button class="tab-btn highlight" onclick="switchShader('nexus_swarm')">✨ 2. Golden Swarm Stream</button>
+      <button class="tab-btn highlight" onclick="switchShader('shaderpark')">✨ Shader Park (14)</button>
+      <button class="tab-btn highlight" onclick="switchShader('cosmic')">✨ Cosmic Textures (600)</button>
+      <button class="tab-btn" onclick="switchShader('nexus')">Volatile Nexus (Full)</button>
+      <button class="tab-btn" onclick="switchShader('hologram')">Hologram</button>
+      <button class="tab-btn" onclick="switchShader('matcap')">Matcap Surface</button>
+      <button class="tab-btn" onclick="switchShader('glass')">Glass Transmission</button>
+    </div>
+    <div class="direct-links">
+      Open:
+      <a href="/demo_nexus_glass.html" target="_blank">Wobble Glass</a>
+      <a href="/demo_nexus_swarm.html" target="_blank">Swarm</a>
+      <a href="/demo_shader_park.html" target="_blank">Shader Park</a>
+      <a href="/demo_cosmic_textures.html" target="_blank">Cosmic</a>
+      <a href="/demo_volatile_nexus.html" target="_blank">Full Nexus</a>
+    </div>
+  </header>
+
+  <iframe id="viewFrame" src="/demo_nexus_glass.html"></iframe>
+
+  <script>
+    const urls = {
+      'nexus_glass': '/demo_nexus_glass.html',
+      'nexus_swarm': '/demo_nexus_swarm.html',
+      'shaderpark': '/demo_shader_park.html',
+      'cosmic': '/demo_cosmic_textures.html',
+      'nexus': '/demo_volatile_nexus.html',
+      'hologram': '/demo_hologram.html',
+      'matcap': '/demo_matcap.html',
+      'glass': '/demo_glass.html'
+    };
+
+    function switchShader(name) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = Array.from(document.querySelectorAll('.tab-btn')).find(b => {
+        if (name === 'nexus_glass') return b.textContent.includes('1. Liquid Wobble Glass');
+        if (name === 'nexus_swarm') return b.textContent.includes('2. Golden Swarm Stream');
+        if (name === 'shaderpark') return b.textContent.includes('Shader Park');
+        if (name === 'cosmic') return b.textContent.includes('Cosmic Textures');
+        if (name === 'nexus') return b.textContent.includes('Volatile Nexus (Full)');
+        if (name === 'hologram') return b.textContent.includes('Hologram');
+        if (name === 'matcap') return b.textContent.includes('Matcap');
+        if (name === 'glass') return b.textContent.includes('Glass Transmission');
+        return false;
+      });
+      if (activeBtn) activeBtn.classList.add('active');
+      document.getElementById('viewFrame').src = urls[name];
+    }
+  </script>
+</body>
+</html>

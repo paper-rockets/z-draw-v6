@@ -1,0 +1,11 @@
+/* Shared "Transform options" menu for the Crown, Collar and Spatial gizmos (same content as the Puck's). Grey menu look, solid. */
+.zd-gizmo-gear { position: fixed; z-index: 45; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--zd-m-line, rgb(0 0 0 / 12%)); background: var(--zd-m-surface, #e9e9e7); color: var(--zd-m-ink, #252525); touch-action: manipulation; }
+.zd-gizmo-options { position: fixed; z-index: 46; bottom: 56px; width: 300px; max-height: min(70dvh, 560px); overflow: auto; overscroll-behavior: contain; padding: 12px; border-radius: 16px; background: var(--zd-m-surface, #e9e9e7); border: 1px solid var(--zd-m-line, rgb(0 0 0 / 12%)); color: var(--zd-m-ink, #252525); box-shadow: 0 6px 22px rgb(0 0 0 / 22%); }
+.zd-gizmo-options-head { display: flex; align-items: center; justify-content: space-between; font-weight: 600; margin-bottom: 8px; }
+.zd-gizmo-options-head button { width: 36px; height: 36px; display: grid; place-items: center; background: transparent; border: 0; color: inherit; }
+.zd-gizmo-options-views { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+.zd-gizmo-options-views button, .zd-gizmo-options > button { min-height: 40px; border-radius: 10px; border: 0; background: var(--zd-m-surface-2, #dadad8); color: inherit; font: inherit; touch-action: manipulation; }
+.zd-gizmo-options p { font-size: 13px; line-height: 1.4; }
+.zd-gizmo-options-left { left: 84px; }
+.zd-gizmo-options-right { right: 12px; }
+@media (max-width: 480px) { .zd-gizmo-options { width: min(300px, calc(100vw - 96px)); } }

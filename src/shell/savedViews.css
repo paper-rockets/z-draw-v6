@@ -1,0 +1,47 @@
+/* Saved views card: one solid card, same material as the replay bar and shell menus. No blur. */
+html .zd-views {
+  --zd-views-accent: var(--zd-m-accent);
+  --zd-views-on-accent: var(--zd-m-on-accent);
+  position: fixed;
+  z-index: 60;
+  top: calc(var(--zd-safe-top, 0px) + 64px);
+  left: 50%;
+  translate: -50% 0;
+  width: min(var(--zd-menu-m), calc(100vw - 32px));
+  max-height: calc(100vh - 140px);
+  display: flex;
+  flex-direction: column;
+  background: var(--zd-pop);
+  color: var(--zd-text);
+  border: 1px solid var(--zd-pop-line, rgb(32 38 47 / 12%));
+  border-radius: 16px;
+  box-shadow: 0 5px 22px rgb(20 28 40 / 14%);
+  padding: 10px 10px 10px 16px;
+  font-family: inherit;
+}
+html .zd-views-head { display: flex; align-items: center; gap: 8px; }
+html .zd-views-title { flex: 1; margin: 0; font-size: var(--text-menu-title); font-weight: 650; letter-spacing: -0.01em; }
+html .zd-views-hint { margin: 0 0 8px; padding-right: 6px; font-size: var(--text-menu-body); line-height: 1.4; color: var(--zd-text-2); }
+html .zd-views-icon {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center;
+  border: 0; border-radius: 12px; background: transparent; color: var(--zd-text); cursor: pointer;
+}
+html .zd-views-icon:hover { background: var(--zd-pop-field); }
+html .zd-views-list { list-style: none; margin: 0 0 6px; padding: 0; overflow-y: auto; }
+html .zd-views-item { display: flex; align-items: center; gap: 4px; }
+html .zd-views-go {
+  flex: 1; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 10px;
+  border: 0; border-radius: 12px; background: transparent; color: inherit; font: inherit; font-size: var(--text-menu-body); font-weight: 600; text-align: left; cursor: pointer;
+}
+html .zd-views-go:hover { background: var(--zd-pop-field); }
+html .zd-views-tag { font-size: var(--text-menu-label); font-weight: 600; color: var(--zd-text-2); }
+html .zd-views-foot { padding: 0 6px 0 0; }
+html .zd-views-save {
+  min-height: 44px; padding: 0 16px 0 12px; display: inline-flex; align-items: center; gap: 6px;
+  border: 0; border-radius: 12px; background: var(--zd-views-accent); color: var(--zd-views-on-accent);
+  font: inherit; font-size: var(--text-menu-body); font-weight: 600; cursor: pointer;
+}
+html .zd-views button:focus-visible { outline: 2px solid var(--zd-views-accent); outline-offset: 2px; }
+@media (min-width: 900px) {
+  html .zd-views { left: auto; right: calc(var(--zd-safe-right, 0px) + 20px); translate: none; top: calc(var(--zd-safe-top, 0px) + 68px); }
+}

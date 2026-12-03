@@ -1,0 +1,10 @@
+/* Focus mode (src/shell/focusMode.tsx): everything except the drawing and the way back is hidden. */
+html[data-focus='on'] body > *:not(:has(canvas)):not(.zd-focus-exit),
+html[data-focus='on'] .paperrocket-ui > *:not(:has(canvas)) { display: none !important; }
+.zd-focus-exit {
+  position: fixed; left: 12px; bottom: 12px; z-index: 1000;
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border-radius: 12px; border: 1px solid var(--zd-q-line, #4a4c53); background: var(--zd-q-surface, #2a2a2a); color: #f2ede6;
+  opacity: 0.55; cursor: pointer; touch-action: manipulation;
+}
+.zd-focus-exit:hover, .zd-focus-exit:active { opacity: 1; }

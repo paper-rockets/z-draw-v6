@@ -1,0 +1,603 @@
+/* Mobile-first Studio shell. The protected 3D axis gizmo is intentionally untouched. */
+
+#mody-autosave-indicator { display: none !important; }
+
+/* Retired duplicate navigation pod. The axis gizmo and native gestures remain. */
+#viewport-camera-control-pod,
+#viewport-nav-pod-wakeup { display: none !important; }
+
+.paperrocket-studio-rail {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  padding: 0;
+  transform: none;
+  pointer-events: none;
+}
+
+.paperrocket-studio-rail-inner { display: contents; }
+
+/* Four persistent work modes. Everything else is contextual. */
+.paperrocket-studio-mode-group {
+  position: fixed;
+  top: 50%;
+  right: 8px;
+  z-index: 50;
+  display: flex;
+  width: 58px;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 4px 3px;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 18px;
+  background: rgb(17 19 24 / 94%);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 28%);
+  transform: translateY(-50%);
+  transition: transform 180ms ease-out, opacity 180ms ease-out;
+  pointer-events: auto;
+}
+.paperrocket-studio-mode-group::-webkit-scrollbar {
+  display: none;
+}
+
+.paperrocket-studio-rail[data-theme='light'] .paperrocket-studio-mode-group {
+  border-color: rgb(35 28 20 / 12%);
+  background: rgb(247 244 238 / 96%);
+  box-shadow: 0 12px 28px rgb(35 28 20 / 13%);
+}
+
+.paperrocket-studio-mode {
+  width: 50px;
+  min-width: 50px;
+  height: auto;
+  min-height: 48px;
+  padding: 4px 2px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.paperrocket-studio-mode-label {
+  display: block;
+  font-size: var(--text-menu-tiny);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Phone-specific labeled tool presentation */
+
+/* Five focused drawing controls stay centered at the bottom. Each shortcut
+   opens only the control it names; the Draw panel remains the full workspace. */
+.paperrocket-studio-quick-group {
+  position: fixed;
+  left: 50%;
+  bottom: max(7px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(calc(100% - 16px), 220px);
+  min-height: 62px;
+  padding: 4px;
+  gap: 2px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 19px;
+  background: rgb(17 19 24 / 95%);
+  box-shadow: 0 -10px 30px rgb(0 0 0 / 28%);
+  transform: translateX(-50%);
+  transition: transform 180ms ease-out, opacity 180ms ease-out;
+  pointer-events: auto;
+}
+
+.paperrocket-placement-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.paperrocket-placement-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  min-height: 64px;
+  padding: 7px 5px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font-size: var(--text-menu-label);
+  font-weight: 650;
+  letter-spacing: .01em;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.paperrocket-placement-choice[data-active='true'] {
+  background: rgb(255 255 255 / 12%);
+}
+
+.paperrocket-studio-rail[data-theme='light'] .paperrocket-placement-choice[data-active='true'] {
+  background: rgb(35 28 20 / 9%);
+}
+
+.paperrocket-studio-rail[data-theme='light'] .paperrocket-studio-quick-group {
+  border-color: rgb(35 28 20 / 12%);
+  background: rgb(247 244 238 / 97%);
+  box-shadow: 0 -10px 28px rgb(35 28 20 / 13%);
+}
+
+.paperrocket-studio-quick {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 5px 2px 4px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.paperrocket-studio-quick-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--text-menu-tiny);
+  line-height: 1;
+  letter-spacing: .01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.paperrocket-studio-quick--color > span:first-child { width: 22px; height: 22px; }
+
+.paperrocket-studio-mode[data-active='true'],
+.paperrocket-studio-quick[data-active='true'] {
+  background: rgb(255 255 255 / 12%) !important;
+  color: white;
+}
+
+.paperrocket-studio-rail[data-theme='light'] .paperrocket-studio-mode[data-active='true'],
+.paperrocket-studio-rail[data-theme='light'] .paperrocket-studio-quick[data-active='true'] {
+  background: rgb(35 28 20 / 9%) !important;
+  color: rgb(23 23 23);
+}
+
+.paperrocket-studio-expand { display: none; }
+
+.paperrocket-studio-rail[data-dock-position='left'] .paperrocket-studio-mode-group { left: 8px; right: auto; }
+.paperrocket-studio-rail[data-dock-position='right'] .paperrocket-studio-mode-group { left: auto; right: 8px; }
+/* Auto keeps the main tool rail on the left on every device. A manually pinned
+   right rail carries its inspector to the right via the shared panel rule. */
+.paperrocket-studio-rail[data-dock-position='auto'] .paperrocket-studio-mode-group { left: 8px; right: auto; }
+
+.paperrocket-studio-rail[data-hidden='true'] .paperrocket-studio-quick-group {
+  opacity: 0;
+  transform: translate(-50%, calc(100% + 20px));
+  pointer-events: none;
+}
+
+.paperrocket-studio-rail[data-hidden='true'] .paperrocket-studio-mode-group,
+.paperrocket-studio-rail[data-dock-position='right'][data-hidden='true'] .paperrocket-studio-mode-group {
+  opacity: 0;
+  transform: translate(calc(100% + 20px), -50%);
+  pointer-events: none;
+}
+
+.paperrocket-studio-rail[data-dock-position='left'][data-hidden='true'] .paperrocket-studio-mode-group {
+  opacity: 0;
+  transform: translate(calc(-100% - 20px), -50%);
+  pointer-events: none;
+}
+
+.paperrocket-studio-rail[data-dock-position='auto'][data-hidden='true'] .paperrocket-studio-mode-group {
+  opacity: 0;
+  transform: translate(calc(-100% - 20px), -50%);
+  pointer-events: none;
+}
+
+.paperrocket-studio-dock-reveal {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  width: 22px;
+  height: 48px;
+  border-radius: 12px 0 0 12px;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+.paperrocket-studio-rail[data-hidden='true'] + .paperrocket-studio-dock-reveal,
+.paperrocket-studio-rail[data-hidden='true'] .paperrocket-studio-dock-reveal {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.paperrocket-studio-dock-reveal[data-dock-position='left'] {
+  left: 0;
+  right: auto;
+  border-radius: 0 12px 12px 0;
+}
+
+.paperrocket-studio-shelf {
+  position: fixed !important;
+  left: max(72px, calc(env(safe-area-inset-left) + 72px)) !important;
+  right: auto !important;
+  top: 50% !important;
+  bottom: auto !important;
+  height: auto !important;
+  max-height: min(72dvh, calc(100dvh - 120px)) !important;
+  width: min(calc(100vw - 84px), var(--studio-menu-compact, 280px)) !important;
+  max-width: var(--studio-menu-compact, 280px) !important;
+  margin-left: 0 !important;
+  transform: translateY(-50%) !important;
+}
+
+.paperrocket-studio-shelf--size {
+  width: min(calc(100vw - 84px), 230px) !important;
+  max-width: 230px !important;
+}
+
+.paperrocket-studio-shelf--compact,
+.paperrocket-studio-shelf--wide,
+.paperrocket-studio-shelf--brush {
+  width: min(calc(100vw - 84px), var(--studio-menu-wide, 320px)) !important;
+  max-width: var(--studio-menu-wide, 320px) !important;
+}
+
+.paperrocket-studio-rail[data-dock-position='right'] .paperrocket-studio-shelf {
+  left: auto !important;
+  right: max(72px, calc(env(safe-area-inset-right) + 72px)) !important;
+  transform: translateY(-50%) !important;
+}
+
+.paperrocket-context-panel {
+  left: 8px;
+  right: auto;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  width: min(calc(100vw - 16px), var(--studio-menu-wide));
+  max-width: var(--studio-menu-wide);
+  max-height: min(68dvh, calc(100dvh - 132px));
+  border-radius: 20px;
+  animation-name: enter;
+}
+
+/* Phone: the Select sheet stays short and does not dim the drawing, so the
+   selection outline stays visible while choosing what to select. */
+
+/* Tablet portrait: lower sheet leaving 65-75% artwork area open, with >=18px clearance above bottom dock */
+@media (max-width: 1023px) and (orientation: portrait) {
+  .paperrocket-studio-quick-group {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(calc(100% - 24px), 220px);
+    min-height: 62px;
+  }
+
+  .paperrocket-studio-rail[data-dock-position='auto'] .paperrocket-studio-mode-group {
+    left: 10px;
+    right: auto;
+  }
+
+  .paperrocket-studio-rail[data-dock-position='auto'][data-hidden='true'] .paperrocket-studio-mode-group {
+    transform: translate(calc(-100% - 20px), -50%);
+  }
+
+  .paperrocket-studio-dock-reveal[data-dock-position='auto'] {
+    left: 0;
+    right: auto;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .paperrocket-pro-panel[data-mode='select'],
+  .paperrocket-pro-panel[data-mode='layers'],
+  .paperrocket-pro-panel[data-mode='deform'],
+  .paperrocket-context-panel {
+    left: max(72px, calc(env(safe-area-inset-left) + 72px)) !important;
+    right: auto !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    width: min(var(--studio-menu-width, var(--studio-menu-wide)), calc(100vw - 120px)) !important;
+    max-width: var(--studio-menu-width, var(--studio-menu-wide)) !important;
+    height: auto !important;
+    max-height: min(76dvh, calc(100dvh - 120px)) !important;
+    border-radius: 20px !important;
+  }
+
+  .paperrocket-pro-panel[data-mode='create'] {
+    left: 50% !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+    transform: translateX(-50%) !important;
+    width: min(var(--studio-menu-width, var(--studio-menu-wide)), calc(100vw - 120px)) !important;
+    max-width: var(--studio-menu-width, var(--studio-menu-wide)) !important;
+    height: auto !important;
+    max-height: min(72dvh, calc(100dvh - 190px)) !important;
+    border-radius: 20px !important;
+  }
+
+  .paperrocket-context-backdrop { display: none; }
+}
+
+/* Tablet landscape and desktop: side inspector alongside rail */
+@media (min-width: 1024px), ((min-width: 700px) and (orientation: landscape)) {
+  .paperrocket-studio-quick-group {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(calc(100% - 24px), 220px);
+    min-height: 62px;
+  }
+
+  .paperrocket-studio-rail[data-dock-position='auto'] .paperrocket-studio-mode-group {
+    left: 10px;
+    right: auto;
+  }
+
+  .paperrocket-studio-rail[data-dock-position='auto'][data-hidden='true'] .paperrocket-studio-mode-group {
+    transform: translate(calc(-100% - 20px), -50%);
+  }
+
+  .paperrocket-studio-dock-reveal[data-dock-position='auto'] {
+    left: 0;
+    right: auto;
+    border-radius: 0 12px 12px 0;
+  }
+
+  .paperrocket-pro-panel[data-mode='select'],
+  .paperrocket-pro-panel[data-mode='layers'],
+  .paperrocket-pro-panel[data-mode='deform'],
+  .paperrocket-context-panel {
+    left: max(72px, calc(env(safe-area-inset-left) + 72px)) !important;
+    right: auto !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    width: min(var(--studio-menu-width, var(--studio-menu-wide)), calc(100vw - 160px)) !important;
+    max-width: var(--studio-menu-width, var(--studio-menu-wide)) !important;
+    height: auto !important;
+    max-height: min(65dvh, calc(100dvh - 160px)) !important;
+    border-radius: 20px !important;
+  }
+
+  .paperrocket-pro-panel[data-mode='create'] {
+    left: 50% !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: calc(78px + env(safe-area-inset-bottom)) !important;
+    transform: translateX(-50%) !important;
+    width: min(var(--studio-menu-width, var(--studio-menu-wide)), calc(100vw - 160px)) !important;
+    max-width: var(--studio-menu-width, var(--studio-menu-wide)) !important;
+    height: auto !important;
+    max-height: min(48dvh, 420px) !important;
+    border-radius: 20px !important;
+  }
+
+  .paperrocket-studio-rail[data-dock-position='right'] ~ .paperrocket-pro-panel,
+  .paperrocket-pro-panel[data-dock-position='right'] {
+    left: auto !important;
+    right: max(72px, calc(env(safe-area-inset-right) + 72px)) !important;
+    transform: translateY(-50%) !important;
+  }
+
+  .paperrocket-context-backdrop { display: none; }
+}
+
+.paperrocket-brush-card { isolation: isolate; }
+
+.paperrocket-brush-card:focus-visible,
+.paperrocket-studio-mode:focus-visible,
+.paperrocket-studio-quick:focus-visible,
+.paperrocket-placement-choice:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paperrocket-studio-mode-group,
+  .paperrocket-studio-quick-group { transition: none; }
+}
+
+/* Touch device hover gating: prevent sticky hover on touchscreens */
+@media (hover: none) and (pointer: coarse) {
+  .paperrocket-studio-mode:hover,
+  .paperrocket-placement-choice:hover,
+  .paperrocket-brush-card:hover {
+    background-color: inherit;
+    border-color: inherit;
+  }
+}
+
+/* ================================================================
+   Bottom Dock: drawing controls + plane widget
+   ================================================================ */
+
+.paperrocket-bottom-dock {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  padding: 0;
+  pointer-events: none;
+}
+
+.paperrocket-bottom-dock-inner {
+  position: fixed;
+  left: 50%;
+  bottom: max(7px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  transform: translateX(-50%);
+  transition: transform 180ms ease-out, opacity 180ms ease-out;
+  pointer-events: auto;
+}
+
+.paperrocket-bottom-dock[data-hidden='true'] .paperrocket-bottom-dock-inner {
+  opacity: 0;
+  transform: translate(-50%, calc(100% + 20px));
+  pointer-events: none;
+}
+
+/* Plane widget */
+.paperrocket-plane-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 68px;
+  padding: 6px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 16px;
+  background: rgb(17 19 24 / 94%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+
+.paperrocket-plane-widget--light {
+  border-color: rgb(35 28 20 / 12%);
+  background: rgb(247 244 238 / 96%);
+  box-shadow: 0 8px 22px rgb(35 28 20 / 13%);
+}
+
+.paperrocket-plane-handle {
+  min-width: 56px;
+  min-height: 44px;
+  padding: 6px 10px;
+}
+
+/* Drawing controls group */
+.paperrocket-drawing-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 19px;
+  background: rgb(17 19 24 / 95%);
+  box-shadow: 0 -10px 30px rgb(0 0 0 / 28%);
+}
+
+.paperrocket-bottom-dock[data-theme='light'] .paperrocket-drawing-controls {
+  border-color: rgb(35 28 20 / 12%);
+  background: rgb(247 244 238 / 97%);
+  box-shadow: 0 -10px 28px rgb(35 28 20 / 13%);
+}
+
+.paperrocket-drawing-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+}
+
+.paperrocket-drawing-controls-row--bottom {
+  border-top: 1px solid rgb(255 255 255 / 8%);
+  padding-top: 2px;
+}
+
+.paperrocket-bottom-dock[data-theme='light'] .paperrocket-drawing-controls-row--bottom {
+  border-top-color: rgb(35 28 20 / 8%);
+}
+
+.paperrocket-dock-btn {
+  min-width: 52px;
+  min-height: 44px;
+  padding: 5px 8px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.paperrocket-dock-btn-bottom {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 5px 2px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.paperrocket-dock-btn-label {
+  display: block;
+  font-size: var(--text-menu-tiny);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.paperrocket-dock-btn[data-active='true'],
+.paperrocket-dock-btn-bottom[data-active='true'] {
+  background: rgb(255 255 255 / 12%) !important;
+  color: white;
+}
+
+.paperrocket-bottom-dock[data-theme='light'] .paperrocket-dock-btn[data-active='true'],
+.paperrocket-bottom-dock[data-theme='light'] .paperrocket-dock-btn-bottom[data-active='true'] {
+  background: rgb(35 28 20 / 9%) !important;
+  color: rgb(23 23 23);
+}
+
+/* Bottom shelf popovers */
+.paperrocket-bottom-shelf {
+  position: fixed !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: calc(140px + env(safe-area-inset-bottom)) !important;
+  top: auto !important;
+  transform: translateX(-50%) !important;
+  width: min(calc(100vw - 24px), var(--studio-menu-compact, 280px)) !important;
+  max-width: var(--studio-menu-compact, 280px) !important;
+  max-height: min(60dvh, calc(100dvh - 200px)) !important;
+  height: auto !important;
+}
+
+.paperrocket-bottom-shelf--size {
+  width: min(calc(100vw - 24px), 230px) !important;
+  max-width: 230px !important;
+}
+
+.paperrocket-bottom-shelf--wide,
+.paperrocket-bottom-shelf--brush {
+  width: min(calc(100vw - 24px), var(--studio-menu-wide, 320px)) !important;
+  max-width: var(--studio-menu-wide, 320px) !important;
+}
+
+/* Phone adjustments for bottom dock */
+
+/* Tablet landscape + desktop: wider bottom dock, shelf can go wider */
+@media (min-width: 1024px), ((min-width: 700px) and (orientation: landscape)) {
+  .paperrocket-drawing-controls-row {
+    gap: 4px;
+  }
+
+  .paperrocket-dock-btn {
+    min-width: 60px;
+    padding: 5px 10px;
+    flex-direction: row;
+    gap: 4px;
+  }
+
+  .paperrocket-dock-btn-label {
+    font-size: var(--text-menu-label);
+  }
+
+  .paperrocket-bottom-shelf {
+    bottom: calc(130px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paperrocket-bottom-dock-inner { transition: none; }
+}

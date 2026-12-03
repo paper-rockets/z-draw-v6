@@ -1,0 +1,758 @@
+/* navigatorStyles.css - Build 9 Free Gizmo */
+:root {
+  --nv-top: 0px;
+  --nv-right: 0px;
+  --nv-bottom: 0px;
+  --nv-left: 0px;
+  --nv-gap: 0px;
+
+  --nv-panel: rgba(252, 250, 247, 0.86);
+  --nv-ink: #332e28;
+  --nv-ink-60: rgba(51, 46, 40, 0.62);
+  --nv-ink-35: rgba(51, 46, 40, 0.36);
+  --nv-line: rgba(51, 46, 40, 0.13);
+  --nv-edge: rgba(255, 255, 255, 0.75);
+  --nv-btn: rgba(255, 255, 255, 0.62);
+  --nv-btn-on: #ffffff;
+  --nv-shadow: 0 14px 34px rgba(51, 46, 40, 0.20);
+  --nv-halo: rgba(255, 255, 255, 0.85);
+  --nv-up: #e0822a;
+  --nv-side: #2f80c4;
+  --nv-front: #3f9a62;
+  --nv-x: #c84356;
+  --nv-y: #5d9e35;
+  --nv-z: #3775cc;
+  --nv-accent: #3775cc;
+  --nv-ghost: rgba(51, 46, 40, 0.26);
+  --nv-hub: rgba(255, 255, 255, 0.96);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-nv-theme="light"]) {
+    --nv-panel: rgba(32, 30, 28, 0.86);
+    --nv-ink: #f2ede6;
+    --nv-ink-60: rgba(242, 237, 230, 0.66);
+    --nv-ink-35: rgba(242, 237, 230, 0.40);
+    --nv-line: rgba(255, 255, 255, 0.14);
+    --nv-edge: rgba(255, 255, 255, 0.14);
+    --nv-btn: rgba(255, 255, 255, 0.07);
+    --nv-btn-on: rgba(255, 255, 255, 0.16);
+    --nv-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+    --nv-halo: rgba(0, 0, 0, 0.6);
+    --nv-up: #f0a154;
+    --nv-side: #63a9e4;
+    --nv-front: #5cba84;
+    --nv-x: #e8697c;
+    --nv-y: #84c94f;
+    --nv-z: #5e9ff0;
+    --nv-accent: #5e9ff0;
+    --nv-ghost: rgba(242, 237, 230, 0.32);
+    --nv-hub: rgba(46, 44, 41, 0.96);
+  }
+}
+
+:root[data-nv-theme="dark"], html[data-nv-theme="dark"] {
+  --nv-panel: rgba(32, 30, 28, 0.86);
+  --nv-ink: #f2ede6;
+  --nv-ink-60: rgba(242, 237, 230, 0.66);
+  --nv-ink-35: rgba(242, 237, 230, 0.40);
+  --nv-line: rgba(255, 255, 255, 0.14);
+  --nv-edge: rgba(255, 255, 255, 0.14);
+  --nv-btn: rgba(255, 255, 255, 0.07);
+  --nv-btn-on: rgba(255, 255, 255, 0.16);
+  --nv-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  --nv-halo: rgba(0, 0, 0, 0.6);
+  --nv-up: #f0a154;
+  --nv-side: #63a9e4;
+  --nv-front: #5cba84;
+  --nv-x: #e8697c;
+  --nv-y: #84c94f;
+  --nv-z: #5e9ff0;
+  --nv-accent: #5e9ff0;
+  --nv-ghost: rgba(242, 237, 230, 0.32);
+  --nv-hub: rgba(46, 44, 41, 0.96);
+}
+
+:root[data-nv-theme="light"], html[data-nv-theme="light"] {
+  --nv-panel: rgba(252, 250, 247, 0.86);
+  --nv-ink: #332e28;
+  --nv-ink-60: rgba(51, 46, 40, 0.62);
+  --nv-ink-35: rgba(51, 46, 40, 0.36);
+  --nv-line: rgba(51, 46, 40, 0.13);
+  --nv-edge: rgba(255, 255, 255, 0.75);
+  --nv-btn: rgba(255, 255, 255, 0.62);
+  --nv-btn-on: #ffffff;
+  --nv-shadow: 0 14px 34px rgba(51, 46, 40, 0.20);
+  --nv-halo: rgba(255, 255, 255, 0.85);
+  --nv-up: #e0822a;
+  --nv-side: #2f80c4;
+  --nv-front: #3f9a62;
+  --nv-x: #c84356;
+  --nv-y: #5d9e35;
+  --nv-z: #3775cc;
+  --nv-accent: #3775cc;
+  --nv-ghost: rgba(51, 46, 40, 0.26);
+  --nv-hub: rgba(255, 255, 255, 0.96);
+}
+
+#nv {
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  pointer-events: none;
+  color: var(--nv-ink);
+  font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+#nv > * {
+  pointer-events: auto;
+}
+
+#nv.nv-interacting {
+  pointer-events: auto !important;
+  touch-action: none !important;
+}
+
+/* Only the surrounding controls are refined. Canvas drawing and dimensions
+   retain the navigator concept's artwork. */
+.nv-control-rail {
+  position: absolute;
+  top: -31px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 1px 2px;
+  border: 1px solid var(--nv-line);
+  border-radius: 9px;
+  background: var(--nv-panel);
+  pointer-events: auto;
+}
+/* Rail buttons are 44px tall finger targets that still look like the slim
+   27px rail: the extra height hangs invisibly above and below it (negative
+   margin), and the pressed highlight is drawn only over the visible part. */
+#nv .nv-control-rail button {
+  position: relative;
+  inset: auto;
+  min-width: 0 !important;
+  min-height: 44px !important;
+  height: 44px;
+  margin: -9px 0;
+  padding: 0 7px;
+  transform: none;
+  border: 0;
+  border-radius: 7px;
+  background: transparent !important;
+  box-shadow: none;
+  font-size: var(--text-menu-label);
+  font-weight: 550;
+  letter-spacing: 0;
+  text-transform: none;
+  display: flex;
+  gap: 4px;
+}
+#nv .nv-control-rail button::after {
+  content: '';
+  position: absolute;
+  inset: 8.5px 0;
+  border-radius: 7px;
+  background: transparent;
+  z-index: -1;
+  pointer-events: none;
+}
+#nv .nv-control-rail button:active::after,
+#nv .nv-control-rail button.jn-btn-active::after { background: var(--nv-btn); }
+#nv .nv-control-rail .nv-view-btn--more {
+  width: 44px;
+  min-width: 44px !important;
+}
+#nv .nv-control-rail .nv-view-btn--more::after { inset: 8.5px; }
+#nv .nv-label {
+  top: auto;
+  bottom: -18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--text-menu-tiny);
+  line-height: 14px;
+}
+#nv .nv-menu.navigator-settings-surface {
+  width: min(260px, calc(100vw - 24px));
+  padding: 10px;
+  background: var(--navigator-surface);
+  border-color: var(--navigator-line);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgb(35 28 20 / 16%);
+  color: var(--navigator-ink);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#nv .nv-menu :is(.nv-sec, .nv-wide) { color: var(--navigator-muted); }
+#nv .nv-menu .nv-sec { font-size: var(--text-menu-label); font-weight: 550; letter-spacing: 0; margin-top: 10px; }
+#nv .nv-menu :is(.nv-mode, .nv-chip, .nv-act, .nv-layout, .nv-pick, .nv-opt) {
+  min-width: 0 !important;
+  font-size: var(--text-menu-body);
+  font-weight: 500;
+  color: var(--navigator-ink);
+  background: var(--navigator-control);
+  border-color: var(--navigator-line);
+}
+#nv .nv-menu [aria-pressed='true'] {
+  background: var(--navigator-selected);
+  border-color: color-mix(in srgb, var(--navigator-accent) 45%, transparent);
+  color: var(--navigator-accent);
+}
+
+#nv.nv-dim {
+  opacity: 1;
+}
+
+/* ── the gizmo itself: no panel, no background ── */
+.nv-dock {
+  position: absolute;
+  left: calc(16px + env(safe-area-inset-left));
+  bottom: calc(90px + env(safe-area-inset-bottom));
+  pointer-events: none;
+  opacity: 0.7;
+  transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nv-dock:hover,
+.nv-dock:focus-within,
+#nv[data-menu="open"] .nv-dock,
+#nv.nv-interacting .nv-dock,
+#nv[data-active="true"] .nv-dock {
+  opacity: 1;
+}
+
+#nv[data-drawer-open="true"] .nv-dock {
+  transform: translateY(180px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nv-dock > * {
+  pointer-events: auto;
+}
+
+/* Tucked away (a panel is open): its hidden parts must not catch taps meant for the dock. */
+#nv[data-drawer-open="true"] .nv-dock > * {
+  pointer-events: none;
+}
+
+.nv-canvas {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  transform-origin: 50% 50%;
+  transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+#nv.nv-grabbing .nv-canvas {
+  cursor: grabbing;
+}
+
+#nv.nv-repositioning .nv-dock {
+  transform: scale(1.08);
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.35));
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), filter 0.18s ease;
+  cursor: grabbing !important;
+}
+
+#nv.nv-repositioning .nv-canvas {
+  cursor: grabbing !important;
+  opacity: 0.95;
+}
+
+#nv.nv-repositioning .nv-tab {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+#nv.nv-focus .nv-canvas {
+  transform: scale(1.14);
+}
+
+#nv.nv-focus .nv-tab {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+#nv.nv-covered .nv-canvas,
+#nv.nv-covered .nv-label {
+  opacity: 0.22;
+  transition: opacity 0.18s ease;
+}
+
+.nv-label {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  text-align: center;
+  font-size: var(--text-menu-label);
+  font-weight: 600;
+  color: var(--nv-ink);
+  background: var(--nv-panel);
+  border: 1px solid var(--nv-edge);
+  border-radius: 6px;
+  padding: 1px 6px;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  line-height: 16px;
+}
+
+.nv-label:empty {
+  display: none !important;
+}
+
+/* the camera needs no label — in Look the gizmo is the whole tool */
+#nv[data-mode="look"] .nv-label {
+  display: none;
+}
+
+.nv-label b {
+  color: var(--nv-ink);
+  font-weight: 600;
+}
+
+.nv-label.nv-live {
+  color: var(--nv-ink);
+  font-weight: 600;
+}
+
+
+/* ── Direct View Controls Bar ── */
+.nv-view-bar {
+  position: absolute;
+  /* Small camera rail above the Orbit state; no overlapping bubbles. */
+  top: -70px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 2px 3px;
+  border-radius: 9999px;
+  background: var(--nv-panel);
+  border: 1px solid var(--nv-edge);
+  box-shadow: 0 3px 10px rgba(51, 46, 40, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 12;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+
+.nv-view-btn {
+  height: 27px;
+  min-height: 27px;
+  padding: 0 7px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--nv-ink);
+  font: inherit;
+  font-size: var(--text-menu-label);
+  font-weight: 650;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.nv-view-btn:hover {
+  background: var(--nv-btn);
+  color: var(--nv-ink);
+}
+
+.nv-view-btn:active {
+  transform: scale(0.95);
+  background: var(--nv-btn-on);
+}
+
+.nv-view-btn--more {
+  width: 27px;
+  min-width: 27px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.nv-tab {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 22px;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--nv-ink-60);
+  background: var(--nv-panel);
+  border: 1px solid var(--nv-edge);
+  box-shadow: 0 4px 14px rgba(51, 46, 40, 0.14);
+  transition: opacity 0.18s ease, color 0.18s ease;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.nv-mode-badge {
+  position: absolute;
+  top: -35px;
+  left: 50%;
+  right: auto;
+  height: 27px;
+  padding: 0 10px;
+  border-radius: 14px;
+  transform: translateX(-50%);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--text-menu-label);
+  font-weight: 650;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  color: var(--nv-ink);
+  background: var(--nv-panel);
+  border: 1px solid var(--nv-edge);
+  box-shadow: 0 3px 10px rgba(51, 46, 40, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  z-index: 10;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.nv-mode-badge:active {
+  transform: translateX(-50%) scale(0.95);
+}
+
+.nv-tab::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  pointer-events: auto;
+}
+
+.nv-tab:hover {
+  color: var(--nv-ink);
+}
+
+.nv-tab:active {
+  transform: scale(0.94);
+}
+
+.nv-tab[aria-expanded="true"] {
+  color: var(--nv-ink);
+  border-color: var(--nv-ink);
+}
+
+/* ── everything else lives here, closed by default ── */
+.nv-menu {
+  position: absolute;
+  width: 194px;
+  padding: 6px;
+  border-radius: 12px;
+  display: none;
+  max-height: min(78vh, 480px);
+  overflow-y: auto;
+  background: var(--nv-panel);
+  -webkit-backdrop-filter: blur(20px) saturate(1.1);
+  backdrop-filter: blur(20px) saturate(1.1);
+  border: 1px solid var(--nv-edge);
+  box-shadow: var(--nv-shadow);
+  z-index: 60;
+}
+
+#nv[data-menu="open"] .nv-menu {
+  display: block;
+}
+
+.nv-sec {
+  font-size: var(--text-menu-label);
+  letter-spacing: 0.03em;
+  color: var(--nv-ink-35);
+  margin: 5px 2px 2px;
+}
+
+.nv-sec:first-child {
+  margin-top: 1px;
+}
+
+/* Pro numeric readout */
+.nv-num {
+  display: grid;
+  grid-template-columns: 24px 1fr 1fr 1fr;
+  gap: 1px 4px;
+  padding: 1px 2px 2px;
+  font-size: var(--text-menu-label);
+  color: var(--nv-ink-60);
+  font-variant-numeric: tabular-nums;
+}
+
+.nv-num i {
+  font-style: normal;
+  color: var(--nv-ink-35);
+}
+
+.nv-num b {
+  font-weight: 500;
+  color: var(--nv-ink);
+  text-align: right;
+}
+
+.nv-pick {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  font: inherit;
+  font-size: var(--text-menu-label);
+  line-height: 1;
+  padding: 5px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--nv-ink);
+  background: var(--nv-btn);
+  border: 1px solid var(--nv-line);
+  min-height: 28px;
+}
+
+.nv-pick b {
+  flex: 1;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nv-pick span {
+  color: var(--nv-ink-35);
+}
+
+.nv-pick[aria-expanded="true"] {
+  border-color: var(--nv-ink);
+}
+
+.nv-layer-select {
+  display: block;
+  width: 100%;
+}
+
+.nv-layer-select select {
+  width: 100%;
+  min-height: 29px;
+  border: 1px solid var(--nv-line);
+  border-radius: 8px;
+  padding: 0 8px;
+  color: var(--nv-ink);
+  background: var(--nv-btn);
+  font: inherit;
+  font-size: var(--text-menu-label);
+  cursor: pointer;
+}
+
+.nv-layer-select select:focus-visible {
+  outline: 2px solid var(--nv-ink);
+  outline-offset: 1px;
+}
+
+#nv-list {
+  display: none;
+  margin-top: 2px;
+  max-height: 160px;
+  overflow-y: auto;
+  border: 1px solid var(--nv-line);
+  border-radius: 8px;
+  background: var(--nv-panel);
+  padding: 2px;
+}
+
+#nv-list.nv-on {
+  display: block;
+}
+
+.nv-opt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  font: inherit;
+  font-size: var(--text-menu-label);
+  line-height: 1.2;
+  padding: 5px 7px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--nv-ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.nv-opt:hover {
+  background: var(--nv-btn);
+}
+
+.nv-opt[aria-selected="true"] {
+  background: var(--nv-btn-on);
+  font-weight: 600;
+}
+
+.nv-opt em {
+  font-style: normal;
+  color: var(--nv-ink-35);
+  font-size: var(--text-menu-label);
+}
+
+.nv-swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--nv-ink-35);
+  flex: 0 0 auto;
+}
+
+.nv-opt[aria-selected="true"] .nv-swatch {
+  background: var(--nv-accent, var(--nv-up));
+}
+
+#nv .nv-opt[aria-selected="true"] .nv-swatch {
+  background: var(--nv-accent);
+}
+
+.nv-modes,
+.nv-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+
+.nv-chips {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.nv-layouts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+}
+
+.nv-targets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.nv-mode,
+.nv-chip,
+.nv-act,
+.nv-layout,
+.nv-target {
+  font: inherit;
+  font-size: var(--text-menu-label);
+  line-height: 1.1;
+  padding: 5px 2px;
+  cursor: pointer;
+  border-radius: 7px;
+  color: var(--nv-ink);
+  background: var(--nv-btn);
+  border: 1px solid var(--nv-line);
+  min-height: 27px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+/* Explicitly override global .paperrocket-ui button { min-height: 44px } to prevent navigator menu bloat */
+.paperrocket-ui #nv .nv-menu button,
+#nv .nv-menu button,
+#nv .nv-pick,
+#nv .nv-mode,
+#nv .nv-chip,
+#nv .nv-act,
+#nv .nv-layout {
+  min-height: 27px !important;
+}
+
+#nv .nv-target {
+  min-height: 32px !important;
+}
+
+.paperrocket-ui #nv .nv-opt,
+#nv .nv-opt {
+  min-height: 24px !important;
+}
+
+.nv-mode[aria-pressed="true"],
+.nv-chip[aria-pressed="true"],
+.nv-layout[aria-pressed="true"],
+.nv-target[aria-pressed="true"] {
+  background: var(--nv-btn-on);
+  border-color: var(--nv-ink);
+  font-weight: 600;
+}
+
+.nv-acts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+}
+
+.nv-act:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.nv-layout { min-height: 29px; }
+
+.nv-wide {
+  width: 100%;
+  margin-top: 3px;
+  color: var(--nv-ink-60);
+}
+
+.nv-mode:focus-visible,
+.nv-chip:focus-visible,
+.nv-act:focus-visible,
+.nv-layout:focus-visible,
+.nv-target:focus-visible,
+.nv-opt:focus-visible,
+.nv-tab:focus-visible {
+  outline: 2px solid var(--nv-ink);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-canvas,
+  .nv-tab {
+    transition: none;
+  }
+  #nv.nv-focus .nv-canvas {
+    transform: none;
+  }
+}
+
+#nv.nv-interacting {
+  pointer-events: auto !important;
+  touch-action: none !important;
+}
+

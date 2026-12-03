@@ -1,0 +1,306 @@
+{
+ "schema": 1,
+ "menus": [
+  {
+   "id": "help",
+   "title": "Help",
+   "icon": "help",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "project:help"
+   ],
+   "items": [],
+   "pages": {
+    "home": {
+     "items": [
+      {
+       "id": "guided-tour",
+       "kind": "row",
+       "words": "Guided tour",
+       "action": "help.tour.open",
+       "arrow": true
+      },
+      {
+       "id": "gestures",
+       "kind": "row",
+       "words": "How to move the view",
+       "go": "gestures-touch"
+      },
+      {
+       "id": "shortcuts",
+       "kind": "row",
+       "words": "Keyboard shortcuts",
+       "go": "shortcuts"
+      }
+     ]
+    },
+    "shortcuts": {
+     "back": "home",
+     "items": [
+      {
+       "id": "shortcut-list",
+       "kind": "list",
+       "words": "Keyboard shortcuts",
+       "source": "help.shortcuts",
+       "dataKey": "shortcuts",
+       "sample": [
+        {
+         "id": "save",
+         "words": "Ctrl + S",
+         "hint": "Save in the app"
+        },
+        {
+         "id": "undo",
+         "words": "Ctrl + Z",
+         "hint": "Undo"
+        },
+        {
+         "id": "view-turn",
+         "words": "Right-click or right-button drag",
+         "hint": "Turn the view",
+         "short": "Right-drag"
+        },
+        {
+         "id": "pen-button",
+         "words": "S Pen button or hold",
+         "hint": "Open Brush size"
+        }
+       ],
+       "interactive": false,
+       "hints": true
+      }
+     ]
+    },
+    "gestures-touch": {
+     "back": "home",
+     "items": [
+      {
+       "id": "input-tabs",
+       "kind": "pills",
+       "words": "Input type",
+       "valueKey": "gestureTab",
+       "value": "touch",
+       "choices": [
+        {
+         "value": "touch",
+         "words": "Touch",
+         "go": "gestures-touch"
+        },
+        {
+         "value": "mouse",
+         "words": "Mouse",
+         "go": "gestures-mouse"
+        }
+       ]
+      },
+      {
+       "id": "touch-gestures",
+       "kind": "list",
+       "words": "Touch gestures",
+       "source": "help.gestures.touch",
+       "dataKey": "touchGestures",
+       "sample": [
+        {
+         "id": "pen",
+         "words": "Pen",
+         "hint": "Draw"
+        },
+        {
+         "id": "one-finger",
+         "words": "One finger drag",
+         "hint": "Turn the view around the middle"
+        },
+        {
+         "id": "pinch",
+         "words": "Pinch two fingers",
+         "hint": "Zoom in and out"
+        },
+        {
+         "id": "tap-two",
+         "words": "Tap two fingers",
+         "hint": "Undo"
+        },
+        {
+         "id": "three-finger",
+         "words": "Double tap three fingers",
+         "hint": "Switch between depth view and flat view",
+         "short": "Three-finger tap"
+        }
+       ],
+       "interactive": false,
+       "hints": true
+      }
+     ]
+    },
+    "gestures-mouse": {
+     "back": "home",
+     "items": [
+      {
+       "id": "input-tabs",
+       "kind": "pills",
+       "words": "Input type",
+       "valueKey": "gestureTab",
+       "value": "mouse",
+       "choices": [
+        {
+         "value": "touch",
+         "words": "Touch",
+         "go": "gestures-touch"
+        },
+        {
+         "value": "mouse",
+         "words": "Mouse",
+         "go": "gestures-mouse"
+        }
+       ]
+      },
+      {
+       "id": "mouse-gestures",
+       "kind": "list",
+       "words": "Mouse gestures",
+       "source": "help.gestures.mouse",
+       "dataKey": "mouseGestures",
+       "sample": [
+        {
+         "id": "left-drag",
+         "words": "Left button drag",
+         "hint": "Draw"
+        },
+        {
+         "id": "wheel",
+         "words": "Mouse wheel",
+         "hint": "Zoom in and out"
+        },
+        {
+         "id": "middle-drag",
+         "words": "Middle button drag",
+         "hint": "Slide the view"
+        },
+        {
+         "id": "right-turn",
+         "words": "Right button drag or right-click",
+         "hint": "Turn the view around the middle",
+         "short": "Right-drag"
+        }
+       ],
+       "interactive": false,
+       "hints": true
+      }
+     ]
+    }
+   },
+   "states": [
+    {
+     "id": "help",
+     "row": 61,
+     "page": "home",
+     "values": {}
+    },
+    {
+     "id": "keyboard-shortcuts",
+     "row": 61,
+     "page": "shortcuts",
+     "values": {
+      "shortcuts": [
+       "save",
+       "undo",
+       "view-turn",
+       "pen-button",
+       "redo",
+       "copy-paste",
+       "brush",
+       "brush-3d",
+       "colour-picker",
+       "brush-picker",
+       "brush-size",
+       "drop-model"
+      ]
+     }
+    },
+    {
+     "id": "gesture-guide-touch",
+     "row": 67,
+     "page": "gestures-touch",
+     "values": {
+      "gestureTab": "touch",
+      "touchGestures": [
+       "pen",
+       "one-finger",
+       "hold-one",
+       "pinch",
+       "two-finger-drag",
+       "tap-two",
+       "double-one",
+       "double-two",
+       "three-finger-drag",
+       "three-finger-tap"
+      ]
+     }
+    },
+    {
+     "id": "gesture-guide-mouse",
+     "row": 67,
+     "page": "gestures-mouse",
+     "values": {
+      "gestureTab": "mouse",
+      "mouseGestures": [
+       "left-drag",
+       "wheel",
+       "middle-drag",
+       "double-left",
+       "right-turn"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "guided-tour",
+   "title": "Guided tour",
+   "icon": "help",
+   "surface": "toast",
+   "width": "normal",
+   "opensFrom": [
+    "help.tour.open"
+   ],
+   "items": [
+    {
+     "id": "tour-caption",
+     "kind": "note",
+     "words": "{tourTitle}: {tourText}"
+    },
+    {
+     "id": "tour-progress",
+     "kind": "note",
+     "words": "{step} of {total}"
+    },
+    {
+     "id": "stop-tour",
+     "kind": "button",
+     "words": "Stop",
+     "action": "tour.stop"
+    },
+    {
+     "id": "next-tour",
+     "kind": "button",
+     "words": "Next",
+     "action": "tour.next"
+    }
+   ],
+   "states": [
+    {
+     "id": "guided-tour-caption",
+     "row": 68,
+     "values": {
+      "tourTitle": "Welcome",
+      "tourText": "Watch a cat being drawn in 3D, one stroke at a time, with the real tools. Your drawing comes back at the end.",
+      "step": 1,
+      "total": 16
+     }
+    }
+   ],
+   "hides": []
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+[
+ {"id":"starter-streamline_ink","words":"Flat Brush","starterId":"streamline_ink"},
+ {"id":"starter-chisel_marker","words":"Wide Marker","starterId":"chisel_marker"},
+ {"id":"starter-neon_cable","words":"Neon Glow","starterId":"neon_cable"},
+ {"id":"starter-drafting_wire","words":"Fine Pen","starterId":"drafting_wire"},
+ {"id":"starter-conformal_bead","words":"Surface Brush","starterId":"conformal_bead"},
+ {"id":"starter-spatial_pipe","words":"Round Brush","starterId":"spatial_pipe"},
+ {"id":"starter-paperrockets_anime_toon","words":"Anime Toon","starterId":"paperrockets_anime_toon"},
+ {"id":"starter-impasto_oil","words":"Impasto Oil","starterId":"impasto_oil"},
+ {"id":"starter-holographic_foil","words":"Holographic Foil","starterId":"holographic_foil"},
+ {"id":"starter-halftone_dot","words":"Halftone Dot","starterId":"halftone_dot"},
+ {"id":"starter-stipple_texture","words":"Stipple Spray","starterId":"stipple_texture"},
+ {"id":"starter-line_hatch","words":"Line Hatch","starterId":"line_hatch"},
+ {"id":"starter-crosshatch","words":"Crosshatch","starterId":"crosshatch"},
+ {"id":"starter-terrazzo_fleck","words":"Terrazzo Fleck","starterId":"terrazzo_fleck"}
+]

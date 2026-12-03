@@ -1,0 +1,80 @@
+/* Brush concept demo (owner 2026-11-22: "ours must use our menu style and icon"). Layout only: every colour, line,
+   corner and font comes from the menu kit tokens (--mk-*), so the panels look like the app's other menus. */
+
+/* The app's own Brush menu and Edit brush stay mounted in this page; the concept panels are shown instead.
+   Only while the demo is on (html[data-brush-concept], set in brushUiMain.tsx): this file is in the plain Brush UI build too. */
+html[data-brush-concept] .mk-frame[data-sheet-id="brushes"]:not(.zd-concept),
+html[data-brush-concept] .mk-frame[data-sheet-id="brush-editor"]:not(.zd-concept){display:none!important}
+
+/* A: Brushes */
+/* The kit's scrolling list (no scrollbar, fade + down arrow when more is below), one brush per row. */
+.mk-frame.zc-brushes .zc-list .m-list-grid[data-scroll]{gap:4px;max-height:min(300px,40vh);padding:1px;align-content:start}
+.mk-frame.zc-brushes .zc-list .m-scroll-wrap{padding-block-end:20px}
+.mk-frame.zc-brushes .zc-list .m-scroll-more{bottom:0}
+.mk-frame.zc-brushes .m-tile.zc-brush{flex-direction:column;align-items:stretch;justify-content:center;gap:0;min-height:0;padding:4px 10px 3px;text-align:start;color:var(--mk-text)}
+.mk-frame.zc-brushes .m-tile.zc-brush>span{font-size:calc(var(--mk-font) - 3px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Owner 2026-11-22: 'make each preview larger, 30% taller' (was 22 px). */
+.mk-frame.zc-brushes .m-tile.zc-brush>canvas{display:block;width:100%;height:29px;color:var(--mk-text)}
+.mk-frame.zc-brushes .zc-settings-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%}
+.mk-frame.zc-brushes .zc-settings-head small{display:inline;font-weight:400;color:var(--mk-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+
+/* B: Brush Studio */
+/* Owner 2026-11-22: 'the sliders are wayyy too long': narrower Studio (was 640 px), so a slider is about 240 px. */
+.mk-frame.zc-studio{width:min(560px,calc(100vw - 32px))}
+.mk-frame.zc-studio .zc-studio-body{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:start}
+.mk-frame.zc-studio .zc-sections .m-tiles{grid-template-columns:1fr!important}
+.mk-frame.zc-studio .zc-sections .m-tile{flex-direction:row;justify-content:flex-start;gap:8px;padding:6px 10px;min-height:var(--mk-row-h)}
+.mk-frame.zc-studio .zc-sections .m-tile>span{width:auto;font-size:var(--mk-font)}
+.mk-frame.zc-studio .zc-fields{min-width:0}
+.mk-frame.zc-studio .zc-try{display:grid;grid-template-columns:1.2fr .8fr;gap:6px;margin-bottom:6px}
+.mk-frame.zc-studio .zc-try canvas{display:block;width:100%;height:118px;border:var(--mk-edge) solid var(--mk-line);border-radius:var(--mk-row-radius);background:var(--mk-surface);color:var(--mk-text);touch-action:none}
+/* Owner 2026-11-22: 'feels like a big waste of space' + 'each side menu click changes the height of the menu'.
+   All tabs share one grid cell (the tallest sets the height, so it never jumps); rows are one line each:
+   name, long slider, plain number. */
+.mk-frame.zc-studio .zc-panes{display:grid}
+.mk-frame.zc-studio .zc-pane{grid-area:1/1;display:grid;align-content:start;gap:6px;min-width:0}
+.mk-frame.zc-studio .zc-pane:not([data-on="true"]){visibility:hidden}
+.mk-frame.zc-studio .zc-pane .m-slider-compact{gap:10px;min-height:30px}
+.mk-frame.zc-studio .zc-pane .m-slider-name{flex:0 0 6.6em;white-space:nowrap}
+.mk-frame.zc-studio .zc-pane .m-slider-compact input[type=range]{flex:1 1 auto;width:auto;min-width:0}
+.mk-frame.zc-studio .zc-pane .m-slider-text{min-width:3.2em;text-align:right}
+.mk-frame.zc-studio .zc-pane .m-slider-compact:has(input[aria-label$=", %"]) .m-slider-text::after{content:"%";margin-left:1px;color:var(--mk-muted)}
+.mk-frame.zc-studio .zc-pane .m-choice-block[data-book-kind="pills"]{grid-template-columns:6.6em minmax(0,1fr);align-items:center;column-gap:10px}
+.mk-frame.zc-studio .zc-pane .m-choice-block[data-book-kind="pills"]>.m-section{margin:0;white-space:nowrap}
+.mk-frame.zc-studio .zc-pane .m-choice-block>.m-section{margin:2px 0 0}
+.mk-frame .zc-select-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mk-frame .zc-select-row>span{white-space:nowrap}
+.mk-frame .zc-select-row>:last-child{flex:1 1 auto;min-width:0;max-width:240px}
+.mk-frame .zc-on svg{fill:currentColor}
+
+/* Narrow screens: the property list becomes a 3 x 2 block of tiles above the fields. */
+@media (max-width:700px){
+  /* Phones: fit between the left and right bars (each about 77 px + 14 px edge + 12 px gap), never under them. */
+  .mk-frame.zc-studio{width:min(560px,calc(100vw - 210px))}
+  .mk-frame.zc-studio .zc-studio-body{grid-template-columns:1fr}
+  .mk-frame.zc-studio .zc-sections .m-tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .mk-frame.zc-studio .zc-sections .m-tile{flex-direction:column;justify-content:center;gap:2px;padding:4px 2px}
+  .mk-frame.zc-studio .zc-sections .m-tile>span{font-size:calc(var(--mk-font) - 2px)}
+  .mk-frame.zc-studio .zc-try canvas{height:96px}
+}
+
+/* Owner 2026-11-22: 'each button is different scale size'. One height for every control in Brush Studio: Brush picker row,
+   side tabs, pills, tiles, switch rows and the bottom buttons (icon beside the word, not above it). Words one size. */
+.mk-frame.zc-studio{--zc-h:38px}
+.mk-frame.zc-studio :is(.zc-select-row,.m-switchrow){min-height:var(--zc-h)!important;height:var(--zc-h)!important;padding-block:0}
+.mk-frame.zc-studio .zc-select-row :is(button,select){min-height:calc(var(--zc-h) - 8px)!important;height:calc(var(--zc-h) - 8px)!important}
+.mk-frame.zc-studio .m-tile{flex-direction:row;justify-content:center;gap:8px;min-height:var(--zc-h)!important;height:var(--zc-h)!important;padding:0 10px}
+.mk-frame.zc-studio .zc-sections .m-tile{justify-content:flex-start}
+.mk-frame.zc-studio .m-tile>span{width:auto;font-size:var(--mk-font);line-height:1.2;white-space:nowrap}
+.mk-frame.zc-studio .m-tile :is(svg,.m-icon){width:18px;height:18px;flex:none}
+.mk-frame.zc-studio .m-tabs{min-height:var(--zc-h)!important;height:var(--zc-h)!important}
+.mk-frame.zc-studio .m-tabs>button{min-height:0!important;height:100%!important;padding:0 4px}
+.mk-frame.zc-studio .m-tabs>button>span{font-size:var(--mk-font)!important}
+.mk-frame.zc-studio .m-row-group>button{flex-direction:row!important;gap:8px!important;min-height:var(--zc-h)!important;height:var(--zc-h)!important;padding:0 6px!important}
+.mk-frame.zc-studio .m-row-group>button>span{font-size:var(--mk-font)!important;line-height:1.2!important}
+.mk-frame.zc-studio .m-row-group>button :is(svg,.m-icon){width:18px!important;height:18px!important}
+.mk-frame.zc-studio .zc-sections .m-tiles,.mk-frame.zc-studio .zc-pane .m-tiles{gap:6px}
+@media (max-width:700px){
+  .mk-frame.zc-studio .zc-sections .m-tile{flex-direction:row;justify-content:center;gap:6px;padding:0 4px}
+  .mk-frame.zc-studio .zc-sections .m-tile>span{font-size:calc(var(--mk-font) - 1px)}
+}

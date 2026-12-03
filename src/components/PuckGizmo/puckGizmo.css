@@ -1,0 +1,37 @@
+.zd-puck { --puck-body:#333432; --puck-pad:#292a28; --puck-ink:#f1eee7; --puck-line:#777873; --puck-focus:#f1eee7;
+ position:fixed; z-index:40; width:196px; color:var(--puck-ink); font:400 14px/1.35 var(--zd-font-ui,system-ui,sans-serif); pointer-events:none; user-select:none; }
+.zd-puck button { font:inherit; color:inherit; cursor:pointer; border:1px solid transparent; touch-action:none; -webkit-tap-highlight-color:transparent; }
+/* Global app buttons opt into browser panning. Continuous gizmo drags must keep their pointer. */
+html body .zd-puck button { touch-action:none !important; }
+.paperrocket-ui .zd-puck button:focus-visible,.zd-puck select:focus-visible,.zd-puck input:focus-visible { outline:2px solid var(--puck-focus); outline-offset:3px; }
+.zd-puck-body { position:relative; width:196px; height:196px; border-radius:50%; background:linear-gradient(145deg,#41423f,var(--puck-body) 65%); box-shadow:inset 0 0 0 1.5px #777873,0 5px 12px #0004; }
+.zd-puck .zd-puck-pad { pointer-events:auto; display:grid; place-items:center; position:absolute; inset:22px; border-radius:50%; background:linear-gradient(145deg,#323330,var(--puck-pad)); box-shadow:0 0 0 2px #161714,0 2px 3px #0005,inset 0 1px 1px #ffffff28; }
+.zd-puck-pad svg { pointer-events:none; }
+.zd-puck .zd-puck-size { pointer-events:auto; display:grid; place-items:center; position:absolute; right:-1px; bottom:6px; width:55px; height:38px; rotate:-45deg; border-radius:22px; background:linear-gradient(150deg,#4b4c48,#333430); box-shadow:inset 0 0 0 1.5px #7e7f79,0 2px 4px #0005; }
+.zd-puck-size svg { rotate:45deg; pointer-events:none; }
+.zd-puck-size[aria-disabled=true] { opacity:.5; }
+.zd-puck .zd-puck-space { pointer-events:auto; display:block; margin:12px auto 0; height:36px; min-width:106px; padding:0 18px; background:linear-gradient(#353632,#2b2c29); border-radius:18px; box-shadow:inset 0 0 0 1px #7c7d77,0 2px 3px #0003; }
+.zd-puck-axis-mark { position:absolute; top:2px; left:50%; transform:translateX(-50%); font-size:13px; font-weight:600; }
+.zd-puck-axis-mark[data-axis=x] { color:#ef9a9e; }.zd-puck-axis-mark[data-axis=y] { color:#a6d78a; }.zd-puck-axis-mark[data-axis=z] { color:#9fc6f6; }
+.zd-puck-readout { display:block; position:absolute; bottom:calc(100% + 12px); right:0; max-width:260px; width:max-content; padding:5px 9px; border-radius:9px; background:#292a27; color:var(--puck-ink); font-size:13px; font-variant-numeric:tabular-nums; box-shadow:0 2px 7px #0005; }
+.zd-puck-readout:empty { display:none; }
+.zd-puck-tray.mk-frame { pointer-events:auto; position:absolute; bottom:0; right:calc(100% + 10px); width:260px; max-width:none; max-height:none; padding:8px; gap:4px; }
+.zd-puck-tray .m-content { display:grid; gap:4px; }
+.zd-puck-tray svg,.zd-puck-tray span { pointer-events:none; }
+.zd-puck-axes.mk-frame { width:260px; }
+.zd-puck .zd-puck-access { pointer-events:auto; position:absolute; width:32px; height:32px; bottom:2px; right:0; display:grid; place-items:center; background:transparent; border-radius:9px; color:#c0c1b9; }
+.zd-puck-options { pointer-events:auto; position:absolute; bottom:0; right:0; width:280px; max-height:min(70dvh,560px); overflow:auto; overscroll-behavior:contain; padding:12px; border-radius:14px; background:#2a2b28; box-shadow:0 5px 24px #0007; z-index:2; color:var(--puck-ink); }
+.zd-puck-options label { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:8px 0; font-size:13px; }
+.zd-puck-options select { max-width:155px; background:#3c3d38; color:var(--puck-ink); border:1px solid #818279; border-radius:7px; padding:6px; font:inherit; }
+.zd-puck-options button { background:#3c3d38; border-radius:7px; min-height:36px; padding:5px 9px; touch-action:manipulation; }
+.zd-puck-option-head { display:flex; align-items:center; justify-content:space-between; font-weight:600; }.zd-puck-option-head button { font-size:20px; }
+.zd-puck-option-actions { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }.zd-puck-option-actions button { display:flex; align-items:center; gap:5px; }
+.zd-puck-options p { font-size:13px; line-height:1.4; }.zd-puck-options input { font-size:16px; max-width:140px; }
+.zd-puck .zd-puck-restore { pointer-events:auto; width:44px; height:44px; border-radius:50%; background:#30312d; display:grid; place-items:center; margin-left:auto; box-shadow:inset 0 0 0 1px #777873,0 2px 6px #0005; }
+.zd-puck[data-picked=false]:not([data-busy=true]) .zd-puck-body { filter:grayscale(1); }
+.zd-puck[data-busy=true] .zd-puck-pad { background:#353632; }
+@media (hover:hover) { .zd-puck-pad:hover { background:#343530; } }
+@media (prefers-reduced-motion:no-preference) { .zd-puck-pad,.zd-puck-size,.zd-puck-tray button { transition:background-color 120ms ease-out,opacity 150ms ease-out; } }
+@media (forced-colors:active) { .zd-puck-body,.zd-puck-pad,.zd-puck-size,.zd-puck-tray,.zd-puck-space { border:1px solid ButtonText; } }
+/* Compact options menu next to the Puck: four icon tabs, one small page each. */
+html:root[data-layout='quiet'] body .mk-frame[data-testid="puck-options-menu"] { width: 292px !important; }

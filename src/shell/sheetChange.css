@@ -1,0 +1,5 @@
+/* The words while a sheet mark is dragged (the marks are drawn in 3D: SheetChangeMarks.tsx): by the finger, and for a
+   turn ([data-across]) centred on the far side of the sheet's middle (angleSpot.ts). */
+.zd-sheetmarks-tip { position: fixed; z-index: 42; pointer-events: none; transform: translate(-50%, calc(-100% - 38px)); white-space: nowrap;
+  background: #2c2e33; color: #fff; border-radius: 8px; padding: 6px 10px; font: 600 13px/1.2 system-ui, sans-serif; }
+.zd-sheetmarks-tip[data-across] { transform: translate(-50%, -50%); }

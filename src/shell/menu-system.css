@@ -1,0 +1,75 @@
+/* Menu review 2026-10-25 (owner's layout notes): the same rules for every menu.
+   Loaded last by QuietShell. Measured before and after with scripts/check-menu-measure.mjs.
+   - One top line: every menu on a tablet starts 10px under the top bar (strip menus too: menuPlace.ts).
+   - One side space: rows sit 15px from the menu edge (panel body 14px + 1px border), like Project, Erase and Brush.
+   - One title bar: 44px tall, 10px in from each side, 44px close button.
+   - Menus open on the side of their button: Erase is a top-right button, so it opens on the right. */
+
+
+/* Owner 2026-10-26: inner spacing (side space, title bars, Layers list and tabs, fold-out rows) back to the OLD copy's values:
+   the 2026-10-25 spacing rules that used to be here were removed. Backup of the earlier file: see HANDOFF.md. */
+
+/* Layers sat 18px higher than the other top-right menus and ran over its own button. */
+
+html:root[data-layout='quiet'] body .zd-panel[data-sheet-id='layers'] {
+    top: calc(var(--zd-safe-top) + var(--zd-gap) + var(--zd-header-h) + 10px);
+    max-height: calc(100dvh - var(--zd-safe-top) - var(--zd-gap) - var(--zd-header-h) - 10px - var(--zd-dock-space));
+  }
+
+/* Erase is in the top-right row, so its menu opens on the right like Select, Mirror, Add and Layers. */
+
+html:root[data-layout='quiet'] body .zd-panel[data-sheet-id='erase'][data-anchor] {
+    left: auto;
+    right: calc(var(--zd-safe-right) + var(--zd-gap));
+    top: calc(var(--zd-safe-top) + var(--zd-gap) + var(--zd-header-h) + 10px);
+  }
+
+/* Pop-up menus (Model Library, Projects, Export...) start on the same top line and are only as tall as their
+     content, scrolling inside past the screen bottom (they used to fill the whole height). */
+
+html:root[data-layout='quiet'] body .zd-dialog-position:is([data-side='left'], [data-side='right']) {
+    top: calc(var(--zd-safe-top) + var(--zd-gap) + var(--zd-header-h) + 10px);
+    bottom: auto;
+    max-height: calc(100dvh - var(--zd-safe-top) - var(--zd-gap) - var(--zd-header-h) - 10px - 16px);
+  }
+
+/* Top-right buttons (Erase, Select, Mirror, Add, Layers) are the same 44px squares as the left strip. They were
+   52px tall with a hidden caption that still took room, so the picked-button box was taller than the left one
+   and the icon sat high in it. */
+
+html:root[data-layout='quiet'] .zd-qgroup .zd-rail-btn {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    gap: 0;
+  }
+html:root[data-layout='quiet'] .zd-qgroup .zd-label { display: none; }
+
+/* Import (Inspect Model): the preview is tall enough to show its numbers, no divider line above the Orientation
+   row, and the Size slider sits with the other rows. Size and Surface use the same choice buttons as the rest
+   (no underline marks). */
+
+html:root body .zd-import-preview { height: 220px; }
+/* Owner 2026-11-12 (fewer words, no scroll): no "Model preview" heading, the picture says it. */
+#model-import-preview-label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+html .zd-import-form { display: flex; flex-direction: column; gap: 12px; }
+html:root body .zd-import-form details { border-top: 0 !important; margin-top: 0; }
+html .zd-import-size { display: block; box-sizing: border-box; width: 100%; margin: 4px 0 10px; accent-color: var(--zd-accent); }
+html .zd-import-hint { margin: 2px 12px 10px; font-size: var(--text-menu-label); color: var(--zd-text-2, #9aa0a6); }
+html .zd-import-amount { display: flex; flex-direction: column; gap: 4px; margin: 0 12px 10px; font-size: var(--text-menu-label); }
+
+/* 2026-10-26: a title bar with a second line (Project / project name) filled the whole 44px bar,
+   so the title sat against the menu's top edge. Give it the same 10px above and below that
+   one-line titles get. */
+html:root[data-layout='quiet'] body .zd-panel .zd-panel-head:has(.zd-panel-subtitle) { padding-block: 10px; }
+
+/* 2026-10-26 (owner picked): View > camera buttons in one row of five (Front Side Top Focus Reset). */
+html:root[data-layout='quiet'] body .zd-view-camera .zd-transform-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px 0; }
+html:root[data-layout='quiet'] body .zd-view-camera .zd-transform-btn { padding: 0 2px; }
+
+/* Layers title bar (tabs in the bar): moved to the approved-exceptions block of menu-frame.css. */
+/* Import (Codex F07): Detail and Orientation folded under the basics; the Add button stays in view at the bottom. */
+html .zd-import-more > details { border-top: 1px solid var(--zd-pop-line); margin-top: 0; }
+html .zd-import-footer { position: sticky; bottom: -14px; margin: 12px -14px -14px; padding: 10px 14px 14px; background: var(--zd-pop); border-top: 1px solid var(--zd-pop-line); }

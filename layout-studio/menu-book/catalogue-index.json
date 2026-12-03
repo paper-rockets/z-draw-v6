@@ -1,0 +1,107 @@
+{
+ "sources": {
+  "clay.finishes": [
+   "data/clay-finishes-0.json",
+   "data/clay-finishes-1.json",
+   "data/clay-finishes-2.json",
+   "data/clay-finishes-3.json",
+   "data/clay-finishes-4.json"
+  ],
+  "looks.all": [
+   "data/looks-all-0.json",
+   "data/looks-all-1.json",
+   "data/looks-all-2.json",
+   "data/looks-all-3.json"
+  ],
+  "looks.collections": [
+   "data/looks-collections-0.json"
+  ],
+  "colour.palettes": [
+   "data/colour-palettes-0.json"
+  ],
+  "colour.pages": [
+   "data/colour-pages-0.json"
+  ],
+  "colour.favourites": [
+   "data/colour-favourites-0.json"
+  ],
+  "colour.lastUsed": [
+   "data/colour-lastUsed-0.json"
+  ],
+  "brushes.curatedAndPaperRockets": [
+   "data/brushes-curatedAndPaperRockets-0.json"
+  ],
+  "brushes.saved": [
+   "data/brushes-saved-0.json"
+  ],
+  "brushes3d.botanicalAndInsect": [
+   "data/brushes3d-botanicalAndInsect-0.json"
+  ],
+  "models.presets": [
+   "data/models-presets-0.json"
+  ],
+  "projects.rockets": [
+   "data/projects-rockets-0.json"
+  ],
+  "projects.saved": [
+   "data/projects-saved-0.json"
+  ],
+  "projects.folders": [
+   "data/projects-folders-0.json"
+  ],
+  "models.saved": [
+   "data/models-saved-0.json"
+  ],
+  "storage.recoveryCopies": [
+   "data/storage-recoveryCopies-0.json"
+  ],
+  "help.shortcuts": [
+   "data/help-shortcuts-0.json"
+  ],
+  "help.gestures.touch": [
+   "data/help-gestures-touch-0.json"
+  ],
+  "help.gestures.mouse": [
+   "data/help-gestures-mouse-0.json"
+  ],
+  "layout.bricks": [
+   "data/layout-bricks-0.json"
+  ],
+  "scaffolding.active": [
+   "data/scaffolding-active-0.json"
+  ],
+  "reference.pictures": [
+   "data/reference-pictures-0.json"
+  ],
+  "looks.favourites": [
+   "data/looks-favourites-0.json"
+  ],
+  "brushes3d.colourSets": [
+   "data/brushes3d-colourSets-0.json"
+  ],
+  "scene.layers": [
+   "data/scene-layers-0.json"
+  ],
+  "scene.referenceImages": [
+   "data/scene-referenceImages-0.json"
+  ],
+  "scene.savedGuides": [
+   "data/scene-savedGuides-0.json"
+  ],
+  "scene.addedLights": [
+   "data/scene-addedLights-0.json"
+  ],
+  "guides.bent": [
+   "data/guides-bent-0.json"
+  ],
+  "selection.activeLayerCurves": [
+   "data/selection-activeLayerCurves-0.json"
+  ],
+  "camera.savedViews": [
+   "data/camera-savedViews-0.json"
+  ],
+  "camera.shots": [
+   "data/camera-shots-0.json"
+  ]
+ }
+}

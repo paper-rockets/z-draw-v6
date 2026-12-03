@@ -1,0 +1,42 @@
+/*
+ * Owner (2026-10-20): it must be obvious which bottom mode (In the air / Sheet / Surface) and which left
+ * tool is on. The old mark was a 14x2px bar in nearly the icon colour, so it could not be seen.
+ * Now the button that is on gets a clear rounded backing, made from the icon ink so it works in every theme.
+ */
+html:root[data-layout='quiet'] {
+  --zd-pick-bg: color-mix(in srgb, var(--zd-q-ink) 14%, transparent);
+  --zd-pick-ring: color-mix(in srgb, var(--zd-q-ink) 28%, transparent);
+}
+html:root[data-layout='quiet'] :is(.zd-qgroup .zd-rail-btn, .zd-qpaint .zd-dock-cell, .zd-qpen .zd-rail-btn):is([aria-pressed='true'], [data-active='true']) {
+  background: var(--zd-pick-bg) !important;
+  box-shadow: inset 0 0 0 1px var(--zd-pick-ring) !important;
+}
+/*
+ * Bottom modes (owner, same day): the box must hug the icon like the left ones do, not fill the 72x52 tap area.
+ * The tap area stays; the box is drawn behind the icon only. The hidden caption no longer pushes the icon up,
+ * so the icon sits in the middle of its box.
+ */
+/* Owner 2026-10-30: the three bottom modes show their names under the icon (only this bar; other toolbars stay icons only). */
+html:root[data-layout='quiet'] .zd-qmode { position: relative; justify-content: flex-start; gap: 2px; height: 64px; padding: 0; }
+html:root[data-layout='quiet'] .zd-qmode > svg { flex: 0 0 auto; margin-top: 5px; }
+html:root[data-layout='quiet'] .zd-qmode .zd-qmode-text { display: block; visibility: visible !important; font-size: var(--zd-ui-font-size); line-height: 19px; white-space: nowrap; margin-top: auto; margin-bottom: 2px; }
+html:root[data-layout='quiet'] .zd-qmode[aria-pressed='true'] { background: transparent !important; box-shadow: none !important; }
+html:root[data-layout='quiet'] .zd-qmode[aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 48px;
+  height: 40px;
+  margin: 0 0 0 -24px;
+  border-radius: 10px;
+  background: var(--zd-pick-bg);
+  box-shadow: inset 0 0 0 1px var(--zd-pick-ring);
+  pointer-events: none;
+}
+html:root[data-layout='quiet'] .zd-qmode > :not(.zd-qmode-text) { position: relative; }
+html:root[data-layout='quiet'] :is(.zd-qgroup .zd-rail-btn, .zd-qpaint .zd-dock-cell, .zd-qpen .zd-rail-btn) { border-radius: 10px; }
+/* Left strip Light button: a stand-in sun (owner OK'd) until the owner supplies a light icon. */
+html:root[data-layout='quiet'] .zd-qpaint .zd-qlight-sun { color: var(--zd-ic-base, var(--zd-q-ink)); }
+/* The backing replaces the little bar. */
+html:root[data-layout='quiet'] :is(.zd-qgroup .zd-rail-btn, .zd-qpaint .zd-dock-cell, .zd-qpen .zd-rail-btn)::after { display: none !important; }

@@ -1,0 +1,1100 @@
+{
+ "schema": 1,
+ "menus": [
+  {
+   "id": "settings",
+   "title": "Settings",
+   "icon": "settings",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "project:settings"
+   ],
+   "items": [
+    {
+     "id": "settings-pages",
+     "kind": "pills",
+     "words": "Settings sections",
+     "valueKey": "settingsPage",
+     "value": "look",
+     "choices": [
+      {
+       "value": "look",
+       "words": "Look",
+       "go": "look",
+       "icon": "look"
+      },
+      {
+       "value": "picture",
+       "words": "Picture",
+       "go": "picture",
+       "icon": "sliders"
+      },
+      {
+       "value": "drawing",
+       "words": "Drawing",
+       "go": "drawing",
+       "icon": "draw"
+      },
+      {
+       "value": "saving",
+       "words": "Saving",
+       "go": "saving",
+       "icon": "save"
+      }
+     ],
+     "labelHidden": true,
+     "when": {
+      "field": "settingsDetail",
+      "notEquals": true
+     }
+    }
+   ],
+   "pages": {
+    "look": {
+     "items": [
+      {
+       "id": "theme",
+       "kind": "pills",
+       "words": "Theme",
+       "action": "settings.theme.set",
+       "valueKey": "theme",
+       "value": "dark",
+       "choices": [
+        {
+         "value": "light",
+         "words": "Light",
+         "icon": "sun"
+        },
+        {
+         "value": "grey",
+         "words": "Grey",
+         "icon": "cloud"
+        },
+        {
+         "value": "mid",
+         "words": "Mid",
+         "icon": "contrast"
+        },
+        {
+         "value": "dark",
+         "words": "Dark",
+         "icon": "moon"
+        },
+        {
+         "value": "custom",
+         "words": "Custom",
+         "icon": "palette"
+        }
+       ]
+      },
+      {
+       "id": "sky-covers-theme",
+       "kind": "note",
+       "words": "Sky covers this colour",
+       "when": {
+        "field": "skyCoversTheme",
+        "equals": true
+       }
+      },
+      {
+       "id": "custom-background",
+       "kind": "field",
+       "words": "Background colour",
+       "action": "settings.theme.custom_colour",
+       "input": "color",
+       "valueKey": "customColor",
+       "value": "#2f4a5c",
+       "when": {
+        "field": "theme",
+        "equals": "custom"
+       }
+      },
+      {
+       "id": "menu-colours",
+       "kind": "row",
+       "words": "Menu colours",
+       "icon": "palette",
+       "go": "menu-colours",
+       "when": {
+        "field": "menuColoursAvailable",
+        "notEquals": false
+       }
+      },
+      {
+       "id": "navigator-choice",
+       "kind": "pills",
+       "words": "Navigator",
+       "action": "view.navigator",
+       "valueKey": "navigator.choice",
+       "value": "dial4",
+       "choices": [
+        {
+         "value": "dial4",
+         "words": "Dial 4",
+         "action": "view.navigator"
+        },
+        {
+         "value": "dial6",
+         "words": "Dial 6",
+         "action": "view.navigator"
+        },
+        {
+         "value": "dial7",
+         "words": "Dial 7",
+         "action": "view.navigator"
+        }
+       ]
+      },
+      {
+       "id": "navigator-skin",
+       "kind": "pills",
+       "words": "Dial look",
+       "action": "view.dialSkin",
+       "valueKey": "navigator.skin",
+       "value": "v2",
+       "choices": [
+        {
+         "value": "v1",
+         "words": "Version 1",
+         "action": "view.dialSkin"
+        },
+        {
+         "value": "v2",
+         "words": "Version 2",
+         "action": "view.dialSkin"
+        }
+       ]
+      },
+      {
+       "id": "toolbar-help",
+       "kind": "note",
+       "words": "To move a toolbar, hold a button until the bar lifts, then drag and let go."
+      },
+      {
+       "id": "restore-layout",
+       "kind": "button",
+       "words": "Reset toolbar positions",
+       "action": "settings.layout.reset",
+       "icon": "undo"
+      },
+      {
+       "id": "bar-size",
+       "kind": "pills",
+       "words": "Bar size",
+       "action": "settings.bar_size.set",
+       "valueKey": "barSize",
+       "value": "100",
+       "choices": [
+        {
+         "value": "80",
+         "words": "80%"
+        },
+        {
+         "value": "90",
+         "words": "90%"
+        },
+        {
+         "value": "100",
+         "words": "100%"
+        },
+        {
+         "value": "110",
+         "words": "110%"
+        },
+        {
+         "value": "120",
+         "words": "120%"
+        }
+       ]
+      },
+      {
+       "id": "app-size",
+       "kind": "pills",
+       "words": "Menu size",
+       "action": "settings.app_size.set",
+       "valueKey": "appSize",
+       "value": "100",
+       "choices": [
+        {
+         "value": "80",
+         "words": "80%"
+        },
+        {
+         "value": "90",
+         "words": "90%"
+        },
+        {
+         "value": "100",
+         "words": "100%"
+        },
+        {
+         "value": "110",
+         "words": "110%"
+        },
+        {
+         "value": "120",
+         "words": "120%"
+        }
+       ]
+      },
+      {
+       "id": "bar-words",
+       "kind": "switch",
+       "words": "Button names",
+       "hint": "Shows a small word under each bar button",
+       "action": "settings.bar_words.toggle",
+       "valueKey": "barWords",
+       "value": true,
+       "icon": "rename"
+      },
+      {
+       "id": "sound",
+       "kind": "switch",
+       "words": "Vibration",
+       "action": "settings.vibration.toggle",
+       "valueKey": "vibration",
+       "value": true,
+       "icon": "vibrate"
+      }
+     ]
+    },
+    "drawing": {
+     "items": [
+      {
+       "id": "finger-drawing",
+       "kind": "switch",
+       "words": "Draw with finger",
+       "action": "settings.drawing.finger.toggle",
+       "valueKey": "fingerDrawing",
+       "value": false,
+       "icon": "hand"
+      },
+      {
+       "id": "pen-quick-menu",
+       "kind": "switch",
+       "words": "Pen quick menu",
+       "hint": "Pen button, or hold the pen still",
+       "action": "settings.drawing.pen_menu.toggle",
+       "valueKey": "penMenu",
+       "value": true,
+       "icon": "pen-tool"
+      },
+      {
+       "id": "pen-prediction",
+       "kind": "switch",
+       "words": "Reduce pen lag",
+       "hint": "Draws the line slightly ahead of the pen",
+       "action": "settings.drawing.pen_prediction.toggle",
+       "valueKey": "penPrediction",
+       "value": true,
+       "icon": "pen-ahead"
+      },
+      {
+       "id": "models-on-ground",
+       "kind": "switch",
+       "words": "Models sit on the ground",
+       "action": "settings.drawing.models_on_ground.toggle",
+       "valueKey": "modelsOnGround",
+       "value": true,
+       "icon": "floor"
+      }
+     ]
+    },
+    "saving": {
+     "items": [
+      {
+       "id": "storage-summary",
+       "kind": "note",
+       "words": "Saved in the app",
+       "hint": "Automatic saving is on · {storageUsage} used"
+      },
+      {
+       "id": "protection-status",
+       "kind": "note",
+       "words": "Protected",
+       "when": {
+        "field": "protection",
+        "equals": "granted"
+       }
+      },
+      {
+       "id": "protect-projects",
+       "kind": "button",
+       "words": "Protect projects",
+       "hint": "Ask this device to prevent automatic cleanup",
+       "action": "settings.saving.protect",
+       "when": {
+        "field": "protection",
+        "equals": "available"
+       },
+       "icon": "shield"
+      },
+      {
+       "id": "protection-denied",
+       "kind": "note",
+       "words": "Protection not granted",
+       "when": {
+        "field": "protection",
+        "equals": "denied"
+       }
+      },
+      {
+       "id": "denied-backup",
+       "kind": "row",
+       "words": "Save a backup",
+       "hint": "Go to Projects to save a portable file",
+       "go": "projects",
+       "when": {
+        "field": "protection",
+        "equals": "denied"
+       },
+       "icon": "save"
+      },
+      {
+       "id": "protection-unsupported",
+       "kind": "note",
+       "words": "Storage protection is unavailable on this device.",
+       "when": {
+        "field": "protection",
+        "equals": "unsupported"
+       }
+      },
+      {
+       "id": "unsupported-backup",
+       "kind": "row",
+       "words": "Save a backup",
+       "hint": "Go to Projects to save a portable file",
+       "go": "projects",
+       "when": {
+        "field": "protection",
+        "equals": "unsupported"
+       },
+       "icon": "save"
+      },
+      {
+       "id": "restore-autosave",
+       "kind": "button",
+       "words": "Restore",
+       "hint": "Open the latest automatic save",
+       "action": "settings.saving.restore_autosave",
+       "when": {
+        "field": "autosaveExists",
+        "equals": true
+       },
+       "icon": "undo"
+      },
+      {
+       "id": "recovery-copies",
+       "kind": "list",
+       "words": "Recovery copies",
+       "source": "storage.recoveryCopies",
+       "dataKey": "recoveryCopies",
+       "action": "settings.saving.recover_copy",
+       "sample": [
+        {
+         "id": "recovery-copy",
+         "words": "Recovery copy · Today",
+         "hint": "Kept automatically"
+        }
+       ]
+      }
+     ]
+    },
+    "menu-colours": {
+     "title": "Menu colours",
+     "back": "look",
+     "items": [
+      {
+       "id": "presets",
+       "kind": "list",
+       "words": "Presets",
+       "action": "settings.menu_colours.preset",
+       "dataKey": "menuColourPresets",
+       "display": "swatches",
+       "columns": 3,
+       "sample": [
+        {
+         "id": "paper",
+         "words": "Paper",
+         "label": "Paper",
+         "swatchColors": [
+          "#e6e2da",
+          "#f4f1eb"
+         ]
+        },
+        {
+         "id": "mist",
+         "words": "Mist",
+         "label": "Mist",
+         "swatchColors": [
+          "#dce2e7",
+          "#edf1f4"
+         ]
+        },
+        {
+         "id": "sand",
+         "words": "Sand",
+         "label": "Sand",
+         "swatchColors": [
+          "#e3d8c6",
+          "#f1e9dc"
+         ]
+        },
+        {
+         "id": "mint",
+         "words": "Mint",
+         "label": "Mint",
+         "swatchColors": [
+          "#d8e5dc",
+          "#eaf2ec"
+         ]
+        },
+        {
+         "id": "lavender",
+         "words": "Lavender",
+         "label": "Lavender",
+         "swatchColors": [
+          "#e1dcea",
+          "#efecf5"
+         ]
+        },
+        {
+         "id": "graphite",
+         "words": "Graphite",
+         "label": "Graphite",
+         "swatchColors": [
+          "#2c2e31",
+          "#3c3f43"
+         ]
+        },
+        {
+         "id": "night",
+         "words": "Night",
+         "label": "Night",
+         "swatchColors": [
+          "#1f2734",
+          "#2d3646"
+         ]
+        },
+        {
+         "id": "forest",
+         "words": "Forest",
+         "label": "Forest",
+         "swatchColors": [
+          "#223029",
+          "#304139"
+         ]
+        },
+        {
+         "id": "cocoa",
+         "words": "Cocoa",
+         "label": "Cocoa",
+         "swatchColors": [
+          "#342c28",
+          "#473d37"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "menu-background",
+       "kind": "row",
+       "words": "Menu background",
+       "hint": "{menuBackground}",
+       "go": "edit-menu-colour",
+       "ariaLabel": "Menu background"
+      },
+      {
+       "id": "menu-controls",
+       "kind": "row",
+       "words": "Menu buttons",
+       "hint": "{menuSurface}",
+       "go": "edit-menu-colour",
+       "ariaLabel": "Menu buttons"
+      },
+      {
+       "id": "menu-colours-reset",
+       "kind": "button",
+       "words": "Reset menu colours",
+       "icon": "undo",
+       "action": "settings.menu_colours.reset",
+       "disabledWhen": {
+        "field": "menuColoursChanged",
+        "equals": false
+       }
+      }
+     ]
+    },
+    "edit-menu-colour": {
+     "title": "Edit menu colour",
+     "back": "menu-colours",
+     "items": [
+      {
+       "id": "preview",
+       "kind": "note",
+       "words": "{menuColourLabel}"
+      },
+      {
+       "id": "picker",
+       "kind": "field",
+       "words": "Pick a colour",
+       "action": "settings.menu_colours.pick",
+       "input": "color",
+       "valueKey": "menuColourHex",
+       "value": "#B4B5B6",
+       "widget": "ColourPicker"
+      },
+      {
+       "id": "message",
+       "kind": "note",
+       "words": "{menuColourMessage}",
+       "when": {
+        "field": "menuColourInvalid",
+        "equals": true
+       }
+      }
+     ]
+    },
+    "picture": {
+     "items": [
+      {
+       "id": "picture-quality-heading",
+       "kind": "section",
+       "words": "Quality",
+       "collapsible": false,
+       "items": [
+        {
+         "id": "display-mode",
+         "kind": "pills",
+         "words": "Display mode",
+         "action": "quality.renderMode",
+         "valueKey": "renderMode",
+         "value": "draft",
+         "choices": [
+          {
+           "value": "draft",
+           "words": "Fast",
+           "action": "quality.renderMode",
+           "icon": "zap"
+          },
+          {
+           "value": "render",
+           "words": "Best look",
+           "action": "quality.renderMode",
+           "icon": "gem"
+          }
+         ]
+        },
+        {
+         "id": "realistic-lighting",
+         "kind": "switch",
+         "words": "Realistic lighting",
+         "action": "quality.rayTracing",
+         "valueKey": "rayTracing",
+         "value": false,
+         "icon": "bulb",
+         "short": "Realistic"
+        },
+        {
+         "id": "ray-quality",
+         "kind": "pills",
+         "words": "Quality",
+         "action": "quality.rayTracingSamples",
+         "valueKey": "rayTracingSamples",
+         "value": 48,
+         "choices": [
+          {
+           "value": 24,
+           "words": "Quick",
+           "action": "quality.rayTracingSamples",
+           "icon": "signal-low"
+          },
+          {
+           "value": 48,
+           "words": "Good",
+           "action": "quality.rayTracingSamples",
+           "icon": "signal-mid"
+          },
+          {
+           "value": 64,
+           "words": "Best",
+           "action": "quality.rayTracingSamples",
+           "icon": "signal-high"
+          }
+         ],
+         "when": {
+          "field": "rayTracing",
+          "equals": true
+         },
+         "labelHidden": true,
+         "ariaLabel": "Lighting quality"
+        },
+        {
+         "id": "smooth-shading",
+         "kind": "switch",
+         "words": "Smooth shading",
+         "action": "quality.smoothShading",
+         "icon": "smooth",
+         "short": "Smooth",
+         "valueKey": "smoothShading",
+         "value": false
+        },
+        {
+         "id": "vibrance",
+         "kind": "slider",
+         "words": "Vibrance",
+         "action": "quality.vibrance",
+         "valueKey": "vibrance",
+         "value": 22,
+         "min": 0,
+         "max": 60,
+         "step": 1,
+         "unit": "%",
+         "icon": "palette"
+        }
+       ]
+      },
+      {
+       "id": "picture-effects-heading",
+       "kind": "section",
+       "words": "Effects",
+       "collapsible": false,
+       "items": [
+        {
+         "id": "glow",
+         "kind": "switch",
+         "words": "Glow",
+         "action": "quality.bloom",
+         "valueKey": "bloom",
+         "value": true,
+         "icon": "glow-dot"
+        },
+        {
+         "id": "glow-strength",
+         "kind": "slider",
+         "words": "Strength",
+         "action": "quality.bloomIntensity",
+         "valueKey": "bloomIntensity",
+         "value": 0.6,
+         "min": 0.2,
+         "max": 3,
+         "step": 0.1,
+         "unit": "×",
+         "icon": "strength",
+         "when": {
+          "field": "bloom",
+          "equals": true
+         }
+        },
+        {
+         "id": "glow-spread",
+         "kind": "slider",
+         "words": "Spread",
+         "action": "quality.bloomRadius",
+         "valueKey": "bloomRadius",
+         "value": 0.8,
+         "min": 0.1,
+         "max": 1.5,
+         "step": 0.05,
+         "icon": "radius",
+         "when": {
+          "field": "bloom",
+          "equals": true
+         }
+        },
+        {
+         "id": "background-blur",
+         "kind": "switch",
+         "words": "Background blur",
+         "action": "quality.dof",
+         "valueKey": "dof",
+         "value": false,
+         "icon": "blur"
+        },
+        {
+         "id": "blur-amount",
+         "kind": "slider",
+         "words": "Blur amount",
+         "action": "quality.dofAperture",
+         "valueKey": "dofAperture",
+         "value": 1.5,
+         "min": 0.5,
+         "max": 4,
+         "step": 0.5,
+         "when": [
+          {
+           "field": "dof",
+           "equals": true
+          },
+          {
+           "field": "dofThinLens",
+           "equals": false
+          }
+         ],
+         "unit": "%",
+         "icon": "gauge"
+        },
+        {
+         "id": "focus-centre",
+         "kind": "switch",
+         "words": "Focus on centre",
+         "action": "quality.dofAutofocus",
+         "valueKey": "dofAutofocus",
+         "value": true,
+         "when": {
+          "field": "dof",
+          "equals": true
+         },
+         "icon": "radius"
+        },
+        {
+         "id": "focus-distance",
+         "kind": "slider",
+         "words": "Focus distance",
+         "action": "quality.dofFocusDistance",
+         "valueKey": "dofFocusDistance",
+         "value": 2.5,
+         "min": 0.5,
+         "max": 30,
+         "step": 0.5,
+         "when": [
+          {
+           "field": "dof",
+           "equals": true
+          },
+          {
+           "field": "dofAutofocus",
+           "equals": false
+          }
+         ],
+         "icon": "radius"
+        },
+        {
+         "id": "sharp-range",
+         "kind": "slider",
+         "words": "Sharp range",
+         "action": "quality.dofRange",
+         "valueKey": "dofRange",
+         "value": 0.4,
+         "min": 0,
+         "max": 10,
+         "step": 0.1,
+         "when": [
+          {
+           "field": "dof",
+           "equals": true
+          },
+          {
+           "field": "dofThinLens",
+           "equals": false
+          }
+         ],
+         "icon": "width"
+        },
+        {
+         "id": "real-lens",
+         "kind": "switch",
+         "words": "Real lens blur",
+         "action": "quality.dofThinLens",
+         "valueKey": "dofThinLens",
+         "value": false,
+         "when": {
+          "field": "dof",
+          "equals": true
+         },
+         "icon": "blur"
+        },
+        {
+         "id": "focal-length",
+         "kind": "slider",
+         "words": "Focal length",
+         "action": "quality.dofFocalLength",
+         "valueKey": "dofFocalLength",
+         "value": 135,
+         "min": 20,
+         "max": 300,
+         "step": 5,
+         "unit": "mm",
+         "when": [
+          {
+           "field": "dof",
+           "equals": true
+          },
+          {
+           "field": "dofThinLens",
+           "equals": true
+          }
+         ],
+         "icon": "ruler"
+        },
+        {
+         "id": "lens-opening",
+         "kind": "slider",
+         "words": "Lens opening (f-stop)",
+         "action": "quality.dofFNumber",
+         "valueKey": "dofFNumber",
+         "value": 1.2,
+         "min": 0.7,
+         "max": 16,
+         "step": 0.1,
+         "when": [
+          {
+           "field": "dof",
+           "equals": true
+          },
+          {
+           "field": "dofThinLens",
+           "equals": true
+          }
+         ],
+         "icon": "camera"
+        },
+        {
+         "id": "bright-spot-glow",
+         "kind": "slider",
+         "words": "Bright spot glow",
+         "action": "quality.bokehGain",
+         "valueKey": "bokehGain",
+         "value": 0.6,
+         "min": 0,
+         "max": 3,
+         "step": 0.1,
+         "when": {
+          "field": "dof",
+          "equals": true
+         },
+         "icon": "strength"
+        },
+        {
+         "id": "blur-smoothness",
+         "kind": "slider",
+         "words": "Blur smoothness",
+         "action": "quality.dofSamples",
+         "valueKey": "dofSamples",
+         "value": 32,
+         "min": 8,
+         "max": 64,
+         "step": 8,
+         "when": {
+          "field": "dof",
+          "equals": true
+         },
+         "icon": "signal-high"
+        },
+        {
+         "id": "film-grain",
+         "kind": "switch",
+         "words": "Film grain",
+         "action": "quality.grain",
+         "valueKey": "grain",
+         "value": false,
+         "icon": "grain"
+        },
+        {
+         "id": "grain-intensity",
+         "kind": "slider",
+         "words": "Grain intensity",
+         "action": "quality.grainIntensity",
+         "valueKey": "grainIntensity",
+         "value": 8,
+         "min": 2,
+         "max": 30,
+         "step": 2,
+         "unit": "%",
+         "when": {
+          "field": "grain",
+          "equals": true
+         },
+         "icon": "zap"
+        },
+        {
+         "id": "pixelation",
+         "kind": "switch",
+         "words": "Pixel grid",
+         "action": "quality.pixelation",
+         "valueKey": "pixelation",
+         "value": false,
+         "icon": "grid"
+        },
+        {
+         "id": "pixel-size",
+         "kind": "slider",
+         "words": "Pixel size",
+         "action": "quality.pixelSize",
+         "valueKey": "pixelSize",
+         "value": 4,
+         "min": 2,
+         "max": 16,
+         "step": 1,
+         "unit": "px",
+         "when": {
+          "field": "pixelation",
+          "equals": true
+         },
+         "icon": "size"
+        },
+        {
+         "id": "fps-counter",
+         "kind": "switch",
+         "words": "FPS counter",
+         "action": "settings.look.fps.toggle",
+         "valueKey": "showFps",
+         "value": false,
+         "icon": "gauge"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "states": [
+    {
+     "id": "settings-look",
+     "row": 2,
+     "page": "look",
+     "values": {
+      "settingsPage": "look",
+      "theme": "dark",
+      "layout": "tablet",
+      "appSize": "100",
+      "barSize": "100",
+      "barWords": true,
+      "vibration": true
+     }
+    },
+    {
+     "id": "settings-custom-theme",
+     "row": 2,
+     "page": "look",
+     "values": {
+      "settingsPage": "look",
+      "theme": "custom",
+      "customColor": "#2f4a5c",
+      "layout": "tablet",
+      "appSize": "100",
+      "barSize": "100",
+      "barWords": true,
+      "vibration": true
+     }
+    },
+    {
+     "id": "settings-menu-colours",
+     "row": 2,
+     "page": "menu-colours",
+     "values": {
+      "settingsPage": "look",
+      "settingsDetail": true,
+      "menuBackground": "#b4b5b6",
+      "menuSurface": "#cfd0d0",
+      "menuColoursChanged": false
+     }
+    },
+    {
+     "id": "settings-edit-menu-colour",
+     "row": 2,
+     "page": "edit-menu-colour",
+     "values": {
+      "settingsPage": "look",
+      "settingsDetail": true,
+      "menuColourLabel": "Menu background",
+      "menuColourHex": "#B4B5B6",
+      "menuColourInvalid": false
+     }
+    },
+    {
+     "id": "settings-picture",
+     "row": 3,
+     "page": "picture",
+     "values": {
+      "settingsPage": "picture",
+      "renderMode": "draft",
+      "rayTracing": false,
+      "rayTracingSamples": 48,
+      "vibrance": 22,
+      "bloom": true,
+      "bloomIntensity": 0.6,
+      "bloomRadius": 0.8,
+      "dof": false,
+      "dofAperture": 1.5,
+      "grain": false,
+      "grainIntensity": 8,
+      "pixelation": false,
+      "pixelSize": 4,
+      "showFps": false,
+      "smoothShading": false
+     }
+    },
+    {
+     "id": "settings-drawing",
+     "row": 3,
+     "page": "drawing",
+     "values": {
+      "settingsPage": "drawing",
+      "fingerDrawing": false,
+      "penMenu": true,
+      "penPrediction": true,
+      "modelsOnGround": true
+     }
+    },
+    {
+     "id": "settings-saving",
+     "row": 5,
+     "page": "saving",
+     "values": {
+      "settingsPage": "saving",
+      "protection": "available",
+      "autosaveExists": false,
+      "recoveryCopies": []
+     }
+    },
+    {
+     "id": "settings-saving-granted",
+     "row": 5,
+     "page": "saving",
+     "values": {
+      "settingsPage": "saving",
+      "protection": "granted",
+      "autosaveExists": true,
+      "recoveryCopies": []
+     }
+    },
+    {
+     "id": "settings-saving-denied",
+     "row": 5,
+     "page": "saving",
+     "values": {
+      "settingsPage": "saving",
+      "protection": "denied",
+      "autosaveExists": true,
+      "recoveryCopies": []
+     }
+    },
+    {
+     "id": "settings-saving-unsupported",
+     "row": 5,
+     "page": "saving",
+     "values": {
+      "settingsPage": "saving",
+      "protection": "unsupported",
+      "autosaveExists": false,
+      "recoveryCopies": []
+     }
+    },
+    {
+     "id": "settings-saving-recovery",
+     "row": 5,
+     "page": "saving",
+     "values": {
+      "settingsPage": "saving",
+      "protection": "available",
+      "autosaveExists": true,
+      "recoveryCopies": [
+       "recovery-copy"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

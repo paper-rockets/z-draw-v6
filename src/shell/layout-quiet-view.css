@@ -1,0 +1,32 @@
+/* Quiet layout, step 5: view controls at the bottom right.
+   The view gizmo (Option3SphereNavigator) starts at the bottom right and sits above Reset view. */
+html[data-layout='quiet'] .zd-btn.zd-reset-view {
+  right: calc(var(--zd-safe-right) + var(--zd-gap));
+  bottom: calc(var(--zd-safe-bottom) + var(--zd-gap));
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--zd-pop, var(--zd-surface));
+  border: 0;
+  color: var(--zd-text);
+  box-shadow: var(--zd-shadow);
+  text-shadow: none;
+}
+html[data-layout='quiet'] .zd-reset-view svg { filter: none; }
+html[data-layout='quiet'] .zd-reset-view .zd-label { display: none; }
+
+/* Joystick-style navigators (other Navigator styles) also sit at the bottom right, above Reset view. */
+html[data-layout='quiet'] .jn-wrap {
+  left: auto;
+  right: calc(var(--zd-safe-right) + var(--zd-gap));
+  bottom: calc(var(--zd-safe-bottom) + var(--zd-gap) + 56px);
+  transform-origin: right bottom;
+}
+
+/* Older test dots (Paper Rockets, Tactile, four tools) stay hidden. This rule was in the removed Test tools
+   dot menu stylesheet (owner removed that menu 2026-10-31). */
+.zd-pr-dot, .zd-tg-dot, .zd-four-tools-dot { display: none !important; }

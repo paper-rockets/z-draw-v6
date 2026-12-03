@@ -1,0 +1,33 @@
+/* MenuSelect: the app's own dropdown (shared menu tokens, menu-tokens.css). */
+html:root body .zd-mselect {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 6px;
+  min-width: 0; min-height: 40px; padding: 0 10px 0 12px; box-sizing: border-box;
+  border: 1px solid var(--zd-m-line); border-radius: var(--zd-m-control-radius);
+  background: var(--zd-m-surface-2); color: var(--zd-m-ink);
+  font: inherit; font-family: var(--zd-font-ui); font-size: var(--zd-ui-font-size); font-weight: 500; text-align: left;
+  cursor: pointer;
+}
+html:root body .zd-mselect .zd-mselect-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html:root body .zd-mselect svg { flex: 0 0 auto; width: 16px; height: 16px; color: var(--zd-m-muted); }
+
+html:root body .zd-mselect-list {
+  position: fixed; z-index: 10050;
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 5px; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  border: 1px solid var(--zd-m-line); border-radius: 12px;
+  background: var(--zd-m-surface); color: var(--zd-m-ink); box-shadow: var(--zd-m-shadow);
+  font-family: var(--zd-font-ui); font-size: var(--zd-ui-font-size); line-height: var(--zd-m-line-height);
+}
+html:root body .zd-mselect-list::-webkit-scrollbar { display: none; }
+html:root body .zd-mselect-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 0 0 auto;
+  min-height: var(--zd-m-row-h); padding: 0 var(--zd-m-row-pad-x);
+  border: 0; border-radius: var(--zd-m-control-radius);
+  background: transparent; color: var(--zd-m-ink);
+  font: inherit; font-weight: var(--zd-m-row-weight); text-align: left; cursor: pointer;
+}
+html:root body .zd-mselect-option[aria-selected='true'] { background: var(--zd-m-accent-soft); }
+html:root body .zd-mselect-option svg { flex: 0 0 auto; width: 16px; height: 16px; }
+@media (hover: hover) {
+  html:root body .zd-mselect-option:hover { background: var(--zd-m-accent-soft); }
+}

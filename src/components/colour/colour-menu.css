@@ -1,0 +1,247 @@
+/* Colour menu (Colour / Precise picker / Shaders / 3D brushes). Uses the shared menu tokens only.
+   Every tab has the same body height (--zd-cm-body-h); on a screen too short for it the body scrolls (menu-place.css). */
+
+html:root .paperrocket-color-studio.zd-cs-unified.zd-cm {
+  /* 620: the Colour tab ends with Material (+ Shine / Metal) and the Pattern row; 566 cut the Pattern row off at the bottom edge (owner 2026-11-01), so it gets its full height plus room under it. */
+  --zd-cm-body-h: 452px; /* owner 2026-11-01: the same height on every tab, set by the tallest (Material, 450px) instead of the old 620; the 3D brushes list scrolls */
+  max-height: calc(100dvh - 16px) !important;
+  transition: none;
+}
+/* Owner 2026-11-01: every tab has the same height (Colour, Precise, Materials); on a screen shorter than that the body scrolls. */
+html:root .zd-cm .zd-cm-body { overflow-y: auto; overscroll-behavior: contain; flex: 0 1 auto; height: var(--zd-cm-body-h); display: flex; flex-direction: column; }
+
+/* Standard menu width like every other menu (owner 2026-10-25; was 360). Same id weight as the shared width rule. */
+html:root body #mody-color-studio-modal.zd-cs-unified.zd-cm { width: min(var(--zd-menu-m), calc(100vw - 16px)) !important; max-width: none !important; }
+/* Every tab keeps the same width (no jump when you switch tabs); Shaders and 3D brushes use their one-column layout on every screen. */
+
+/* Header: current colour, eyedropper, close. */
+.zd-cm .zd-cs-head-fill { flex: 1; }
+.zd-cm .zd-cs-current { width: 28px; height: 28px; }
+
+/* Four tabs on one row (beats the shared three-column tab rule). */
+html:root[data-layout='quiet'] body .zd-cm .zd-cm-tabs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); justify-content: stretch; gap: 2px; padding-left: 4px; padding-right: 4px;
+  /* Same side margin as the header row above (owner 2026-11-01: the bar sat flush with the panel's edges). */
+  margin-left: 10px; margin-right: 10px; width: auto; }
+html:root[data-layout='quiet'] body .zd-cm .zd-cm-tabs button { white-space: nowrap; padding: 6px 6px; justify-content: center; text-align: center; }
+
+.zd-cm .zd-cm-page { flex: 1 0 auto; min-height: 0; display: flex; flex-direction: column; gap: 12px; justify-content: space-between; /* owner 2026-11-01 (R17): spare height is shared between the groups, not left as one empty block */ }
+.zd-cm .zd-cm-col { display: contents; }
+.zd-cm .zd-cm-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.zd-cm h3.zd-cm-label, .zd-cm .zd-cm-label { margin: 0; font-size: var(--zd-m-sub-size); font-weight: 600; line-height: 20px; color: var(--zd-m-ink); }
+.zd-cm .zd-cm-muted, .zd-cm .zd-cm-label.zd-cm-muted { font-weight: 400; color: var(--zd-m-muted); }
+.zd-cm .zd-cm-note { margin: 0; color: var(--zd-m-muted); line-height: 20px; text-wrap: pretty; }
+.zd-cm .zd-cm-rule { height: 1px; flex: 0 0 auto; background: var(--zd-m-line); }
+
+/* Segmented choice: Flat / Shaded, colour model, Apply to. */
+.zd-cm .zd-cm-segment { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 2px; padding: 2px; border-radius: 10px; background: var(--zd-m-accent-soft); }
+.zd-cm .zd-cm-segment button { min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--zd-m-muted); font-weight: 500; transition: background-color var(--zd-m-press-ms) var(--zd-m-ease), color var(--zd-m-press-ms) var(--zd-m-ease); }
+.zd-cm .zd-cm-segment button[aria-checked='true'] { background: var(--zd-m-surface); color: var(--zd-m-ink); box-shadow: var(--zd-m-shadow); font-weight: 600; }
+@media (hover: hover) and (pointer: fine) {
+  .zd-cm .zd-cm-segment button:not([aria-checked='true']):hover { color: var(--zd-m-ink); }
+}
+.zd-cm .zd-cm-finish button { min-height: 44px; }
+.zd-cm .zd-cm-setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.zd-cm .zd-cm-setting--tight { min-height: 28px; }
+.zd-cm .zd-cm-segment--inline { flex: 0 0 auto; min-width: 150px; }
+.zd-cm .zd-cm-link { width: 100%; padding: 0; border: 0; background: transparent; color: var(--zd-m-ink); text-align: left; }
+.zd-cm .zd-cm-link .zd-cm-muted { display: inline-flex; align-items: center; gap: 4px; }
+.zd-cm .zd-cm-back { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; min-height: 44px; padding: 0 8px 0 0; border: 0; background: transparent; color: var(--zd-m-ink); font-weight: 600; }
+
+/* Little page arrows with a count: 1 / 3. */
+.zd-cm .zd-cm-pagehead { display: flex; align-items: center; justify-content: space-between; min-height: 32px; }
+.zd-cm .zd-cm-pagenav { display: flex; align-items: center; gap: 2px; }
+.zd-cm .zd-cm-pagenav--centre { justify-content: center; }
+.zd-cm .zd-cm-pagenav--wide { justify-content: space-between; }
+.zd-cm .zd-cm-arrow-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--zd-m-ink); }
+.zd-cm .zd-cm-arrow-btn:disabled { opacity: 0.35; cursor: default; }
+.zd-cm .zd-cm-count { min-width: 44px; text-align: center; color: var(--zd-m-muted); font-variant-numeric: tabular-nums; }
+
+/* Wheel. */
+.zd-cm .zd-cm-mixer { display: flex; align-items: center; justify-content: center; }
+.zd-cm .zd-cm-mixer .zd-colour-wheel { margin: 0 auto; }
+
+/* Sliders: one row each, name | track | value. Colour sliders paint the track with the colours they move through. */
+.zd-cm .zd-cm-sliders { width: 100%; display: flex; flex-direction: column; gap: 4px; }
+.zd-cm .zd-cm-track { display: grid; grid-template-columns: 92px minmax(0, 1fr) 44px; align-items: center; column-gap: 10px; min-width: 0; min-height: 44px; }
+.zd-cm .zd-cm-track-label { line-height: 20px; color: var(--zd-m-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zd-cm .zd-cm-track output { text-align: right; color: var(--zd-m-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.zd-cm .zd-cm-track input[type='range'] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 32px; margin: 0; padding: 0;
+  background: transparent; cursor: pointer; touch-action: pan-y;
+}
+.zd-cm .zd-cm-track input[type='range']::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: var(--zd-cm-track); box-shadow: inset 0 0 0 1px var(--zd-m-line); }
+.zd-cm .zd-cm-track input[type='range']::-moz-range-track { height: 8px; border-radius: 4px; background: var(--zd-cm-track); box-shadow: inset 0 0 0 1px var(--zd-m-line); }
+.zd-cm .zd-cm-track input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin-top: -7px; border-radius: 50%;
+  background: #fff; border: 2px solid #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 35%), 0 2px 6px rgb(0 0 0 / 30%);
+}
+.zd-cm .zd-cm-track input[type='range']::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 35%), 0 2px 6px rgb(0 0 0 / 30%); }
+.zd-cm .zd-cm-track--plain input[type='range'] { --zd-cm-track: linear-gradient(90deg, var(--zd-m-ink) 0 var(--zd-cm-fill, 50%), var(--zd-m-accent-soft) var(--zd-cm-fill, 50%) 100%); }
+.zd-cm .zd-cm-track--plain input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; box-shadow: none; }
+.zd-cm .zd-cm-track--plain input[type='range']::-moz-range-track { height: 4px; border-radius: 2px; box-shadow: none; }
+.zd-cm .zd-cm-track--plain input[type='range']::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -8px; background: var(--zd-m-surface); border: 2px solid var(--zd-m-ink); box-shadow: 0 1px 3px rgb(0 0 0 / 25%); }
+.zd-cm .zd-cm-track--plain input[type='range']::-moz-range-thumb { background: var(--zd-m-surface); border: 2px solid var(--zd-m-ink); }
+.zd-cm .zd-cm-track input[type='range']:focus-visible { outline: 2px solid var(--zd-m-accent); outline-offset: 2px; border-radius: 6px; }
+
+/* Round colour dots: ready colours (three rows of eight) and star + last used (one row of eight). */
+.zd-cm .zd-cm-palette, .zd-cm .zd-cm-recent { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px 4px; justify-items: center; touch-action: pan-y; }
+.zd-cm .zd-cm-swatch {
+  position: relative; width: 100%; max-width: 32px; aspect-ratio: 1; padding: 0; border-radius: 50%; border: 0;
+  background: var(--zd-cm-swatch, transparent); box-shadow: inset 0 0 0 1px var(--zd-m-line);
+  transition: transform var(--zd-m-press-ms) var(--zd-m-ease);
+}
+.zd-cm .zd-cm-swatch::before { content: ''; position: absolute; inset: -4px; }
+.zd-cm button.zd-cm-swatch:active { transform: scale(var(--zd-m-press-scale)); }
+.zd-cm .zd-cm-swatch[aria-pressed='true']:not(.zd-cm-fav-toggle) { box-shadow: 0 0 0 2px var(--zd-m-surface), 0 0 0 4px var(--zd-m-ink); }
+.zd-cm .zd-cm-fav-toggle { display: grid; place-items: center; color: var(--zd-m-ink); background: transparent; box-shadow: none; }
+.zd-cm .zd-cm-fav-toggle[aria-pressed='true'] { color: var(--zd-m-ink); }
+.zd-cm .zd-cm-fav-toggle:disabled { opacity: 0.4; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .zd-cm button.zd-cm-swatch:not(.zd-cm-fav-toggle):hover { transform: scale(1.08); }
+}
+
+/* Colour tab: Flat / Shaded sits on the bottom edge. */
+.zd-cm [data-page='colour'] .zd-cm-finish { margin-top: 0; }
+.zd-cm [data-page='colour'] .zd-cm-recent { margin-top: 4px; }
+/* Shine and Metal each get a full-width row (Codex F14), like every other slider in the menus. */
+.zd-cm .zd-cm-shine-metal { display: grid; grid-template-columns: 1fr; row-gap: 4px; }
+.zd-cm .zd-cm-shine-metal .zd-cm-track { grid-template-columns: auto minmax(0, 1fr) 36px; column-gap: 8px; min-height: 40px; }
+.zd-cm [data-page='colour'][data-finish='shaded'] .zd-cm-mixer .zd-colour-wheel { width: 152px; height: 152px; }
+/* Ring hole and square scaled with the wheel (200px wheel: 75px hole, 104px square). */
+.zd-cm [data-page='colour'][data-finish='shaded'] .zd-colour-ring {
+  -webkit-mask: radial-gradient(circle, transparent 0 57px, var(--zd-m-black) 58px);
+  mask: radial-gradient(circle, transparent 0 57px, var(--zd-m-black) 58px);
+}
+.zd-cm [data-page='colour'][data-finish='shaded'] .zd-colour-wheel .zd-colour-sv { width: 80px; height: 80px; margin: -40px 0 0 -40px; }
+
+/* Precise picker. */
+.zd-cm .zd-cm-preview { height: 64px; flex: 0 0 auto; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--zd-m-line); }
+.zd-cm .zd-cm-hex { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--zd-m-line); }
+.zd-cm .zd-cm-hex input { width: 10ch; min-height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--zd-m-accent-soft); color: var(--zd-m-ink); font: inherit; font-variant-numeric: tabular-nums; text-align: center; }
+
+/* Shaders: three by three, pager, Apply to and Finish settings on the bottom edge. */
+.zd-cm .zd-cm-collection select { flex: 0 1 auto; width: auto; max-width: 170px; min-height: 40px; }
+.zd-cm .zd-cm-look-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; touch-action: pan-y; user-select: none; }
+.zd-cm .zd-cm-foot { margin-top: auto; border-top: 1px solid var(--zd-m-line); padding-top: 4px; display: flex; flex-direction: column; }
+.zd-cm [data-page='finish'] .zd-cm-col { display: flex; flex-direction: column; gap: 8px; }
+
+/* Shaders on phones: the grid only; the chosen name and its star sit beside the page arrows, Tint and finish is its own page. */
+.zd-cm .zd-cm-col--detail { display: none; }
+.zd-cm .zd-cm-shader-pager { min-height: 40px; }
+.zd-cm .zd-cm-shader-now { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.zd-cm .zd-cm-shader-now .zd-cm-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zd-cm .zd-cm-shader-star { display: grid; place-items: center; flex: 0 0 auto; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--zd-m-ink); }
+.zd-cm .zd-cm-shader-star:disabled { opacity: 0.35; cursor: default; }
+.zd-cm .zd-cm-tints { display: flex; gap: 10px; }
+.zd-cm .zd-cm-tints .zd-cm-swatch { width: 32px; max-width: none; flex: 0 0 auto; }
+.zd-cm .zd-cm-tints .zd-cm-swatch[aria-checked='true'] { box-shadow: 0 0 0 2px var(--zd-m-surface), 0 0 0 4px var(--zd-m-ink); }
+.zd-cm .zd-cm-tints .zd-cm-swatch:disabled { opacity: 0.35; cursor: default; }
+
+/* Big preview: the shader ball, its tint laid over it, and the favourite star in the corner. */
+.zd-cm .zd-cm-shader-stage { position: relative; }
+.zd-cm .zd-cm-shader-ball { position: relative; display: block; height: 78%; max-height: 220px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+.zd-cm .zd-cm-shader-ball img { display: block; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+.zd-cm .zd-cm-shader-tint { position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: multiply; pointer-events: none; }
+.zd-cm .zd-cm-shader-star--stage { position: absolute; top: 6px; right: 6px; }
+
+/* Tablets, computers and short wide screens: preview and settings on the left, the grid on the right, Apply to under the settings. */
+@media not all {
+  .zd-cm .zd-cm-page[data-page='shaders'] {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: 'detail pick' 'foot pager'; column-gap: 20px; row-gap: 8px; align-items: stretch;
+  }
+  .zd-cm [data-page='shaders'] .zd-cm-shader-pager { grid-area: pager; padding-left: 10px; border-left: 1px solid var(--zd-m-line); margin-left: -10px; }
+  .zd-cm [data-page='shaders'] .zd-cm-col--detail { grid-area: detail; display: flex; flex-direction: column; gap: 4px; min-width: 0; min-height: 0; }
+  .zd-cm [data-page='shaders'] .zd-cm-col--pick { grid-area: pick; display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; padding-left: 10px; border-left: 1px solid var(--zd-m-line); margin-left: -10px; }
+  .zd-cm [data-page='shaders'] .zd-cm-foot { grid-area: foot; margin-top: 0; }
+  .zd-cm [data-page='shaders'] .zd-cm-finish-link, .zd-cm [data-page='shaders'] .zd-cm-shader-now { display: none; }
+  .zd-cm [data-page='shaders'] .zd-cm-shader-pager { justify-content: center; }
+  .zd-cm [data-page='shaders'] .zd-cm-track { grid-template-columns: 64px minmax(0, 1fr) 44px; min-height: 40px; }
+}
+
+/* Picture tiles. */
+.zd-cm .zd-cm-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; min-height: 84px; padding: 6px 2px 4px;
+  border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--zd-m-ink);
+  transition: background-color var(--zd-m-press-ms) var(--zd-m-ease), border-color var(--zd-m-press-ms) var(--zd-m-ease);
+}
+.zd-cm .zd-cm-tile--pad { pointer-events: none; }
+.zd-cm .zd-cm-tile[aria-pressed='true'] { background: var(--zd-m-accent-soft); border-color: var(--zd-m-ink); }
+.zd-cm .zd-cm-tile:active { transform: scale(var(--zd-m-press-scale)); }
+.zd-cm .zd-cm-tile-pic { display: block; width: 56px; height: 56px; flex: 0 0 auto; overflow: hidden; border-radius: 50%; }
+.zd-cm .zd-cm-tile-pic img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.zd-cm .zd-cm-tile-name { display: block; max-width: 100%; line-height: 20px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zd-cm .zd-cm-tile[aria-pressed='true'] .zd-cm-tile-name { font-weight: 600; }
+
+/* 3D brushes: picture of the chosen brush, a row of three, settings beside it. Pictures are see-through, so no backing circle. */
+.zd-cm [data-page='brushes'] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; align-items: stretch; }
+.zd-cm [data-page='brushes'] .zd-cm-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+/* The divider sits in the middle of the 20px gap, so nothing on either side touches it. */
+.zd-cm .zd-cm-col--settings { padding-left: 10px; border-left: 1px solid var(--zd-m-line); margin-left: -10px; }
+.zd-cm .zd-cm-stage { flex: 1 1 auto; min-height: 120px; display: grid; place-items: center; border-radius: 12px; background: var(--zd-m-accent-soft); overflow: hidden; }
+.zd-cm .zd-cm-stage img { max-width: 92%; max-height: 92%; object-fit: contain; -webkit-user-drag: none; }
+.zd-cm .zd-cm-brush-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.zd-cm .zd-cm-brush-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
+.zd-cm .zd-cm-tile--brush .zd-cm-tile-pic { border-radius: 8px; width: 100%; height: 56px; }
+.zd-cm .zd-cm-tile--brush .zd-cm-tile-pic img { object-fit: contain; padding: 0 4px; }
+.zd-cm .zd-cm-brush-grid .zd-cm-tile { min-height: 72px; padding: 4px 0 2px; }
+.zd-cm .zd-cm-brush-grid .zd-cm-tile-pic { height: 42px; }
+.zd-cm .zd-cm-sethead { display: flex; flex-direction: column; gap: 0; }
+.zd-cm .zd-cm-sets { display: flex; flex-wrap: wrap; gap: 6px; }
+.zd-cm .zd-cm-sets button { display: flex; flex: 1 0 58px; min-height: 36px; padding: 4px; gap: 2px; border-radius: 18px; border: 1px solid var(--zd-m-line); background: transparent; }
+.zd-cm .zd-cm-sets button span { flex: 1; border-radius: 50%; aspect-ratio: 1; align-self: center; }
+.zd-cm .zd-cm-sets button[aria-checked='true'] { border-color: var(--zd-m-ink); box-shadow: inset 0 0 0 1px var(--zd-m-ink); }
+.zd-cm [data-page='brushes'] .zd-cm-track { grid-template-columns: 84px minmax(0, 1fr) 40px; min-height: 40px; }
+.zd-cm .zd-cm-wind-note { font-size: 13px; }
+
+/* Phones and narrow panels: 3D brushes in one column, without the big picture. */
+@media all {
+  .zd-cm [data-page='brushes'] { display: flex; flex-direction: column; gap: 8px; }
+  .zd-cm [data-page='brushes'] .zd-cm-stage, .zd-cm [data-page='brushes'] .zd-cm-col--pick > .zd-cm-note, .zd-cm .zd-cm-wind-note, .zd-cm .zd-cm-sethead { display: none; }
+  .zd-cm .zd-cm-col--settings { padding-left: 0; border-left: 0; margin-left: 0; gap: 2px !important; }
+  .zd-cm [data-page='brushes'] .zd-cm-col--pick { gap: 2px; }
+  .zd-cm [data-page='brushes'] .zd-cm-tile { min-height: 76px; }
+  /* All 3D brushes fills the page on its own; the settings come back once a brush is picked. */
+  .zd-cm [data-page='brushes'][data-all='true'] .zd-cm-col--settings { display: none; }
+}
+
+/* Owner 2026-11-01: the colour menu keeps the SAME layout on every screen. On a short screen (a phone on its side) it is not changed
+   into two columns any more: the menu stops above the bottom edge and its body scrolls (menu-place.css). */
+
+/* Precise picker: the colour swatch grows to fill the space, so there is no empty gap above the hexadecimal box. */
+.zd-cm [data-page='precise'] .zd-cm-preview { flex: 0 0 auto; height: 72px; min-height: 0; }
+/* Dark brush pictures (moss, rocks, fern...) stay visible on the dark panel. */
+.zd-cm .zd-cm-tile--brush .zd-cm-tile-pic, .zd-cm .zd-cm-brush-grid .zd-cm-tile-pic { background: rgb(255 255 255 / 0.12); border-radius: 8px; }
+
+/* Label shown while holding and dragging a swatch (solid, no blur). */
+.zd-cm-holdlabel { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 9999; padding: 8px 14px; border-radius: 10px; background: #111827; color: #ffffff; border: 1px solid #ffffff; font-size: 14px; font-weight: 700; pointer-events: none; white-space: nowrap; }
+
+/* Material and Pattern rows (Colour tab, lines with a Paper Rockets shape). */
+.zd-cm .zd-cm-pattern { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.zd-cm .zd-cm-pattern button { min-height: 36px; padding: 0 6px; }
+.zd-cm .zd-cm-pattern-sliders { display: grid; grid-template-columns: 1fr; }
+.zd-cm .zd-cm-pattern-sliders .zd-cm-track { grid-template-columns: 64px minmax(0, 1fr) 40px; column-gap: 8px; min-height: 36px; }
+
+/* Four materials in one row: the longest word, Shadeless, gets the widest tab and no word can spill into its neighbour. */
+.zd-cm .zd-cm-material { grid-auto-columns: auto; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr); }
+.zd-cm .zd-cm-material button { padding: 0 4px; white-space: nowrap; overflow: hidden; }
+/* Feather's Pattern button at the bottom of the Colour panel. */
+.zd-cm .zd-cm-pattern-open { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--zd-m-accent-soft); color: var(--zd-m-ink); font-weight: 500; }
+.zd-cm .zd-cm-pattern-now { color: var(--zd-m-muted); }
+
+/* Owner 2026-11-01: more compact. Two rows of ready colours (not three), a smaller wheel; five tabs in one row. */
+.zd-cm [data-page='colour'] .zd-cm-palette > .zd-cm-swatch:nth-child(n+17) { display: none; }
+html:root[data-layout='quiet'] body .zd-cm .zd-cm-tabs button { font-size: 13px; padding: 6px 2px; }
+/* Material and 3D tabs: smaller pictures so they are no taller than the Colour tab. */
+.zd-cm .zd-cm-tile-pic { width: 46px; height: 46px; }
+.zd-cm .zd-cm-tile { min-height: 70px; }
+.zd-cm .zd-cm-tile-name { line-height: 16px; }
+
+/* Five tabs: names when there is room, icons when the menu is narrow (a phone with a bar on each side). */
+.zd-cm .zd-cm-tabs { container-type: inline-size; }
+.zd-cm .zd-cm-tabicon { display: none; }
+.zd-cm .zd-cm-tabs button { display: flex; align-items: center; justify-content: center; }
+@container (max-width: 340px) {
+  .zd-cm .zd-cm-tabicon { display: inline-flex; }
+  .zd-cm .zd-cm-tablabel { display: none; }
+}

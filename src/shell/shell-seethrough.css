@@ -1,0 +1,329 @@
+/*
+ * Canvas-first "see-through" look (V3, 2026-10-06).
+ * Header, tool rail, bottom dock and Sheet button sit straight on the 3D
+ * canvas: no bar, border or shadow behind them. A soft halo in the workspace
+ * colour keeps icons and labels readable over lines. Active = blue text
+ * (the dock also gets a small dot). Touch targets stay 44px or more.
+ * Loaded after shell.css (ProShell.tsx), so these rules win.
+ * Target pictures: audit-feedback/codex-review/see-through-target/1.webp, 2.webp
+ */
+
+:root {
+  --zd-halo-text: 0 0 2px var(--zd-workspace), 0 0 6px var(--zd-workspace), 0 0 10px var(--zd-workspace);
+  --zd-halo-icon: none;
+}
+
+/* No bars behind the main controls (tablet and phone). */
+html .zd-header .zd-project,
+html .zd-header .zd-header-right,
+html .zd-header .zd-header-right .zd-header-btn,
+html .zd-rail,
+html .zd-dock-bar,
+html .zd-plane.paperrocket-plane-widget {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Halo so the controls read over strokes. */
+html .zd-header .zd-btn,
+html .zd-status,
+html .zd-rail .zd-btn,
+html .zd-dock-bar .zd-btn,
+html .zd-plane .zd-btn {
+  text-shadow: var(--zd-halo-text);
+}
+html .zd-header .zd-btn svg,
+html .zd-status svg,
+html .zd-rail .zd-btn svg,
+html .zd-dock-bar .zd-btn svg,
+html .zd-plane .zd-btn svg,
+html .zd-dock-bar .zd-brush-mini,
+html .zd-dock-bar .zd-size-dot {
+  filter: var(--zd-halo-icon);
+}
+
+/* Active and open items: blue text and icon, no filled box. */
+html .zd-header .zd-btn[data-active='true'],
+html .zd-rail .zd-btn[data-active='true'],
+html .zd-dock-bar .zd-btn[data-active='true'],
+html .zd-plane .zd-btn[data-active='true'] {
+  background: transparent;
+  color: var(--zd-selected-text);
+}
+html .zd-dock-bar .zd-btn[data-active='true'] .zd-brush-mini { color: var(--zd-selected-text); }
+html .zd-dock-bar .zd-dock-cell[data-active='true']::after {
+  content: '';
+  position: absolute;
+  top: auto;
+  right: auto;
+  left: 50%;
+  bottom: -2px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--zd-selected-text);
+}
+
+/* Header: project name larger, like a title on the page. */
+html .zd-header .zd-project { padding-left: 6px; font-size: var(--text-menu-title); }
+html .zd-status { padding-left: 10px; }
+html .zd-header .zd-header-right { gap: 4px; }
+/* Tablet: "Saved" sits beside the name, so the rail can start higher. */
+html:root { --zd-status-h: 0px; }
+html .zd-header-left { flex-direction: row; align-items: center; }
+html .zd-status { min-height: 0; padding: 0 0 0 2px; }
+
+/* Rail: tools first, a short line, then Undo / Redo as icons only. */
+html .zd-rail { gap: 6px; }
+html .zd-rail-sep {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 28px;
+  height: 1px;
+  margin: 6px 0;
+  background: var(--zd-line);
+}
+html .zd-rail [data-testid='tool-undo'] .zd-label,
+html .zd-rail [data-testid='tool-redo'] .zd-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Dock: spaced icons + labels, no dividers between them. */
+html .zd-dock-cell + .zd-dock-cell::before { display: none; }
+html .zd-dock-bar { gap: 8px; }
+html .zd-dock-sub { display: none; }
+
+/* Slightly larger icons now that there is no bar around them. */
+html .zd-header .zd-header-btn svg,
+html .zd-rail .zd-rail-btn svg,
+html .zd-dock-bar .zd-dock-cell svg { width: 22px; height: 22px; }
+html .zd-dock-bar .zd-swatch { width: 22px; height: 22px; }
+
+/* Sheet button: "Sheet 1" with a chevron, bottom-left on tablet. Drag still changes height. */
+html .zd-plane.paperrocket-plane-widget { width: auto; padding: 0; }
+html .zd-btn.zd-plane-handle {
+  flex-direction: row;
+  gap: 6px;
+  min-height: max(44px, calc(44px / var(--remix-ui-scale, 1)));
+  padding: 0 10px;
+  font-size: var(--text-menu-body);
+}
+html .zd-plane-handle .zd-label { font-size: var(--text-menu-body); font-weight: 600; }
+html .zd-plane-handle svg { width: 18px; height: 18px; }
+html .zd-sheet-count { margin-top: 0; font-size: var(--text-menu-label); }
+/* z-index above the 3D navigator (48), whose invisible box covers this corner. */
+html .zd-plane.paperrocket-plane-widget { z-index: 49; left: calc(var(--zd-safe-left) + var(--zd-gap)); right: auto; bottom: calc(var(--zd-safe-bottom) + 16px); }
+
+/* Phone: same idea, no round button backgrounds, no grid lines in the dock. */
+
+/* ─────────── Menus: small solid pale smoke-grey popovers (no blur) ─────────── */
+
+/* Colour popover: sits above the Colour button. */
+.zd-colour-pop {
+  position: fixed;
+  z-index: 56;
+  box-sizing: border-box;
+  max-width: calc(100vw - 16px);
+  padding: 10px 14px 6px;
+  border-radius: 16px;
+  background: var(--zd-pop);
+  border: 1px solid var(--zd-pop-line);
+  box-shadow: 0 10px 28px rgb(20 27 38 / 14%), 0 1px 3px rgb(20 27 38 / 8%);
+  color: var(--zd-text);
+  user-select: none;
+}
+html.dark .zd-colour-pop { box-shadow: 0 12px 30px rgb(0 0 0 / 40%); }
+.zd-colour-pop-head { display: flex; align-items: center; gap: 2px; margin: -4px -8px 6px 0; }
+.zd-colour-pop-title { flex: 1; font-size: var(--text-menu-title); font-weight: 600; }
+.zd-btn.zd-colour-pop-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--zd-text); }
+.zd-colour-pop-icon svg { width: 18px; height: 18px; }
+.zd-colour-sv {
+  position: relative;
+  height: 112px;
+  border-radius: 8px;
+  background-image: linear-gradient(to top, var(--zd-m-black), transparent), linear-gradient(to right, var(--zd-m-white), transparent);
+  touch-action: none;
+  cursor: crosshair;
+}
+.zd-colour-hue {
+  position: relative;
+  height: 12px;
+  margin: 14px 0 12px;
+  border-radius: 6px;
+  background: linear-gradient(to right, var(--zd-m-hue-ramp));
+  touch-action: none;
+  cursor: pointer;
+}
+/* Bigger invisible grab area for fingers. */
+.zd-colour-hue::before { content: ''; position: absolute; inset: -14px 0; }
+.zd-colour-knob {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  border: 2.5px solid var(--zd-m-white);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 30%), 0 1px 3px rgb(0 0 0 / 30%);
+  pointer-events: none;
+}
+.zd-colour-hue .zd-colour-knob { width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+.zd-colour-fields { display: flex; align-items: center; gap: 8px; }
+.zd-colour-now { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--zd-pop-line); }
+.zd-colour-field {
+  box-sizing: border-box;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--zd-pop-line);
+  background: var(--zd-pop-field);
+  color: var(--zd-text);
+  font: inherit;
+  font-size: var(--text-menu-body);
+  font-variant-numeric: tabular-nums;
+}
+input.zd-colour-field { flex: 1 1 auto; font-family: var(--zd-font-mono); }
+.zd-colour-pct { display: flex; align-items: center; flex: 0 0 72px; gap: 2px; }
+.zd-colour-pct input { width: 100%; min-width: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: right; outline: none; -moz-appearance: textfield; }
+.zd-colour-pct input::-webkit-inner-spin-button, .zd-colour-pct input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.zd-colour-swatches { display: flex; justify-content: space-between; margin: 12px 0 4px; }
+.zd-btn.zd-colour-swatch {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  border-radius: 50%;
+  border: 1px solid var(--zd-pop-line);
+}
+/* 44px touch area around each 28px dot. */
+.zd-colour-swatch::before { content: ''; position: absolute; inset: -8px; }
+html .zd-colour-swatch[data-active='true'] { box-shadow: 0 0 0 2px var(--zd-pop), 0 0 0 4px var(--zd-selected-text); }
+.zd-colour-pop-head .zd-colour-hex { flex: 0 1 84px; width: 84px; height: 32px; margin: 0 2px; padding: 0 4px; font-size: var(--text-menu-label); text-align: center; }
+.zd-colour-fields-label { flex: 1; font-size: var(--text-menu-label); color: var(--zd-text-2); }
+.zd-colour-swatches.zd-colour-neutrals { justify-content: flex-start; gap: 14px; margin: 12px 0 0; }
+.zd-btn.zd-colour-pattern {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  min-height: 44px; margin-top: 4px; padding: 0 4px;
+  font-size: var(--text-menu-body); font-weight: 500; color: var(--zd-text);
+  border-top: 1px solid var(--zd-pop-line); border-bottom: 1px solid var(--zd-pop-line); border-radius: 0;
+}
+.zd-colour-pattern svg { width: 18px; height: 18px; color: var(--zd-text-2); }
+.zd-colour-pop-foot { display: flex; justify-content: space-between; margin: 0 -8px; border-top: 1px solid var(--zd-pop-line); margin-top: 8px; }
+.zd-btn.zd-colour-link { min-height: 44px; padding: 0 8px; font-size: var(--text-menu-body); font-weight: 500; color: var(--zd-text-2); border-radius: 10px; }
+.zd-btn.zd-colour-link:last-child { color: var(--zd-selected-text); }
+.zd-colour-arrow {
+  position: absolute;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  transform: rotate(45deg);
+  background: var(--zd-pop);
+  border-right: 1px solid var(--zd-pop-line);
+  border-bottom: 1px solid var(--zd-pop-line);
+}
+
+/* The Sheet menu opens in the navigator's corner: keep it above the navigator (48). */
+html .zd-sheet-menu { z-index: 50; }
+
+/* Reset view: always visible, bottom-right (bottom-left holds the Sheet button). */
+html .zd-reset-view {
+  position: fixed;
+  z-index: 49;
+  right: calc(var(--zd-safe-right, 0px) + var(--zd-gap, 12px));
+  bottom: calc(var(--zd-safe-bottom, 0px) + 16px);
+  flex-direction: row;
+  gap: 6px;
+  min-height: max(44px, calc(44px / var(--remix-ui-scale, 1)));
+  min-width: 44px;
+  padding: 0 10px;
+  font-size: var(--text-menu-body);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  text-shadow: var(--zd-halo-text);
+}
+html .zd-reset-view svg { width: 20px; height: 20px; filter: var(--zd-halo-icon); }
+html .zd-reset-view .zd-label { font-size: var(--text-menu-body); font-weight: 600; }
+
+/* Move sheet mode: a clear banner with Done, so it is obvious fingers now move the sheet. */
+html .zd-sheet-moving {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  top: calc(var(--zd-safe-top, 0px) + 72px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 4px 4px 16px;
+  border-radius: 999px;
+  background: var(--zd-surface);
+  color: var(--zd-text);
+  border: 1px solid var(--zd-line, rgba(0, 0, 0, 0.2));
+  font-size: var(--text-menu-body);
+  font-weight: 600;
+}
+html .zd-sheet-moving-done {
+  min-height: 44px;
+  min-width: 72px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--zd-selected-text);
+  color: var(--zd-m-on-accent);
+  font-weight: 700;
+}
+
+/* ─────────── Gesture toast: solid pale card (was dark text on a dark card), above the dock ─────────── */
+/* Owner 2026-11-21 ('the message is intrusive... diff place'): at the top of the screen, clear of the gizmo at the bottom. */
+html .zd-gesture-toast {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  bottom: auto;
+  z-index: 47;
+}
+html .zd-gesture-toast > div {
+  background: var(--zd-pop);
+  border: 1px solid var(--zd-pop-line);
+  color: var(--zd-text);
+  box-shadow: 0 8px 22px rgb(20 27 38 / 14%);
+  backdrop-filter: none;
+}
+html .zd-gesture-toast-title { color: var(--zd-text); }
+html .zd-gesture-toast-sub { color: var(--zd-text-2); }
+
+/* ─────────── Phone tidy-up ─────────── */
+.zd-size-inline { display: none; }
+
+/* Just picked something: the transform gizmo pulses with a blue glow so it is clear it moves / turns the pick. */
+@keyframes nv-attention-glow {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  50% { filter: drop-shadow(0 0 12px var(--zd-selected-text)) drop-shadow(0 0 4px var(--zd-selected-text)); }
+}
+@keyframes nv-attention-scale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+html #nv.nv-attention .nv-dock { opacity: 1; animation: nv-attention-glow 0.9s ease-in-out 3; }
+html #nv.nv-attention .nv-canvas { animation: nv-attention-scale 0.9s ease-in-out 3; }
+@media (prefers-reduced-motion: reduce) {
+  html #nv.nv-attention .nv-canvas { animation: none; }
+}
+
+/* First-use help uses the same solid material as the tools. */
+html [data-testid='first-stroke-hint'] > div { background: var(--zd-pop); color: var(--zd-text); backdrop-filter: none; }
+html [data-testid='first-stroke-hint'] > div span:last-child { color: var(--zd-text-2); }
+html .zd-colour-sv:focus-visible, html .zd-colour-hue:focus-visible, html .zd-layer-row:focus-visible { outline: 2px solid var(--zd-selected-text); outline-offset: 3px; }
+
+/* Keep Colour controls reachable when a small screen or keyboard reduces the viewport. */
+@media (max-height: 600px) {
+  .zd-colour-pop { overflow-y: auto; overscroll-behavior: contain; }
+  .zd-colour-arrow { display: none; }
+}

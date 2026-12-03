@@ -1,0 +1,638 @@
+[
+ {
+  "name": "Glaze · Wet gloss",
+  "family": "Paint finish",
+  "brushColour": true,
+  "sampleColour": "#d3231a",
+  "note": "Takes the brush colour. Fresh wet acrylic: mirror-like clear-coat with sharp highlights and room reflections.",
+  "params": {
+   "roughness": 0.18,
+   "metalness": 0,
+   "envMapIntensity": 0.7,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.02,
+   "specularIntensity": 1
+  }
+ },
+ {
+  "name": "Glaze · Oil satin",
+  "family": "Paint finish",
+  "brushColour": true,
+  "sampleColour": "#d3231a",
+  "note": "Takes the brush colour. Dried oil paint: soft broad sheen, no clear-coat, faint velvet at the edges.",
+  "params": {
+   "roughness": 0.62,
+   "metalness": 0,
+   "envMapIntensity": 0.25,
+   "clearcoat": 0,
+   "specularIntensity": 0.45,
+   "sheen": 0.35,
+   "sheenRoughness": 0.6
+  }
+ },
+ {
+  "name": "Glaze · Lava",
+  "family": "Neon & shimmer",
+  "slot": 53,
+  "gradient": {
+   "centre": "#e01a06",
+   "middle": "#ff7a2a",
+   "edge": "#ffd23c",
+   "power": 1.3,
+   "edgeGlow": 0.11
+  },
+  "params": {
+   "color": "#ff4e0b",
+   "roughness": 0.3,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.08,
+   "emissive": "#ff8a2a",
+   "emissiveIntensity": 0.11
+  },
+  "glazeFamily": "ACB Fluorescent",
+  "bodyColour": "#ff4e0b"
+ },
+ {
+  "name": "Glaze · Solar Orange",
+  "family": "Neon & shimmer",
+  "slot": 5,
+  "gradient": {
+   "centre": "#ff4d17",
+   "middle": "#ff8d45",
+   "edge": "#ffd568",
+   "power": 1.3,
+   "edgeGlow": 0.1
+  },
+  "params": {
+   "color": "#fa5718",
+   "roughness": 0.3,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.08,
+   "emissive": "#ffc03b",
+   "emissiveIntensity": 0.1
+  },
+  "glazeFamily": "Neon & glow",
+  "bodyColour": "#fa5718"
+ },
+ {
+  "name": "Glaze · Acid Lime",
+  "family": "Neon & shimmer",
+  "slot": 21,
+  "gradient": {
+   "centre": "#8bec19",
+   "middle": "#b1df4d",
+   "edge": "#efff76",
+   "power": 1.3,
+   "edgeGlow": 0.11
+  },
+  "params": {
+   "color": "#a8df1b",
+   "roughness": 0.3,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.08,
+   "emissive": "#ceff25",
+   "emissiveIntensity": 0.11
+  },
+  "glazeFamily": "Neon & glow",
+  "bodyColour": "#a8df1b"
+ },
+ {
+  "name": "Glaze · Grass Green",
+  "family": "Neon & shimmer",
+  "slot": 35,
+  "gradient": {
+   "centre": "#478a2d",
+   "edge": "#b5c241",
+   "power": 2.95
+  },
+  "params": {
+   "color": "#478a2d",
+   "roughness": 0.3,
+   "metalness": 0,
+   "envMapIntensity": 0.35,
+   "clearcoat": 0.5,
+   "clearcoatRoughness": 0.08
+  },
+  "glazeFamily": "Classic pigments",
+  "bodyColour": "#478a2d"
+ },
+ {
+  "name": "Glaze · Uranium",
+  "family": "Neon & shimmer",
+  "slot": 101,
+  "gradient": {
+   "centre": "#0ab324",
+   "middle": "#20ee31",
+   "edge": "#caff42",
+   "power": 1.3,
+   "edgeGlow": 0.12
+  },
+  "params": {
+   "color": "#18d925",
+   "roughness": 0.3,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.08,
+   "emissive": "#25ff39",
+   "emissiveIntensity": 0.12
+  },
+  "glazeFamily": "ACB Fluorescent",
+  "bodyColour": "#18d925"
+ },
+ {
+  "name": "Glaze · Phosphor Mint",
+  "family": "Neon & shimmer",
+  "slot": 7,
+  "gradient": {
+   "centre": "#17e497",
+   "middle": "#64d2a9",
+   "edge": "#a1ffc9",
+   "power": 1.3,
+   "edgeGlow": 0.09
+  },
+  "params": {
+   "color": "#48c7a2",
+   "roughness": 0.3,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.08,
+   "emissive": "#78ff9a",
+   "emissiveIntensity": 0.09
+  },
+  "glazeFamily": "Neon & glow",
+  "bodyColour": "#48c7a2"
+ },
+ {
+  "name": "Glaze · Neon Sky",
+  "family": "Neon & shimmer",
+  "slot": 3,
+  "gradient": {
+   "centre": "#0088ff",
+   "middle": "#54c3ed",
+   "edge": "#62f6ff",
+   "power": 1.3,
+   "edgeGlow": 0.11
+  },
+  "params": {
+   "color": "#03b9eb",
+   "roughness": 0.3,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.08,
+   "emissive": "#08e8ff",
+   "emissiveIntensity": 0.11
+  },
+  "glazeFamily": "Neon & glow",
+  "bodyColour": "#03b9eb"
+ },
+ {
+  "name": "Glaze · Electric Lavender",
+  "family": "Neon & shimmer",
+  "slot": 0,
+  "gradient": {
+   "centre": "#0e2bf5",
+   "middle": "#9187e0",
+   "edge": "#ff5ecf",
+   "power": 1.3,
+   "edgeGlow": 0.13
+  },
+  "dichroic": {
+   "scale": 1.2,
+   "swirl": 0.6
+  },
+  "params": {
+   "color": "#9a77ef",
+   "roughness": 0.3,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.08,
+   "emissive": "#6250ff",
+   "emissiveIntensity": 0.13,
+   "iridescence": 0.88,
+   "iridescenceIOR": 1.8,
+   "iridescenceThicknessRange": [
+    280,
+    720
+   ]
+  },
+  "glazeFamily": "Neon & glow",
+  "bodyColour": "#9a77ef"
+ },
+ {
+  "name": "Glaze · Magenta",
+  "family": "Neon & shimmer",
+  "slot": 62,
+  "gradient": {
+   "centre": "#d0006a",
+   "middle": "#ff4cb0",
+   "edge": "#ffb0e0",
+   "power": 1.3,
+   "edgeGlow": 0.1
+  },
+  "params": {
+   "color": "#ff008e",
+   "roughness": 0.3,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.08,
+   "emissive": "#ff4fb8",
+   "emissiveIntensity": 0.1
+  },
+  "glazeFamily": "ACB Fluorescent",
+  "bodyColour": "#ff008e"
+ },
+ {
+  "name": "Glaze · Mulberry",
+  "family": "Neon & shimmer",
+  "slot": 28,
+  "gradient": {
+   "centre": "#561539",
+   "edge": "#274d28",
+   "power": 2.05
+  },
+  "dichroic": {
+   "scale": 1.2,
+   "swirl": 0.6
+  },
+  "flake": {
+   "amount": 0.18,
+   "scale": 70
+  },
+  "params": {
+   "color": "#561539",
+   "roughness": 0.3,
+   "metalness": 0,
+   "envMapIntensity": 0.35,
+   "clearcoat": 0.5,
+   "clearcoatRoughness": 0.08,
+   "iridescence": 0.59,
+   "iridescenceIOR": 1.8,
+   "iridescenceThicknessRange": [
+    280,
+    720
+   ]
+  },
+  "glazeFamily": "Classic pigments",
+  "bodyColour": "#561539"
+ },
+ {
+  "name": "Glaze · Flirt",
+  "family": "Neon & shimmer",
+  "slot": 40,
+  "gradient": {
+   "centre": "#790440",
+   "edge": "#ed1495",
+   "power": 2.8
+  },
+  "params": {
+   "color": "#790440",
+   "roughness": 0.3,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.08,
+   "emissive": "#fa087d",
+   "emissiveIntensity": 0.04
+  },
+  "glazeFamily": "Classic pigments",
+  "bodyColour": "#790440"
+ },
+ {
+  "name": "Glaze · Ghost Red",
+  "family": "Neon & shimmer",
+  "slot": 4,
+  "gradient": {
+   "centre": "#ee164b",
+   "middle": "#ad224a",
+   "edge": "#ff6379",
+   "power": 1.3,
+   "edgeGlow": 0.08
+  },
+  "params": {
+   "color": "#37091a",
+   "roughness": 0.3,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.08,
+   "emissive": "#ff1445",
+   "emissiveIntensity": 0.08
+  },
+  "glazeFamily": "Neon & glow",
+  "bodyColour": "#37091a"
+ },
+ {
+  "name": "Glaze · Fire Opal",
+  "family": "Neon & shimmer",
+  "slot": 11,
+  "gradient": {
+   "centre": "#e7447c",
+   "edge": "#ffc14a",
+   "power": 1.53
+  },
+  "dichroic": {
+   "scale": 1.2,
+   "swirl": 0.6
+  },
+  "params": {
+   "color": "#e7447c",
+   "roughness": 0.3,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.08,
+   "emissive": "#ff5086",
+   "emissiveIntensity": 0.06,
+   "iridescence": 0.78,
+   "iridescenceIOR": 1.8,
+   "iridescenceThicknessRange": [
+    280,
+    720
+   ]
+  },
+  "glazeFamily": "Iridescent acrylic · dichroic",
+  "bodyColour": "#e7447c"
+ },
+ {
+  "name": "Glaze · Electric Pink",
+  "family": "Neon & shimmer",
+  "slot": 32,
+  "gradient": {
+   "centre": "#dd1646",
+   "middle": "#ff496d",
+   "edge": "#ffed8e",
+   "power": 1.3,
+   "edgeGlow": 0.12
+  },
+  "params": {
+   "color": "#f72560",
+   "roughness": 0.3,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.08,
+   "emissive": "#ff255f",
+   "emissiveIntensity": 0.12
+  },
+  "glazeFamily": "Neon & glow",
+  "bodyColour": "#f72560"
+ },
+ {
+  "name": "Glaze · Rose Madder",
+  "family": "Neon & shimmer",
+  "slot": 1,
+  "params": {
+   "color": "#841433",
+   "roughness": 0.3,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.08,
+   "emissive": "#ff2867",
+   "emissiveIntensity": 0.04
+  },
+  "glazeFamily": "Classic pigments",
+  "bodyColour": "#841433"
+ },
+ {
+  "name": "Glaze · Satin Jelly",
+  "family": "See-through gel",
+  "slot": 38,
+  "gradient": {
+   "centre": "#8fd3c7",
+   "edge": "#c7f2e1",
+   "power": 2.63
+  },
+  "flake": {
+   "amount": 0.24,
+   "scale": 70
+  },
+  "params": {
+   "color": "#e3f4f1",
+   "roughness": 0.05,
+   "metalness": 0,
+   "envMapIntensity": 0.9,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.03,
+   "transmission": 0.82,
+   "thickness": 0.5,
+   "ior": 1.47,
+   "attenuationColor": "#8fd3c7",
+   "attenuationDistance": 1.5
+  },
+  "glazeFamily": "See-through gels",
+  "bodyColour": "#8fd3c7"
+ },
+ {
+  "name": "Glaze · Lagoon Glass Gel",
+  "family": "See-through gel",
+  "slot": 19,
+  "params": {
+   "color": "#c1eae5",
+   "roughness": 0.05,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.03,
+   "transmission": 0.95,
+   "thickness": 0.5,
+   "ior": 1.47,
+   "attenuationColor": "#05aa98",
+   "attenuationDistance": 1.5,
+   "emissive": "#48ffd8",
+   "emissiveIntensity": 0.05
+  },
+  "glazeFamily": "See-through gels",
+  "bodyColour": "#05aa98"
+ },
+ {
+  "name": "Glaze · Clear",
+  "family": "See-through gel",
+  "slot": 65,
+  "params": {
+   "color": "#f4fafa",
+   "roughness": 0.05,
+   "metalness": 0,
+   "envMapIntensity": 0.9,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.03,
+   "transmission": 0.95,
+   "thickness": 0.5,
+   "ior": 1.47,
+   "attenuationColor": "#d3eceb",
+   "attenuationDistance": 1.5
+  },
+  "glazeFamily": "ACB Transparent gel",
+  "bodyColour": "#d3eceb"
+ },
+ {
+  "name": "Glaze · Sky Pearl Gel",
+  "family": "See-through gel",
+  "slot": 27,
+  "gradient": {
+   "centre": "#16b4e9",
+   "edge": "#aef2ff",
+   "power": 2.03
+  },
+  "dichroic": {
+   "scale": 1.2,
+   "swirl": 0.6
+  },
+  "flake": {
+   "amount": 0.53,
+   "scale": 70
+  },
+  "params": {
+   "color": "#c5ecfa",
+   "roughness": 0.05,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.03,
+   "transmission": 0.95,
+   "thickness": 0.5,
+   "ior": 1.47,
+   "attenuationColor": "#16b4e9",
+   "attenuationDistance": 1.5,
+   "emissive": "#21edff",
+   "emissiveIntensity": 0.09,
+   "iridescence": 0.6,
+   "iridescenceIOR": 1.8,
+   "iridescenceThicknessRange": [
+    280,
+    720
+   ]
+  },
+  "glazeFamily": "See-through gels",
+  "bodyColour": "#16b4e9"
+ },
+ {
+  "name": "Glaze · Ghost Blue",
+  "family": "See-through gel",
+  "slot": 66,
+  "params": {
+   "color": "#c1cbd4",
+   "roughness": 0.05,
+   "metalness": 0,
+   "envMapIntensity": 0.9,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.03,
+   "transmission": 0.95,
+   "thickness": 0.5,
+   "ior": 1.47,
+   "attenuationColor": "#052e54",
+   "attenuationDistance": 1.5
+  },
+  "glazeFamily": "ACB Transparent gel",
+  "bodyColour": "#052e54"
+ },
+ {
+  "name": "Glaze · Violet Glass Gel",
+  "family": "See-through gel",
+  "slot": 20,
+  "gradient": {
+   "centre": "#6453d9",
+   "edge": "#f169ce",
+   "power": 2.55
+  },
+  "params": {
+   "color": "#d8d4f6",
+   "roughness": 0.05,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.03,
+   "transmission": 0.95,
+   "thickness": 0.5,
+   "ior": 1.47,
+   "attenuationColor": "#6453d9",
+   "attenuationDistance": 1.5,
+   "emissive": "#c772ff",
+   "emissiveIntensity": 0.07
+  },
+  "glazeFamily": "See-through gels",
+  "bodyColour": "#6453d9"
+ },
+ {
+  "name": "Glaze · Dragonfruit Gel",
+  "family": "See-through gel",
+  "slot": 24,
+  "gradient": {
+   "centre": "#f525b5",
+   "edge": "#fc705c",
+   "power": 2.42
+  },
+  "params": {
+   "color": "#fdc9ed",
+   "roughness": 0.05,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.03,
+   "transmission": 0.95,
+   "thickness": 0.5,
+   "ior": 1.47,
+   "attenuationColor": "#f525b5",
+   "attenuationDistance": 1.5,
+   "emissive": "#ff61cf",
+   "emissiveIntensity": 0.08
+  },
+  "glazeFamily": "See-through gels",
+  "bodyColour": "#f525b5"
+ },
+ {
+  "name": "Glaze · Cherry Glass Gel",
+  "family": "See-through gel",
+  "slot": 18,
+  "params": {
+   "color": "#fac5d7",
+   "roughness": 0.05,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.03,
+   "transmission": 0.95,
+   "thickness": 0.5,
+   "ior": 1.47,
+   "attenuationColor": "#eb155d",
+   "attenuationDistance": 1.5,
+   "emissive": "#ff598e",
+   "emissiveIntensity": 0.04
+  },
+  "glazeFamily": "See-through gels",
+  "bodyColour": "#eb155d"
+ },
+ {
+  "name": "Glaze · Rose Pink Gel",
+  "family": "See-through gel",
+  "slot": 26,
+  "params": {
+   "color": "#fed9e4",
+   "roughness": 0.05,
+   "metalness": 0,
+   "envMapIntensity": 0.2,
+   "clearcoat": 0.3,
+   "clearcoatRoughness": 0.03,
+   "transmission": 0.95,
+   "thickness": 0.5,
+   "ior": 1.47,
+   "attenuationColor": "#fa6592",
+   "attenuationDistance": 1.5,
+   "emissive": "#ff66a8",
+   "emissiveIntensity": 0.08
+  },
+  "glazeFamily": "See-through gels",
+  "bodyColour": "#fa6592"
+ }
+]

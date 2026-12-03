@@ -1,0 +1,53 @@
+/* Camera shot player: one solid floating card at the bottom, no blur. */
+html .zd-shots {
+  --zd-shots-accent: var(--zd-m-accent); --zd-shots-on-accent: var(--zd-m-on-accent);
+  position: fixed; z-index: 60; left: 50%; translate: -50% 0;
+  bottom: calc(var(--zd-safe-bottom, 0px) + 96px);
+  width: min(var(--zd-menu-bar), calc(100vw - 32px));
+  background: var(--zd-pop); color: var(--zd-text);
+  border: 1px solid var(--zd-pop-line, rgb(32 38 47 / 12%)); border-radius: 20px;
+  box-shadow: var(--zd-m-shadow); padding: 8px 10px 12px; font-family: var(--zd-font-ui);
+  font-size: var(--zd-ui-font-size); max-height: calc(100dvh - 112px); overflow-y: auto;
+}
+html .zd-shots-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+html .zd-shots-btn {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 12px;
+  background: transparent; color: inherit; cursor: pointer;
+}
+html .zd-shots-btn:hover { background: var(--zd-pop-field); }
+html .zd-shots-btn:disabled { opacity: 0.4; cursor: default; }
+html .zd-shots-play { background: var(--zd-shots-accent); color: var(--zd-shots-on-accent); }
+html .zd-shots-play:hover { background: var(--zd-shots-accent); }
+html .zd-shots-speeds { flex: 1; display: flex; gap: 2px; padding: 3px; background: var(--zd-pop-field); border-radius: 12px; }
+html .zd-shots-speed { flex: 1; min-height: 38px; border: 0; border-radius: 9px; background: transparent; color: inherit; font: inherit; font-size: var(--text-menu-body); font-weight: 600; cursor: pointer; }
+html .zd-shots-speed[data-on='true'] { background: var(--zd-shots-accent); color: var(--zd-shots-on-accent); }
+html .zd-shots-track { position: relative; height: 16px; margin: 12px 14px 4px; border-radius: 8px; background: var(--zd-pop-field); border: 1px solid var(--zd-pop-line, rgb(32 38 47 / 12%)); touch-action: none; cursor: pointer; }
+html .zd-shots-dot { position: absolute; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--zd-text-2); }
+html .zd-shots-handle { position: absolute; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--zd-shots-accent); border: 3px solid var(--zd-pop); box-shadow: 0 1px 4px rgb(20 28 40 / 30%); }
+html .zd-shots-hint { margin: 4px 8px 0; font-size: var(--text-menu-body); line-height: 1.4; color: var(--zd-text-2); }
+html .zd-shots button:focus-visible { outline: 2px solid var(--zd-shots-accent); outline-offset: 2px; }
+html .zd-shots-list { display: flex; gap: var(--zd-m-item-gap); overflow-x: auto; margin-top: 8px; }
+html .zd-shots-list button { flex: none; max-width: 100%; overflow-wrap: anywhere; }
+html .zd-shots-edit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--zd-m-item-gap); margin-top: 4px; }
+html .zd-shots-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--zd-m-item-gap); }
+html :is(.zd-shots-list, .zd-shots-edit, .zd-shots-navigation) button { min-height: var(--zd-m-row-h); border: 0; border-radius: var(--zd-m-control-radius); padding: 8px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+html .zd-shots-list button[aria-pressed='true'] { background: var(--zd-m-accent-soft); }
+html :is(.zd-shots-edit, .zd-shots-navigation) button:disabled { opacity: 0.4; cursor: default; }
+html .zd-shots-options { display: flex; gap: 4px; margin-bottom: 4px; }
+html .zd-shots-opt { flex: 1; min-height: 38px; border: 0; border-radius: 10px; background: var(--zd-pop-field); color: inherit; font: inherit; font-size: var(--text-menu-body); font-weight: 600; cursor: pointer; }
+html .zd-shots-opt[data-on='true'] { background: var(--zd-shots-accent); color: var(--zd-shots-on-accent); }
+/* Thirds grid: two lines each way over the whole view; never takes a touch. */
+html .zd-thirds {
+  position: fixed; inset: 0; z-index: 55; pointer-events: none;
+  background:
+    linear-gradient(to right, transparent calc(33.333% - 0.5px), rgb(255 255 255 / 70%) calc(33.333% - 0.5px), rgb(255 255 255 / 70%) calc(33.333% + 0.5px), transparent calc(33.333% + 0.5px),
+      transparent calc(66.666% - 0.5px), rgb(255 255 255 / 70%) calc(66.666% - 0.5px), rgb(255 255 255 / 70%) calc(66.666% + 0.5px), transparent calc(66.666% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(33.333% - 0.5px), rgb(255 255 255 / 70%) calc(33.333% - 0.5px), rgb(255 255 255 / 70%) calc(33.333% + 0.5px), transparent calc(33.333% + 0.5px),
+      transparent calc(66.666% - 0.5px), rgb(255 255 255 / 70%) calc(66.666% - 0.5px), rgb(255 255 255 / 70%) calc(66.666% + 0.5px), transparent calc(66.666% + 0.5px));
+  filter: drop-shadow(0 0 1px rgb(0 0 0 / 60%));
+}
+html .zd-cam-info {
+  position: fixed; z-index: 61; left: 50%; translate: -50% 0; top: calc(var(--zd-safe-top, 0px) + 12px); max-width: calc(100vw - 32px);
+  padding: 6px 12px; border-radius: 12px; background: var(--zd-pop); color: var(--zd-text); border: 1px solid var(--zd-pop-line, rgb(32 38 47 / 12%));
+  font-family: var(--zd-font-ui); font-size: 13px; pointer-events: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}

@@ -1,0 +1,99 @@
+/* Replay bar: one solid card at the top, same material as the shell menus. No blur. */
+html .zd-replay {
+  --zd-replay-accent: var(--zd-m-accent);
+  --zd-replay-on-accent: var(--zd-m-on-accent);
+  position: fixed;
+  z-index: 60;
+  top: calc(var(--zd-safe-top, 0px) + 64px);
+  left: 50%;
+  translate: -50% 0;
+  width: min(var(--zd-menu-m), calc(100vw - 32px));
+  background: var(--zd-pop);
+  color: var(--zd-text);
+  border: 1px solid var(--zd-pop-line, rgb(32 38 47 / 12%));
+  border-radius: 16px;
+  box-shadow: 0 5px 22px rgb(20 28 40 / 14%);
+  padding: 10px 10px 0 16px;
+  overflow: hidden;
+  font-family: inherit;
+  animation: zd-replay-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes zd-replay-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+html .zd-replay-head { display: flex; align-items: center; gap: 8px; }
+html .zd-replay-title { flex: 1; margin: 0; font-size: var(--text-menu-title); font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; }
+html .zd-replay-count { margin-left: 6px; font-size: var(--text-menu-label); font-weight: 500; color: var(--zd-text-2); font-variant-numeric: tabular-nums; }
+html .zd-replay-hint { margin: 0 0 8px; padding-right: 6px; font-size: var(--text-menu-body); line-height: 1.4; color: var(--zd-text-2); }
+
+html .zd-replay-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--zd-text);
+  cursor: pointer;
+}
+html .zd-replay-icon:hover { background: var(--zd-pop-field); }
+
+html .zd-replay-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 0 6px 12px 0; }
+html .zd-replay-btn {
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: var(--text-menu-body);
+  font-weight: 600;
+  cursor: pointer;
+}
+html .zd-replay-main { background: var(--zd-replay-accent); color: var(--zd-replay-on-accent); }
+html .zd-replay-main:hover { filter: brightness(0.96); }
+
+html .zd-replay-speeds { display: inline-flex; gap: 2px; }
+html .zd-replay-speed {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--zd-text-2);
+  font: inherit;
+  font-size: var(--text-menu-body);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+html .zd-replay-speed[aria-pressed='true'] { color: var(--zd-replay-accent); border-bottom-color: var(--zd-replay-accent); }
+
+html .zd-replay-turn { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-menu-body); color: var(--zd-text); cursor: pointer; }
+
+html .zd-replay-progress { height: 3px; margin: 0 -10px 0 -16px; background: var(--zd-pop-field); }
+html .zd-replay-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--zd-replay-accent);
+  transform-origin: left center;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html .zd-replay button:focus-visible { outline: 2px solid var(--zd-replay-accent); outline-offset: 2px; }
+
+/* Wide screens: out of the way on the right, like the guided tour card, so the drawing stays clear. */
+@media (min-width: 900px) {
+  html .zd-replay { left: auto; right: calc(var(--zd-safe-right, 0px) + 20px); translate: none; width: var(--zd-menu-m); top: calc(var(--zd-safe-top, 0px) + 68px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html .zd-replay { animation: none; }
+  html .zd-replay-progress > span { transition: none; }
+}

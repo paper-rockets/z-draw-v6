@@ -1,0 +1,588 @@
+{
+ "schema": 1,
+ "menus": [
+  {
+   "id": "clear-drawing-alert",
+   "title": "{title}",
+   "icon": "warning",
+   "surface": "alert",
+   "width": "normal",
+   "opensFrom": [
+    "project:clear-drawing"
+   ],
+   "items": [
+    {
+     "id": "warning",
+     "kind": "note",
+     "words": "{description}"
+    },
+    {
+     "id": "cancel-clear",
+     "kind": "button",
+     "words": "Keep my work",
+     "action": "project.clear.cancel",
+     "primary": {
+      "field": "hideSaveOption",
+      "equals": false
+     },
+     "icon": "back"
+    },
+    {
+     "id": "save-and-clear",
+     "kind": "button",
+     "words": "{saveLabel}",
+     "action": "project.clear.save_then_clear",
+     "when": {
+      "field": "hideSaveOption",
+      "equals": false
+     },
+     "icon": "save"
+    },
+    {
+     "id": "clear-without-saving",
+     "kind": "button",
+     "words": "{replaceLabel}",
+     "action": "project.clear.confirm",
+     "primary": {
+      "field": "hideSaveOption",
+      "equals": true
+     },
+     "icon": "trash"
+    }
+   ],
+   "states": [
+    {
+     "id": "clear-drawing-alert",
+     "row": 58,
+     "values": {
+      "title": "Clear drawing?",
+      "description": "This removes every line, model, added shape, layer and sky, and goes back to the starting look.",
+      "actionLabel": "Clear drawing",
+      "saveLabel": "Save project and clear drawing",
+      "replaceLabel": "Clear drawing without saving",
+      "hideSaveOption": false,
+      "busy": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "editor-feedback",
+   "title": "Editor feedback",
+   "icon": "info",
+   "surface": "toast",
+   "width": "normal",
+   "opensFrom": [
+    "editor:first-stroke",
+    "editor:added-model"
+   ],
+   "items": [
+    {
+     "id": "first-stroke-text",
+     "kind": "note",
+     "words": "{primaryHint}\n{navigationHint}",
+     "when": {
+      "field": "feedbackKind",
+      "equals": "first-stroke"
+     }
+    },
+    {
+     "id": "dismiss-first-stroke",
+     "kind": "button",
+     "words": "Dismiss hint",
+     "action": "onboarding.dismiss_first_stroke",
+     "when": {
+      "field": "feedbackKind",
+      "equals": "first-stroke"
+     },
+     "icon": "close"
+    },
+    {
+     "id": "added-model-text",
+     "kind": "note",
+     "words": "Added {modelName} · move controls ready",
+     "when": {
+      "field": "feedbackKind",
+      "equals": "added-model"
+     }
+    }
+   ],
+   "states": [
+    {
+     "id": "first-stroke-hint",
+     "row": 59,
+     "values": {
+      "feedbackKind": "first-stroke",
+      "primaryHint": "Drag to draw on a surface",
+      "navigationHint": "Two fingers move and zoom; use the navigator to turn"
+     }
+    },
+    {
+     "id": "added-model-note",
+     "row": 59,
+     "values": {
+      "feedbackKind": "added-model",
+      "modelName": "Cube"
+     }
+    }
+   ],
+   "hides": []
+  },
+  {
+   "id": "clay-studio",
+   "title": "Clay",
+   "icon": "brush",
+   "surface": "strip",
+   "width": "normal",
+   "opensFrom": [
+    "project:clay-studio"
+   ],
+   "items": [],
+   "pages": {
+    "main": {
+     "items": [
+      {
+       "id": "clay-action",
+       "kind": "pills",
+       "words": "Clay action",
+       "action": "clay.action",
+       "valueKey": "clayAction",
+       "value": "add",
+       "choices": [
+        {
+         "value": "add",
+         "words": "Add",
+         "action": "clay.action",
+         "icon": "add"
+        },
+        {
+         "value": "carve",
+         "words": "Carve",
+         "action": "clay.action",
+         "icon": "erase"
+        }
+       ]
+      },
+      {
+       "id": "clay-size",
+       "kind": "slider",
+       "words": "Size",
+       "action": "clay.size",
+       "valueKey": "radius",
+       "value": 0.15,
+       "min": 0.04,
+       "max": 0.5,
+       "step": 0.01,
+       "icon": "size"
+      },
+      {
+       "id": "clay-smooth",
+       "kind": "slider",
+       "words": "Smooth",
+       "action": "clay.smoothness",
+       "valueKey": "smoothness",
+       "value": 0.25,
+       "min": 0.02,
+       "max": 0.6,
+       "step": 0.01,
+       "icon": "smooth"
+      },
+      {
+       "id": "clay-finish-open",
+       "kind": "row",
+       "words": "Clay finish",
+       "go": "finish",
+       "icon": "look"
+      },
+      {
+       "id": "clay-cancel",
+       "kind": "button",
+       "words": "Cancel",
+       "action": "clay.cancel",
+       "when": {
+        "field": "confirmThrow",
+        "equals": false
+       },
+       "icon": "close"
+      },
+      {
+       "id": "clay-cancel-confirm",
+       "kind": "button",
+       "words": "Throw away?",
+       "action": "clay.cancel.confirm",
+       "when": {
+        "field": "confirmThrow",
+        "equals": true
+       },
+       "icon": "trash"
+      },
+      {
+       "id": "clay-done",
+       "kind": "button",
+       "words": "Done",
+       "hint": "Draw clay before placing it.",
+       "action": "clay.place",
+       "disabledWhen": {
+        "field": "hasClay",
+        "equals": false
+       },
+       "icon": "check"
+      },
+      {
+       "id": "clay-error",
+       "kind": "note",
+       "words": "{error}",
+       "when": {
+        "field": "hasError",
+        "equals": true
+       }
+      }
+     ]
+    },
+    "finish": {
+     "back": "main",
+     "items": [
+      {
+       "id": "finish-search",
+       "kind": "field",
+       "words": "Search finishes",
+       "action": "clay.finish.search",
+       "input": "search",
+       "valueKey": "finishSearch",
+       "value": ""
+      },
+      {
+       "id": "finishes",
+       "kind": "list",
+       "paged": true,
+       "words": "Clay finishes",
+       "source": "clay.finishes",
+       "dataKey": "finishes",
+       "filterKey": "finishSearch",
+       "action": "clay.finish.select",
+       "sample": [
+        {
+         "id": "",
+         "words": "Clay colours"
+        },
+        {
+         "id": "classic-clay-studio",
+         "words": "Classic Clay Studio"
+        },
+        {
+         "id": "terracotta-clay-brown",
+         "words": "Terracotta Clay Brown"
+        }
+       ],
+       "emptyWords": "No finishes match your search.",
+       "display": "tiles",
+       "columns": 3
+      }
+     ]
+    }
+   },
+   "states": [
+    {
+     "id": "clay-bar",
+     "row": 62,
+     "page": "main",
+     "values": {
+      "clayAction": "add",
+      "radius": 0.15,
+      "smoothness": 0.25,
+      "materialId": "",
+      "hasClay": false,
+      "confirmThrow": false,
+      "hasError": false
+     }
+    },
+    {
+     "id": "clay-bar-finish-menu",
+     "row": 62,
+     "page": "finish",
+     "values": {
+      "clayAction": "add",
+      "radius": 0.15,
+      "smoothness": 0.25,
+      "materialId": "",
+      "finishSearch": "",
+      "hasClay": false,
+      "confirmThrow": false,
+      "hasError": false
+     },
+     "surface": "menu",
+     "width": "normal"
+    }
+   ],
+   "flow": "wrap",
+   "hides": []
+  },
+  {
+   "id": "toolbar-bars",
+   "title": "Toolbar",
+   "icon": "menu",
+   "surface": "strip",
+   "width": "normal",
+   "opensFrom": [
+    "editor:app-layout"
+   ],
+   "items": [
+    {
+     "id": "left-toolbar-bricks",
+     "kind": "list",
+     "words": "Left toolbar",
+     "source": "layout.bricks",
+     "dataKey": "leftBricks",
+     "action": "layout.brick.activate"
+    },
+    {
+     "id": "right-toolbar-bricks",
+     "kind": "list",
+     "words": "Right toolbar",
+     "source": "layout.bricks",
+     "dataKey": "rightBricks",
+     "action": "layout.brick.activate"
+    },
+    {
+     "id": "history-toolbar-bricks",
+     "kind": "list",
+     "words": "Undo and Redo",
+     "source": "layout.bricks",
+     "dataKey": "historyBricks",
+     "action": "layout.brick.activate"
+    },
+    {
+     "id": "toolbar-help",
+     "kind": "note",
+     "words": "Hold and drag to move; swipe off the edge to hide. Tap its tab or swipe back to restore."
+    }
+   ],
+   "states": [
+    {
+     "id": "toolbar-bars-and-history",
+     "row": 66,
+     "placement": "editor",
+     "values": {
+      "layoutScreen": "landscape",
+      "leftBricks": [
+       {
+        "id": "draw",
+        "words": "Draw"
+       },
+       {
+        "id": "brush",
+        "words": "Brush"
+       },
+       {
+        "id": "colour",
+        "words": "Colour"
+       },
+       {
+        "id": "erase",
+        "words": "Erase",
+        "ariaLabel": "Erase: Part of a line"
+       },
+       {
+        "id": "onsheet",
+        "words": "Sheet",
+        "ariaLabel": "Draw sheet: change where you draw"
+       }
+      ],
+      "rightBricks": [
+       {
+        "id": "select",
+        "words": "Select"
+       },
+       {
+        "id": "add",
+        "words": "Add"
+       },
+       {
+        "id": "scene",
+        "words": "Scene"
+       },
+       {
+        "id": "mirror",
+        "words": "Mirror"
+       },
+       {
+        "id": "view",
+        "words": "View"
+       },
+       {
+        "id": "project",
+        "words": "Menu",
+        "ariaLabel": "Main menu"
+       }
+      ],
+      "historyBricks": [
+       {
+        "id": "undo",
+        "words": "Undo",
+        "disabled": true
+       },
+       {
+        "id": "redo",
+        "words": "Redo",
+        "disabled": true
+       }
+      ],
+      "canUndo": false,
+      "canRedo": false,
+      "awayBars": []
+     }
+    },
+    {
+     "id": "toolbar-history-available",
+     "row": 66,
+     "placement": "editor",
+     "values": {
+      "layoutScreen": "landscape",
+      "leftBricks": [
+       {
+        "id": "draw",
+        "words": "Draw"
+       },
+       {
+        "id": "brush",
+        "words": "Brush"
+       },
+       {
+        "id": "colour",
+        "words": "Colour"
+       },
+       {
+        "id": "erase",
+        "words": "Erase",
+        "ariaLabel": "Erase: Part of a line"
+       },
+       {
+        "id": "onsheet",
+        "words": "Sheet",
+        "ariaLabel": "Draw sheet: change where you draw"
+       }
+      ],
+      "rightBricks": [
+       {
+        "id": "select",
+        "words": "Select"
+       },
+       {
+        "id": "add",
+        "words": "Add"
+       },
+       {
+        "id": "scene",
+        "words": "Scene"
+       },
+       {
+        "id": "mirror",
+        "words": "Mirror"
+       },
+       {
+        "id": "view",
+        "words": "View"
+       },
+       {
+        "id": "project",
+        "words": "Menu",
+        "ariaLabel": "Main menu"
+       }
+      ],
+      "historyBricks": [
+       {
+        "id": "undo",
+        "words": "Undo"
+       },
+       {
+        "id": "redo",
+        "words": "Redo"
+       }
+      ],
+      "canUndo": true,
+      "canRedo": true,
+      "awayBars": []
+     }
+    },
+    {
+     "id": "size-brick",
+     "row": 11,
+     "placement": "editor",
+     "fixtureBricks": [
+      "size"
+     ],
+     "values": {
+      "leftBricks": [
+       {
+        "id": "size",
+        "words": "10",
+        "ariaLabel": "Line size"
+       }
+      ],
+      "rightBricks": [],
+      "historyBricks": []
+     }
+    },
+    {
+     "id": "opacity-brick",
+     "row": 11,
+     "placement": "editor",
+     "fixtureBricks": [
+      "opacity"
+     ],
+     "values": {
+      "leftBricks": [
+       {
+        "id": "opacity",
+        "words": "100",
+        "ariaLabel": "Brush opacity"
+       }
+      ],
+      "rightBricks": [],
+      "historyBricks": []
+     }
+    }
+   ],
+   "hides": []
+  },
+  {
+   "id": "toolbar-swipe-tab",
+   "title": "Toolbar tab",
+   "icon": "menu",
+   "surface": "strip",
+   "width": "normal",
+   "opensFrom": [
+    "toolbar:away"
+   ],
+   "items": [
+    {
+     "id": "show-toolbar",
+     "kind": "button",
+     "visibleLabel": false,
+     "words": "Show the toolbar",
+     "action": "layout.toolbar.restore",
+     "icon": "menu"
+    },
+    {
+     "id": "swipe-back",
+     "kind": "note",
+     "words": "Swipe away from the edge to restore the toolbar."
+    }
+   ],
+   "states": [
+    {
+     "id": "toolbar-swipe-tab",
+     "row": 66,
+     "placement": "editor",
+     "anchor": "app-layout-toolbar",
+     "values": {
+      "away": true,
+      "awayBar": "draw",
+      "edge": "left"
+     }
+    }
+   ],
+   "hides": []
+  }
+ ]
+}

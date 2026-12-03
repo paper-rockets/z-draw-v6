@@ -1,0 +1,55 @@
+{
+  "name": "remix-3d",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=5250 --strictPort --host=0.0.0.0",
+    "dev:local": "npm run dev",
+    "serve": "npm run dev",
+    "start": "npm run dev",
+    "build": "vite build && node scripts/prune-dist.mjs && node scripts/prepare-pwa.mjs",
+    "build:debug": "vite build --mode debug",
+    "build:firebase": "node scripts/build-firebase-artifacts.mjs",
+    "preview": "vite preview --port=5221 --strictPort --host=0.0.0.0",
+    "clean": "node -e \"const fs=require('fs'); fs.rmSync('dist',{recursive:true,force:true}); try{fs.unlinkSync('server.js')}catch(e){}\"",
+    "lint": "tsc --noEmit",
+    "test": "node scripts/smoke-test.mjs",
+    "stress:pc": "node scripts/stress/run-pc.mjs",
+    "stress:tablet": "node scripts/stress/run-tablet.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.2",
+    "@capacitor/cli": "^8.5.2",
+    "@capacitor/core": "^8.5.2",
+    "@capacitor/ios": "^8.6.2",
+    "@fontsource-variable/geist": "^5.2.8",
+    "@phosphor-icons/react": "^2.1.10",
+    "iconoir-react": "^7.12.1",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.546.0",
+    "meshoptimizer": "^1.2.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.9.14"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.14",
+    "@types/node": "^22.14.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "@webgpu/types": "^0.1.72",
+    "playwright": "^1.63.0",
+    "qrcode-terminal": "^0.12.0",
+    "tailwindcss": "^4.1.14",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.3"
+  },
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10"
+  }
+}

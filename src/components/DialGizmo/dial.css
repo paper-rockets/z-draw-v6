@@ -1,0 +1,105 @@
+/* The dial: style only. Everything is scoped under .dial-root so it cannot leak into the page.
+   Solid colours, no blur, no backdrop-filter. */
+
+.dial-root {
+  position: absolute; left: 0; top: 0;
+  pointer-events: none;            /* empty space reaches the scene; only the parts below turn it back on */
+  touch-action: none;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  --mint: #9fe3cd;
+}
+.dial-root, .dial-root * { box-sizing: border-box; touch-action: none; }
+
+.dial-root[data-look="dark"] {
+  --body: #20252d; --edge: #0e1115; --well: #171b21; --track: #353c48; --ink: #f1f4f8; --mute: #8c95a3;
+  --mid: #2c323c; --midink: #ffffff; --pill: #f6f8fb; --pillink: #2b3240; --tab: #ffffff; --ghost: #2b313b;
+  --sph1: #2c323c; --sph2: #2c323c; --sph3: #2c323c; --sphHi: 0;
+}
+.dial-root[data-look="light"] {
+  --body: #f6f3ec; --edge: #cfc8b8; --well: #e9e4d7; --track: #d6cfbf; --ink: #22262e; --mute: #8b8573;
+  --mid: #22262e; --midink: #ffffff; --pill: #ffffff; --pillink: #2b3240; --tab: #ffffff; --ghost: #dcd6c8;
+  --sph1: #2c323c; --sph2: #2c323c; --sph3: #2c323c; --sphHi: 0;
+}
+
+.dial-root .dial-svg { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+
+/* the only parts a finger can use */
+.dial-root .hit { fill: transparent; stroke: none; pointer-events: all; }
+.dial-root .bodyhit { pointer-events: all; }
+.dial-root.is-shrunk .hit-slider,
+.dial-root.is-shrunk .hit-grip,
+.dial-root.is-shrunk .hit-ear,
+.dial-root.is-shrunk .hit-qv,
+.dial-root.is-shrunk [data-n="earBody"] { pointer-events: none; }
+.dial-root .hit-pebble { display: none; }
+.dial-root.is-shrunk .hit-pebble { display: inline; }
+
+/* drawing classes (same names as the storyboard) */
+.dial-root .f-body { fill: var(--body); stroke: var(--edge); stroke-width: 1.5; }
+.dial-root .f-well { fill: var(--well); }
+.dial-root .f-track { fill: none; stroke: var(--track); }
+.dial-root .f-ink { fill: var(--ink); }
+.dial-root .s-ink { stroke: var(--ink); fill: none; }
+.dial-root .f-tab { fill: var(--tab); stroke: var(--edge); stroke-width: 1; }
+.dial-root [data-n="ticks"] { transition: opacity .25s ease; }
+.dial-root [data-n="ringCol"] { transition: stroke-width .15s ease; }
+.dial-root .f-mute { fill: var(--mute); }
+.dial-root .s-mute { stroke: var(--mute); fill: none; }
+.dial-root .f-mid { fill: var(--mid); }
+.dial-root .s-midink { stroke: var(--midink); fill: none; }
+.dial-root .f-midink { fill: var(--midink); }
+.dial-root text { font-family: system-ui, "Segoe UI", Roboto, sans-serif; user-select: none; -webkit-user-select: none; }
+
+/* the middle: one tool shows at a time and they cross-fade */
+.dial-root .mid { opacity: 0; transition: opacity .28s ease; }
+.dial-root .mid.on { opacity: 1; }
+.dial-root[data-adj="1"] .mid.on { opacity: .12; }   /* big number showing: the middle steps back */
+
+.dial-root [data-n="hueW"] { transition: opacity .28s ease; }
+
+/* big number, small text and gauge: quick in, slower out */
+.dial-root .info { opacity: 0; transition: opacity .28s ease; }
+.dial-root .info.on { opacity: 1; transition-duration: .1s; }
+
+/* Full: the exact-number ruler under the dial (solid, no blur). Keys are 48 px. */
+.dial-root .dial-ruler {
+  position: absolute; left: 0; top: 0; width: 260px; height: 60px;
+  display: none; align-items: center; gap: 6px; padding: 6px;
+  background: #242321; border-radius: 14px;
+  pointer-events: auto;
+}
+.dial-root .dial-ruler.on { display: flex; }
+.dial-root .rk {
+  flex: 0 0 48px; width: 48px; height: 48px; min-width: 44px; min-height: 44px; padding: 0; margin: 0;
+  border: 0; border-radius: 10px; background: #38312a; color: #ffc6a5;
+  font: 700 26px/1 system-ui, "Segoe UI", Roboto, sans-serif; cursor: pointer;
+}
+.dial-root .rv {
+  position: relative; flex: 1 1 auto; height: 48px; overflow: hidden;
+  background-color: #2a2723; border: 1px solid #51473d; border-radius: 8px;
+}
+.dial-root .rticks {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+  background-image:
+    repeating-linear-gradient(90deg, #937761 0, #937761 2px, transparent 2px, transparent 42px),
+    repeating-linear-gradient(90deg, #68564a 0, #68564a 1px, transparent 1px, transparent 7px);
+  background-size: 42px 26px, 7px 16px;
+  background-repeat: repeat-x;
+  background-position: 0 center, 0 center;
+}
+.dial-root .rnum {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  min-width: 72px; padding: 3px 8px; border-radius: 8px; background: #2a2723; text-align: center;
+  font: 700 17px/1.2 system-ui, "Segoe UI", Roboto, sans-serif; color: #ffc6a5; white-space: nowrap;
+}
+.dial-root .rin {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: none; width: 100px; height: 36px; padding: 0 8px; border: 1px solid #ffc6a5; border-radius: 8px;
+  background: #2a2723; color: #ffc6a5; text-align: center;
+  font: 700 17px/1 system-ui, "Segoe UI", Roboto, sans-serif; user-select: text; -webkit-user-select: text;
+}
+
+/* wall: no X Y Z keys on the ring (owner 2026-11-24) */
+.dial-root [data-n="tabs"] { display: none !important; }

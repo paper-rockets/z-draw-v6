@@ -1,0 +1,840 @@
+{
+ "schema": 1,
+ "menus": [
+  {
+   "id": "project",
+   "title": "Menu",
+   "icon": "menu",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "brick:project"
+   ],
+   "items": [
+    {
+     "id": "project-tiles",
+     "kind": "tiles",
+     "words": "Project",
+     "labelHidden": true,
+     "action": "project.tile",
+     "columns": 5,
+     "value": "",
+     "choices": [
+      {
+       "value": "save",
+       "words": "Save",
+       "icon": "save",
+       "action": "project.save"
+      },
+      {
+       "value": "projects",
+       "words": "Projects",
+       "icon": "projects",
+       "action": "project.open_projects",
+       "go": "projects"
+      },
+      {
+       "value": "export",
+       "words": "Export",
+       "icon": "export",
+       "action": "project.open_export",
+       "go": "export"
+      },
+      {
+       "value": "settings",
+       "words": "Settings",
+       "icon": "settings",
+       "action": "project.open_settings",
+       "go": "settings-look"
+      },
+      {
+       "value": "help",
+       "words": "Help",
+       "icon": "help",
+       "action": "project.open_help",
+       "go": "help"
+      }
+     ]
+    },
+    {
+     "id": "clear-drawing",
+     "kind": "button",
+     "words": "Clear drawing",
+     "icon": "trash",
+     "action": "project.clear_drawing",
+     "go": "clear-drawing-alert"
+    }
+   ],
+   "states": [
+    {
+     "id": "project",
+     "row": 34,
+     "values": {
+      "projectName": "Drawing Canvas"
+     }
+    }
+   ]
+  },
+  {
+   "id": "projects",
+   "title": "Projects",
+   "icon": "projects",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "project:projects"
+   ],
+   "items": [
+    {
+     "id": "projects-tabs",
+     "kind": "pills",
+     "words": "Project lists",
+     "ariaLabel": "Project lists",
+     "labelHidden": true,
+     "valueKey": "projectsTab",
+     "value": "my",
+     "choices": [
+      {
+       "value": "my",
+       "words": "My projects",
+       "go": "my",
+       "icon": "projects",
+       "short": "Mine"
+      },
+      {
+       "value": "rockets",
+       "words": "PaperRockets 3D",
+       "go": "rockets",
+       "icon": "cube",
+       "short": "Rockets"
+      }
+     ]
+    }
+   ],
+   "pages": {
+    "my": {
+     "items": [
+      {
+       "id": "save-name",
+       "kind": "field",
+       "words": "Project name",
+       "action": "projects.save_name.set",
+       "input": "text",
+       "valueKey": "saveName",
+       "value": "My Project"
+      },
+      {
+       "id": "save-named",
+       "kind": "button",
+       "words": "Save",
+       "action": "projects.save_named",
+       "icon": "save"
+      },
+      {
+       "id": "save-feedback",
+       "kind": "note",
+       "words": "Saved in the app",
+       "when": {
+        "field": "feedback",
+        "equals": "saved"
+       }
+      },
+      {
+       "id": "save-error",
+       "kind": "note",
+       "words": "Could not save. Try again.",
+       "when": {
+        "field": "feedback",
+        "equals": "error"
+       }
+      },
+      {
+       "id": "sort-projects",
+       "kind": "pills",
+       "words": "Sort",
+       "action": "projects.sort",
+       "valueKey": "sort",
+       "value": "changed",
+       "choices": [
+        {
+         "value": "changed",
+         "words": "Last changed",
+         "icon": "time",
+         "short": "Changed"
+        },
+        {
+         "value": "made",
+         "words": "Last made",
+         "icon": "add"
+        },
+        {
+         "value": "name",
+         "words": "Name",
+         "icon": "sort"
+        }
+       ]
+      },
+      {
+       "id": "new-folder",
+       "kind": "button",
+       "words": "New folder",
+       "action": "projects.folder.create",
+       "icon": "new-folder"
+      },
+      {
+       "id": "select-projects",
+       "kind": "button",
+       "words": "Select",
+       "action": "projects.selection.toggle",
+       "when": {
+        "field": "selectionMode",
+        "equals": false
+       },
+       "icon": "pick"
+      },
+      {
+       "id": "saved-project-list",
+       "kind": "list",
+       "paged": true,
+       "words": "Saved projects",
+       "source": "projects.saved",
+       "dataKey": "savedProjects",
+       "action": "projects.open_saved",
+       "sample": [
+        {
+         "id": "saved-project",
+         "words": "My Project",
+         "hint": "Today"
+        }
+       ]
+      },
+      {
+       "id": "selection-count",
+       "kind": "note",
+       "words": "{selectionCount} picked",
+       "when": {
+        "field": "selectionMode",
+        "equals": true
+       }
+      },
+      {
+       "id": "finish-selection",
+       "kind": "button",
+       "words": "Done",
+       "action": "projects.selection.finish",
+       "when": {
+        "field": "selectionMode",
+        "equals": true
+       },
+       "icon": "check"
+      },
+      {
+       "id": "rename-project",
+       "kind": "button",
+       "words": "Rename",
+       "action": "projects.selection.rename",
+       "when": {
+        "field": "selectionCount",
+        "equals": "one"
+       },
+       "icon": "rename"
+      },
+      {
+       "id": "duplicate-projects",
+       "kind": "button",
+       "words": "Duplicate",
+       "action": "projects.selection.duplicate",
+       "when": {
+        "field": "selectionMode",
+        "equals": true
+       },
+       "icon": "duplicate"
+      },
+      {
+       "id": "export-projects",
+       "kind": "button",
+       "words": "Save project files",
+       "hint": "Create portable .remix3d files",
+       "action": "projects.selection.export",
+       "when": {
+        "field": "selectionMode",
+        "equals": true
+       },
+       "icon": "file-save"
+      },
+      {
+       "id": "lighten-projects",
+       "kind": "button",
+       "words": "Make smaller",
+       "hint": "Removes undo history; drawings stay",
+       "action": "projects.selection.lighten",
+       "when": {
+        "field": "selectionMode",
+        "equals": true
+       },
+       "icon": "shrink"
+      },
+      {
+       "id": "move-projects",
+       "kind": "button",
+       "words": "Move to",
+       "action": "projects.selection.move",
+       "when": {
+        "field": "selectionMode",
+        "equals": true
+       },
+       "icon": "folder-move"
+      },
+      {
+       "id": "delete-projects",
+       "kind": "button",
+       "words": "Delete",
+       "action": "projects.selection.delete",
+       "when": {
+        "field": "selectionMode",
+        "equals": true
+       },
+       "icon": "trash"
+      },
+      {
+       "id": "project-files-heading",
+       "kind": "section",
+       "words": "Project files"
+      },
+      {
+       "id": "save-project-file",
+       "kind": "button",
+       "words": "Save as a file",
+       "hint": "Create a portable .remix3d file",
+       "action": "projects.save_file",
+       "icon": "file-save"
+      },
+      {
+       "id": "save-file-download-feedback",
+       "kind": "note",
+       "words": "Download started. Check Downloads to keep the file.",
+       "when": {
+        "field": "saveFileResult",
+        "equals": "download"
+       }
+      },
+      {
+       "id": "save-copy-share-feedback",
+       "kind": "note",
+       "words": "Project shared.",
+       "when": {
+        "field": "saveCopyResult",
+        "equals": "share"
+       }
+      },
+      {
+       "id": "save-copy-download-feedback",
+       "kind": "note",
+       "words": "Download started. Check Downloads to keep the file.",
+       "when": {
+        "field": "saveCopyResult",
+        "equals": "download"
+       }
+      },
+      {
+       "id": "save-copy-directory-feedback",
+       "kind": "note",
+       "words": "Project saved in the chosen folder.",
+       "when": {
+        "field": "saveCopyResult",
+        "equals": "directory_picker"
+       }
+      },
+      {
+       "id": "save-copy-error",
+       "kind": "note",
+       "words": "Could not save. Try again.",
+       "when": {
+        "field": "saveCopyResult",
+        "equals": "error"
+       }
+      },
+      {
+       "id": "open-project-file",
+       "kind": "button",
+       "words": "Open a file",
+       "hint": "Open a .remix3d project",
+       "action": "projects.open_file",
+       "icon": "open-file"
+      }
+     ]
+    },
+    "rockets": {
+     "items": [
+      {
+       "id": "search-drawings",
+       "kind": "field",
+       "words": "Search 3D drawings",
+       "action": "projects.rockets.search",
+       "input": "search",
+       "valueKey": "search",
+       "value": ""
+      },
+      {
+       "id": "rocket-list",
+       "kind": "list",
+       "paged": true,
+       "words": "PaperRockets 3D",
+       "source": "projects.rockets",
+       "dataKey": "rocketSamples",
+       "action": "projects.rockets.open",
+       "sample": [
+        {
+         "id": "rocket-sample",
+         "words": "Starter drawing",
+         "hint": "PaperRockets 3D"
+        }
+       ],
+       "emptyWords": "No drawings match your search.",
+       "short": "Rockets",
+       "maxRows": 8,
+       "previewPageSize": 8
+      },
+      {
+       "id": "open-custom-3d",
+       "kind": "button",
+       "words": "Open custom 3D file",
+       "hint": "Open a .rockets or .zip file",
+       "action": "projects.open_rockets_file",
+       "icon": "open-file"
+      }
+     ]
+    }
+   },
+   "states": [
+    {
+     "id": "projects",
+     "row": 35,
+     "page": "my",
+     "values": {
+      "projectsTab": "my",
+      "saveName": "My Project",
+      "savedProjects": [],
+      "folders": [],
+      "selectionMode": false,
+      "selectionCount": "none",
+      "sort": "changed",
+      "feedback": "none"
+     }
+    },
+    {
+     "id": "projects-saved",
+     "row": 35,
+     "page": "my",
+     "values": {
+      "projectsTab": "my",
+      "saveName": "My Project",
+      "savedProjects": [
+       "saved-project"
+      ],
+      "folders": [],
+      "selectionMode": false,
+      "selectionCount": "none",
+      "sort": "changed",
+      "feedback": "none"
+     }
+    },
+    {
+     "id": "projects-selected-actions",
+     "row": 35,
+     "page": "my",
+     "values": {
+      "projectsTab": "my",
+      "saveName": "My Project",
+      "savedProjects": [
+       "saved-project"
+      ],
+      "folders": [],
+      "selectionMode": true,
+      "selectionCount": "one",
+      "selectedProjects": [
+       "saved-project"
+      ],
+      "sort": "changed"
+     }
+    },
+    {
+     "id": "projects-paperrockets",
+     "row": 35,
+     "page": "rockets",
+     "values": {
+      "projectsTab": "rockets",
+      "search": "",
+      "rocketSamples": [
+       "rocket-sample"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "export",
+   "title": "Export",
+   "icon": "export",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "project:export"
+   ],
+   "items": [],
+   "pages": {
+    "root": {
+     "items": [
+      {
+       "id": "export-tiles",
+       "kind": "tiles",
+       "words": "Export",
+       "labelHidden": true,
+       "action": "export.tile",
+       "columns": 3,
+       "value": "",
+       "choices": [
+        {
+         "value": "image",
+         "words": "Image",
+         "icon": "image",
+         "go": "image"
+        },
+        {
+         "value": "3d-file",
+         "words": "3D file",
+         "icon": "cube",
+         "go": "model"
+        },
+        {
+         "value": "video",
+         "words": "Video",
+         "icon": "film",
+         "go": "video"
+        }
+       ]
+      },
+      {
+       "id": "save-to-model-library",
+       "kind": "button",
+       "words": "Save to model library",
+       "action": "export.save_to_model_library",
+       "icon": "library"
+      }
+     ]
+    },
+    "image": {
+     "back": "root",
+     "items": [
+      {
+       "id": "image-format",
+       "kind": "pills",
+       "words": "File type",
+       "action": "export.image.format",
+       "valueKey": "format",
+       "value": "png",
+       "choices": [
+        {
+         "value": "png",
+         "words": "PNG"
+        },
+        {
+         "value": "jpg",
+         "words": "JPG"
+        }
+       ]
+      },
+      {
+       "id": "image-size",
+       "kind": "pills",
+       "words": "Picture size",
+       "action": "export.image.size",
+       "valueKey": "size",
+       "value": "screen",
+       "choices": [
+        {
+         "value": "screen",
+         "words": "Screen"
+        },
+        {
+         "value": "1080p",
+         "words": "1080p"
+        },
+        {
+         "value": "2k",
+         "words": "2K"
+        },
+        {
+         "value": "4k",
+         "words": "4K"
+        },
+        {
+         "value": "square",
+         "words": "Square"
+        }
+       ]
+      },
+      {
+       "id": "save-snapshot",
+       "kind": "button",
+       "words": "Save picture",
+       "hint": "PNG · current view",
+       "action": "export.image.snapshot",
+       "icon": "camera"
+      }
+     ]
+    },
+    "model": {
+     "back": "root",
+     "items": [
+      {
+       "id": "export-3d-bar",
+       "kind": "row-group",
+       "words": "3D file",
+       "items": [
+        {
+         "id": "export-glb",
+         "kind": "button",
+         "words": "GLB",
+         "hint": "3D model with materials",
+         "action": "export.model.glb"
+        },
+        {
+         "id": "export-obj",
+         "kind": "button",
+         "words": "OBJ",
+         "hint": "Wavefront geometry",
+         "action": "export.model.obj"
+        }
+       ]
+      }
+     ]
+    },
+    "video": {
+     "back": "root",
+     "items": [
+      {
+       "id": "video-unavailable",
+       "kind": "note",
+       "words": "Video recording is unavailable in this browser.",
+       "when": {
+        "field": "videoSupported",
+        "equals": false
+       }
+      },
+      {
+       "id": "camera-shots-heading",
+       "kind": "section",
+       "words": "Camera shots"
+      },
+      {
+       "id": "camera-shots-open",
+       "kind": "row",
+       "words": "Camera shots",
+       "go": "camera-shots",
+       "icon": "film",
+       "short": "Shots"
+      },
+      {
+       "id": "record-camera-shots",
+       "kind": "button",
+       "words": "Record shots",
+       "hint": "Add at least two camera shots first",
+       "disabledWhen": {
+        "field": "enoughShots",
+        "truthy": true
+       },
+       "action": "export.video.record_shots",
+       "icon": "video"
+      },
+      {
+       "id": "turntable-heading",
+       "kind": "section",
+       "words": "Turntable"
+      },
+      {
+       "id": "turntable-length",
+       "kind": "pills",
+       "words": "Turntable length",
+       "action": "export.video.turntable_length",
+       "valueKey": "turntableLength",
+       "value": "6",
+       "choices": [
+        {
+         "value": "4",
+         "words": "4s"
+        },
+        {
+         "value": "6",
+         "words": "6s"
+        },
+        {
+         "value": "10",
+         "words": "10s"
+        }
+       ],
+       "labelHidden": true
+      },
+      {
+       "id": "record-turntable",
+       "kind": "button",
+       "words": "Record turntable",
+       "hint": "A full 360° view",
+       "action": "export.video.record_turntable",
+       "icon": "turntable"
+      },
+      {
+       "id": "save-gif",
+       "kind": "button",
+       "words": "Save as GIF",
+       "hint": "One full turn around the orbit point",
+       "action": "export.video.gif",
+       "icon": "gif"
+      },
+      {
+       "id": "timelapse-heading",
+       "kind": "section",
+       "words": "Timelapse"
+      },
+      {
+       "id": "timelapse-length",
+       "kind": "pills",
+       "words": "Timelapse length",
+       "action": "export.video.timelapse_length",
+       "valueKey": "timelapseLength",
+       "value": "8",
+       "choices": [
+        {
+         "value": "5",
+         "words": "5s"
+        },
+        {
+         "value": "8",
+         "words": "8s"
+        },
+        {
+         "value": "15",
+         "words": "15s"
+        },
+        {
+         "value": "30",
+         "words": "30s"
+        },
+        {
+         "value": "60",
+         "words": "60s"
+        },
+        {
+         "value": "auto",
+         "words": "Auto"
+        }
+       ],
+       "display": "grid",
+       "labelHidden": true
+      },
+      {
+       "id": "record-timelapse",
+       "kind": "button",
+       "words": "Record timelapse",
+       "hint": "Your drawing, stroke by stroke",
+       "action": "export.video.record_timelapse",
+       "icon": "timelapse"
+      },
+      {
+       "id": "frame-rate",
+       "kind": "pills",
+       "words": "Frame rate",
+       "action": "export.video.frame_rate",
+       "valueKey": "frameRate",
+       "value": "30",
+       "choices": [
+        {
+         "value": "30",
+         "words": "30 frames/s",
+         "short": "30"
+        },
+        {
+         "value": "60",
+         "words": "60 frames/s",
+         "short": "60"
+        }
+       ]
+      }
+     ]
+    },
+    "recording": {
+     "items": [
+      {
+       "id": "recording-status",
+       "kind": "note",
+       "words": "Recording {recordingType} · {progress}%"
+      },
+      {
+       "id": "recording-note",
+       "kind": "note",
+       "words": "Your drawing is drawn again stroke by stroke. Nothing is deleted.",
+       "when": {
+        "field": "recordingType",
+        "equals": "timelapse"
+       }
+      },
+      {
+       "id": "cancel-recording",
+       "kind": "button",
+       "words": "Cancel recording",
+       "action": "export.video.cancel_recording",
+       "icon": "close"
+      }
+     ]
+    }
+   },
+   "states": [
+    {
+     "id": "export",
+     "row": 36,
+     "values": {},
+     "page": "root"
+    },
+    {
+     "id": "export-image",
+     "row": 37,
+     "page": "image",
+     "values": {
+      "format": "png",
+      "size": "screen"
+     }
+    },
+    {
+     "id": "export-3d-file",
+     "row": 38,
+     "page": "model",
+     "values": {}
+    },
+    {
+     "id": "export-video",
+     "row": 39,
+     "page": "video",
+     "values": {
+      "quality": "standard",
+      "frameRate": "30",
+      "cameraShotCount": 0,
+      "enoughShots": false,
+      "turntableLength": "6",
+      "timelapseLength": "8",
+      "timelapseCamera": "still"
+     }
+    },
+    {
+     "id": "export-recording",
+     "row": 40,
+     "title": "Recording",
+     "page": "recording",
+     "values": {
+      "recordingType": "turntable",
+      "progress": 0
+     }
+    }
+   ]
+  }
+ ]
+}

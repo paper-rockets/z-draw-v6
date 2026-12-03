@@ -1,0 +1,417 @@
+/* Guided tour look (2026-11-22): the house look. It reads the app's own --zd-ed-* values (colours,
+   corners, font), so the tour changes with the app. Solid backgrounds, no blur. */
+html .zt {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+  font-family: inherit;
+  --zt-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+html .zt-block { position: absolute; inset: 0; pointer-events: auto; background: transparent; touch-action: none; }
+html .zt-scrim { position: absolute; inset: 0; pointer-events: auto; background: var(--zt-veil); animation: zt-fade 0.25s ease-out; }
+@keyframes zt-fade { from { opacity: 0; } }
+
+/* ---- Chapter list ---------------------------------------------------------------------- */
+html .zt-sheet {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(720px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  translate: -50% -50%;
+  pointer-events: auto;
+  background: var(--zt-bg);
+  color: var(--zt-ink);
+  border: 1px solid var(--zt-line);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 18px 50px rgb(8 11 16 / 30%);
+  animation: zt-rise 0.35s var(--zt-ease);
+}
+@keyframes zt-rise { from { opacity: 0; transform: translateY(18px); } }
+
+/* The app keeps one text size everywhere (owner rule, interface-consistency.css), so headings stand out by weight only. */
+html .zt .zt-h { margin: 0; font-weight: 800; line-height: 1.2; }
+html .zt-sub { margin: 4px 0 0; font-size: 14px; line-height: 1.4; color: var(--zt-ink-2); }
+
+html .zt-chapters { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; position: relative; }
+html .zt-li { animation: zt-rise 0.45s var(--zt-ease) backwards; animation-delay: calc(var(--zt-i) * 80ms + 80ms); }
+html .zt-chapter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 1px solid var(--zt-line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--zt-bg-2);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease-out, border-color 0.15s ease-out;
+}
+html .zt-chapter:active:not(:disabled) { transform: scale(0.97); }
+html .zt-li.is-next .zt-chapter { border-color: var(--zt-acc); }
+@media (hover: hover) and (pointer: fine) {
+  html .zt-chapter:hover:not(:disabled) { border-color: var(--zt-acc); transform: translateY(-2px); }
+}
+html .zt-chapter:focus-visible, html .zt-btn:focus-visible { outline: 2px solid var(--zt-acc); outline-offset: 2px; }
+html .zt-art { display: block; background: var(--zt-bg); border-bottom: 1px solid var(--zt-line); }
+html .zt-art-svg { display: block; width: 100%; height: auto; }
+html .zt-num {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--zt-acc);
+  color: var(--zt-on-acc);
+  font-size: 14px;
+  font-weight: 700;
+}
+html .zt-li.is-done .zt-num { background: var(--zt-ok); }
+html .zt-ch-words { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 12px; min-width: 0; }
+html .zt-ch-title { font-size: 15px; font-weight: 650; }
+html .zt-ch-blurb { font-size: 13px; line-height: 1.35; color: var(--zt-ink-2); }
+html .zt-ch-meta { margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--zt-acc); white-space: nowrap; }
+html .zt-li.is-done .zt-ch-meta { color: var(--zt-ok); }
+
+html .zt-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+html .zt-btn {
+  flex: none;
+  min-width: 76px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--zt-line);
+  background: transparent;
+  color: var(--zt-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.12s ease-out, opacity 0.15s ease-out;
+}
+html .zt-btn:active:not(:disabled) { transform: scale(0.96); }
+html .zt-btn-main { background: var(--zt-acc); border-color: var(--zt-acc); color: var(--zt-on-acc); }
+html .zt-btn:disabled { opacity: 0.45; cursor: default; }
+
+html .zt-done { width: min(380px, calc(100vw - 32px)); text-align: center; }
+html .zt-done .zt-foot { justify-content: center; }
+html .zt-done .zt-tick { margin: 0 auto 10px; }
+
+/* ---- Small moving pictures on the chapter cards ----------------------------------------- */
+html .zt-art-line { fill: none; stroke: var(--zt-acc); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+html .zt-art-draw { stroke-dasharray: 100; animation: zt-art-draw 3.2s ease-in-out infinite; }
+@keyframes zt-art-draw {
+  0%, 8% { stroke-dashoffset: 100; }
+  62%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+html .zt-art-pen {
+  fill: var(--zt-ink);
+  offset-path: path('M12 48 C 30 12, 44 12, 58 38 S 88 64, 108 22');
+  animation: zt-art-pen 3.2s ease-in-out infinite;
+}
+@keyframes zt-art-pen {
+  0%, 8% { offset-distance: 0%; opacity: 1; }
+  62% { offset-distance: 100%; opacity: 1; }
+  75%, 100% { offset-distance: 100%; opacity: 0; }
+}
+html .zt-art-b1, html .zt-art-b2, html .zt-art-b3 { stroke-dasharray: 100; animation: zt-art-brush 4.2s ease-in-out infinite; }
+html .zt-art-b1 { stroke-width: 3; stroke: #3f8f4a; }
+html .zt-art-b2 { stroke-width: 7; stroke: #e2572b; animation-delay: 0.5s; }
+html .zt-art-b3 { stroke-width: 12; stroke: #2f6fd6; animation-delay: 1s; }
+@keyframes zt-art-brush {
+  0%, 5% { stroke-dashoffset: 100; opacity: 1; }
+  30%, 80% { stroke-dashoffset: 0; opacity: 1; }
+  92%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+html .zt-art-orbit { fill: none; stroke: var(--zt-line); stroke-width: 2; stroke-dasharray: 3 5; }
+html .zt-art-turn { transform-box: view-box; transform-origin: 60px 37px; animation: zt-art-turn 4s ease-in-out infinite; }
+html .zt-art-turn .zt-art-line { stroke-width: 3; }
+@keyframes zt-art-turn {
+  0%, 100% { transform: scaleX(1) skewY(0deg); }
+  25% { transform: scaleX(0.35) skewY(-8deg); }
+  50% { transform: scaleX(-1) skewY(0deg); }
+  75% { transform: scaleX(-0.35) skewY(8deg); }
+}
+html .zt-art-eye {
+  fill: var(--zt-ink);
+  offset-path: path('M14 38 a46 14 0 1 0 92 0 a46 14 0 1 0 -92 0');
+  animation: zt-art-eye 4s linear infinite;
+}
+@keyframes zt-art-eye { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
+/* ---- While a chapter plays --------------------------------------------------------------- */
+/* Cinema: everything dims except a window that glides to the button (and the menu it opened). */
+html .zt-hole {
+  position: fixed;
+  border-radius: 18px;
+  box-shadow: 0 0 0 200vmax rgb(8 11 16 / 62%);
+  outline: 2px solid var(--zt-acc);
+  outline-offset: 0;
+  pointer-events: none;
+  transition: left 0.4s var(--zt-ease), top 0.4s var(--zt-ease), width 0.4s var(--zt-ease), height 0.4s var(--zt-ease);
+  animation: zt-hole-in 0.35s ease-out;
+}
+@keyframes zt-hole-in { from { box-shadow: 0 0 0 200vmax rgb(8 11 16 / 0%); outline-color: transparent; } }
+
+/* Coach: nothing dims; a ring breathes round the button. */
+html .zt-ring {
+  position: fixed;
+  border: 3px solid var(--zt-acc);
+  border-radius: 18px;
+  box-sizing: border-box;
+  pointer-events: none;
+  transition: left 0.4s var(--zt-ease), top 0.4s var(--zt-ease), width 0.4s var(--zt-ease), height 0.4s var(--zt-ease);
+  animation: zt-ring 1.5s ease-in-out infinite;
+}
+html .zt-ring.is-try { border-color: #f08a24; animation-duration: 0.9s; }
+@keyframes zt-ring {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.08); opacity: 0.55; }
+}
+
+/* The pointer. Cinema: a bright dot with a short tail. Coach: a hand. */
+html .zt-ptr { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; z-index: 3; }
+html .zt-dot {
+  position: absolute;
+  left: -13px;
+  top: -13px;
+  width: 26px;
+  height: 26px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--zt-acc);
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 45%);
+  transition: transform 0.12s ease-out;
+}
+html .zt-ptr.is-down .zt-dot { transform: scale(0.72); }
+html .zt-tap {
+  position: absolute;
+  left: -26px;
+  top: -26px;
+  width: 52px;
+  height: 52px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 3px solid var(--zt-acc);
+  animation: zt-tap 0.5s ease-out forwards;
+}
+@keyframes zt-tap { from { transform: scale(0.3); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+html .zt-hand {
+  position: absolute;
+  left: -13px;
+  top: -3px;
+  color: #1b2330;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 3px 4px rgb(0 0 0 / 35%));
+  transition: transform 0.12s ease-out;
+  transform-origin: 13px 3px;
+}
+html .zt-hand svg { display: block; fill: #ffffff; }
+html .zt-ptr.is-down .zt-hand { transform: scale(0.86); }
+html .zt-ptr.is-bob .zt-hand { animation: zt-bob 0.9s ease-in-out infinite; }
+@keyframes zt-bob { 0%, 100% { transform: translateY(12px); } 50% { transform: translateY(0); } }
+
+/* The card beside the button. */
+html .zt-card {
+  position: fixed;
+  box-sizing: border-box;
+  pointer-events: auto;
+  background: var(--zt-bg);
+  color: var(--zt-ink);
+  border: 1px solid var(--zt-line);
+  border-radius: 18px;
+  padding: 12px 14px 10px;
+  box-shadow: 0 10px 28px rgb(8 11 16 / 28%);
+  z-index: 2;
+  animation: zt-card-in 0.3s var(--zt-ease);
+  transition: left 0.35s var(--zt-ease), top 0.35s var(--zt-ease), bottom 0.35s var(--zt-ease), border-color 0.2s ease-out;
+}
+@keyframes zt-card-in { from { opacity: 0; transform: translateY(10px) scale(0.96); } }
+html .zt-card-top { display: flex; align-items: center; gap: 8px; }
+html .zt-chip { font-size: 12px; font-weight: 650; color: var(--zt-ink-2); white-space: nowrap; }
+html .zt-turn {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--zt-bg-2);
+  color: var(--zt-acc);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+html .zt-phase-try .zt-turn { background: #f08a24; color: #ffffff; animation: zt-nudge 0.9s ease-in-out infinite; }
+html .zt-phase-ok .zt-turn { background: var(--zt-ok); color: #ffffff; }
+@keyframes zt-nudge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+html .zt .zt-card-title { margin: 6px 0 0; font-weight: 800; line-height: 1.2; }
+html .zt-card-text { margin: 4px 0 0; font-size: 14px; line-height: 1.4; color: var(--zt-ink-2); text-wrap: pretty; }
+html .zt-card .zt-foot { margin-top: 8px; }
+html .zt-card .zt-btn { min-height: 40px; min-width: 64px; font-size: 14px; }
+
+/* Progress. Cinema: bars, the current one fills. Coach: dots that turn into done marks. */
+html .zt-progress { display: flex; gap: 5px; margin-top: 10px; }
+html .zt-progress > i { position: relative; flex: 1; height: 5px; border-radius: 3px; background: var(--zt-line); overflow: hidden; }
+html .zt-progress > i.is-done { background: var(--zt-acc); }
+html .zt-progress > i.is-now::after { content: ''; position: absolute; inset: 0; background: var(--zt-acc); transform-origin: 0 50%; animation: zt-fill 5s linear forwards; }
+@keyframes zt-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes zt-pop { from { transform: scale(0.3); } 60% { transform: scale(1.35); } }
+
+/* The tick that draws itself. */
+html .zt-tick { position: relative; display: block; width: 72px; height: 72px; }
+html .zt-tick svg { display: block; width: 100%; height: 100%; }
+html .zt-tick-ring { fill: none; stroke: var(--zt-ok); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 100; transform-box: fill-box; transform-origin: center; rotate: -90deg; animation: zt-stroke 0.5s ease-out backwards; }
+html .zt-tick-mark { fill: none; stroke: var(--zt-ok); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; animation: zt-stroke 0.35s 0.35s ease-out backwards; }
+@keyframes zt-stroke { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+html .zt-tick > i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 50%;
+  background: var(--zt-acc);
+  opacity: 0;
+  animation: zt-burst 0.7s 0.45s ease-out;
+}
+html .zt-tick > i:nth-child(odd) { background: var(--zt-ok); }
+@keyframes zt-burst {
+  from { opacity: 1; transform: rotate(var(--zt-turn)) translateY(-26px) scale(1); }
+  to { opacity: 0; transform: rotate(var(--zt-turn)) translateY(-58px) scale(0.4); }
+}
+html .zt-card .zt-tick { width: 40px; height: 40px; margin-right: 8px; }
+html .zt-tick-small { width: 22px; height: 22px; }
+html .zt-tick-small .zt-tick-ring { display: none; }
+html .zt-tick-small .zt-tick-mark { stroke: #ffffff; stroke-width: 6; }
+
+/* ---- House look (.zt-e): the app's own menu look. It reads the app's colours, corners and
+   font from the layout file, so the tour changes with the app. One accent (the app's), used
+   only as a fill with dark words on it, because it is too pale to be a line on the grey. ---- */
+html .zt-e {
+  --zt-bg: var(--zd-ed-bg, #b4b5b6);
+  --zt-bg-2: var(--zd-ed-surface, #cfd0d0);
+  --zt-ink: var(--zd-ed-fg, #303332);
+  --zt-ink-2: color-mix(in srgb, var(--zt-ink) 88%, var(--zt-bg));
+  --zt-line: var(--zd-ed-line, rgb(36 42 35 / 10%));
+  --zt-soft: color-mix(in srgb, var(--zt-ink) 22%, transparent);
+  --zt-acc: var(--zd-ed-accent, #dbc3b3);
+  --zt-on-acc: var(--zd-ed-on-accent, #252723);
+  --zt-ok: var(--zt-ink);
+  --zt-veil: rgb(27 27 27 / 58%);
+  --zt-r: var(--zd-m-radius, 16px);
+  --zt-r2: var(--zd-ed-row-r, 12px);
+  --zt-shadow: 0 1px 2px rgb(48 51 50 / 10%), 0 16px 32px -14px rgb(27 27 27 / 55%);
+}
+html .zt-e .zt-sheet { width: min(660px, calc(100vw - 32px)); border-radius: var(--zt-r); padding: 20px; box-shadow: var(--zt-shadow); }
+html .zt-e .zt-done { width: min(360px, calc(100vw - 32px)); }
+html .zt-e .zt-h, html .zt-e .zt-card-title { font-weight: 700; }
+
+/* Chapter list: the next chapter is the big tile, the others are rows beside it. */
+html .zt-e .zt-chapters { grid-template-columns: 1.3fr 1fr; grid-auto-rows: 1fr; gap: 10px; }
+html .zt-e .zt-chapters:not(:has(.is-next)) { grid-template-columns: 1fr; }
+html .zt-e .zt-li.is-next { grid-column: 1; grid-row: 1 / span 2; }
+html .zt-e .zt-chapter { flex-direction: row; align-items: stretch; border-radius: var(--zt-r2); background: var(--zt-bg-2); }
+html .zt-e .zt-li.is-next .zt-chapter { flex-direction: column; border-color: var(--zt-soft); }
+html .zt-e .zt-art { flex: none; width: 88px; display: grid; align-items: center; border-bottom: 0; border-right: 1px solid var(--zt-line); background: var(--zt-bg); }
+html .zt-e .zt-li.is-next .zt-art { flex: 1; width: auto; border-right: 0; border-bottom: 1px solid var(--zt-line); background: var(--zt-acc); }
+html .zt-e .zt-li.is-next .zt-art-svg { height: 132px; }
+html .zt-e .zt-art-draw, html .zt-e .zt-art-turn .zt-art-line { stroke: var(--zt-on-acc); }
+html .zt-e .zt-art-orbit { stroke: color-mix(in srgb, var(--zt-on-acc) 40%, transparent); }
+html .zt-e .zt-art-pen, html .zt-e .zt-art-eye { fill: var(--zt-on-acc); }
+html .zt-e .zt-art-icon { display: grid; place-items: center; min-height: 52px; color: var(--zt-on-acc); }
+html .zt-e .zt-li.is-next .zt-art-icon { min-height: 112px; }
+html .zt-e .zt-ch-words { padding: 10px 12px; justify-content: center; }
+html .zt-e .zt-ch-title { font-weight: 600; }
+html .zt-e .zt-ch-meta { color: var(--zt-ink-2); font-weight: 500; }
+html .zt-e .zt-num { display: none; }
+html .zt-e .zt-li.is-done .zt-num { display: grid; left: auto; right: 8px; top: 8px; width: 24px; height: 24px; background: var(--zt-on-acc); }
+html .zt-e .zt-tick-small .zt-tick-mark { stroke: var(--zt-bg-2); }
+html .zt-e .zt-chapter:focus-visible, html .zt-e .zt-btn:focus-visible { outline-color: var(--zt-ink); }
+@media (hover: hover) and (pointer: fine) {
+  html .zt-e .zt-chapter:hover:not(:disabled) { border-color: var(--zt-ink); }
+}
+
+html .zt-e .zt-btn { border-radius: var(--zt-r2); background: var(--zt-bg-2); border-color: var(--zt-line); font-weight: 600; }
+html .zt-e .zt-btn-main { background: var(--zt-acc); border-color: transparent; color: var(--zt-on-acc); }
+html .zt-e .zt-btn[aria-pressed='true'] { background: var(--zt-acc); border-color: transparent; color: var(--zt-on-acc); }
+html .zt-foot > .zt-try { margin-right: auto; }
+html .zt-e .zt-card .zt-btn:not(.zt-btn-main) { background: transparent; border-color: transparent; color: var(--zt-ink-2); }
+
+/* While it plays: the app dims a little round the button, a ring lands on it, a hand presses it. */
+html .zt-e .zt-hole {
+  border-radius: calc(var(--zt-r) + 2px);
+  outline: 0;
+  box-shadow: 0 0 0 200vmax rgb(27 27 27 / 38%);
+  transition: left 0.4s var(--zt-ease), top 0.4s var(--zt-ease), width 0.4s var(--zt-ease), height 0.4s var(--zt-ease), box-shadow 0.3s ease-out;
+}
+/* Your turn: the dim lifts, because the app is yours again. */
+html .zt-e .zt-hole.is-free { box-shadow: 0 0 0 200vmax rgb(27 27 27 / 0%); }
+html .zt-e .zt-ring {
+  border: 3px solid var(--zt-acc);
+  border-radius: calc(var(--zt-r) + 2px);
+  outline: 1.5px solid var(--zt-on-acc);
+  box-shadow: inset 0 0 0 1.5px var(--zt-on-acc);
+  animation: zt-land 0.45s var(--zt-ease);
+}
+html .zt-e .zt-ring.is-try { border-color: var(--zt-acc); animation: zt-ring 1.4s ease-in-out infinite; }
+@keyframes zt-land { from { transform: scale(1.3); opacity: 0; } }
+html .zt-e .zt-tap { border-color: var(--zt-acc); outline: 1.5px solid var(--zt-on-acc); }
+html .zt-e .zt-dot { background: var(--zt-acc); border: 2px solid var(--zt-on-acc); box-shadow: 0 2px 5px rgb(27 27 27 / 35%); }
+html .zt-e .zt-hand-e { left: -18px; top: -2px; width: 40px; height: 40px; transform-origin: 18px 2px; filter: drop-shadow(0 2px 3px rgb(27 27 27 / 40%)); }
+html .zt-e .zt-hand-e svg { position: absolute; left: 0; top: 0; }
+html .zt-e .zt-hand-e .zt-hand-fill { fill: #f4f4f2; }
+html .zt-e .zt-hand-e .zt-hand-line { fill: var(--zt-on-acc); }
+
+/* The card: the app's menu surface, with the step line along its top. */
+html .zt-e .zt-card { display: flex; flex-direction: column; border-radius: var(--zt-r); padding: 14px; box-shadow: var(--zt-shadow); animation: zt-card-e 0.4s var(--zt-ease); }
+@keyframes zt-card-e { from { opacity: 0; transform: translateY(8px); } }
+html .zt-e .zt-progress { order: -1; margin: 0 0 12px; gap: 4px; }
+html .zt-e .zt-progress > i { height: 3px; background: var(--zt-soft); }
+html .zt-e .zt-progress > i.is-done, html .zt-e .zt-progress > i.is-now::after { background: var(--zt-ink); }
+html .zt-e .zt-chip { font-weight: 500; }
+html .zt-e .zt-turn { border-radius: 8px; background: var(--zt-bg-2); color: var(--zt-ink); }
+html .zt-e .zt-phase-try .zt-turn { background: var(--zt-acc); color: var(--zt-on-acc); animation: none; }
+html .zt-e .zt-phase-ok .zt-turn { background: var(--zt-on-acc); color: var(--zt-bg-2); }
+html .zt-e .zt-tick > i { display: none; }
+html .zt-e .zt-done .zt-tick { border-radius: 50%; background: var(--zt-acc); }
+
+/* ---- Phone: the chapter list is a sheet at the bottom, chapters are rows ------------------ */
+@media (max-width: 640px) {
+  html .zt-e .zt-sheet, html .zt-e .zt-done { width: 100%; border-radius: var(--zt-r) var(--zt-r) 0 0; padding: 16px 12px calc(12px + env(safe-area-inset-bottom)); }
+  html .zt-e .zt-chapters { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  html .zt-e .zt-li.is-next { grid-column: auto; grid-row: auto; }
+  html .zt-e .zt-li.is-next .zt-art-svg { height: 112px; }
+  html .zt-sheet {
+    left: 0;
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    translate: none;
+    border-radius: 22px 22px 0 0;
+    border-width: 1px 0 0;
+    padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 24px);
+    box-sizing: border-box;
+  }
+  html .zt-foot > .zt-btn { flex: 1; }
+  html .zt-foot:has(> .zt-try) { flex-wrap: wrap; }
+  html .zt-foot > .zt-try { flex: 1 1 100%; margin-right: 0; }
+  html .zt-card .zt-foot > .zt-btn { flex: none; }
+  html .zt-done { text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html .zt *, html .zt *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+}

@@ -1,0 +1,308 @@
+[
+ {
+  "name": "Twin · Dichroic Rainbow",
+  "matcapId": "dopamine_dichroic_sunset_cyan",
+  "note": "Dichroic: full metal reflection through a patchy thin-film coating, coral centre to teal to cobalt edge.",
+  "params": {
+   "color": "#40c8b0",
+   "roughness": 0.28,
+   "metalness": 1,
+   "envMapIntensity": 1.6,
+   "clearcoat": 0.6,
+   "clearcoatRoughness": 0.05,
+   "iridescence": 1,
+   "iridescenceIOR": 2.0,
+   "iridescenceThicknessRange": [
+    200,
+    950
+   ]
+  },
+  "gradient": {
+   "centre": "#ff8a5c",
+   "middle": "#26d6c0",
+   "edge": "#2f48ff",
+   "power": 1.3
+  },
+  "dichroic": {
+   "scale": 0.64,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Holographic Rainbow",
+  "matcapId": "dopamine_holo_foil",
+  "note": "Holo foil: metal, very wide coating range so every patch is a different rainbow colour.",
+  "params": {
+   "color": "#7f8cff",
+   "roughness": 0.24,
+   "metalness": 1,
+   "envMapIntensity": 1.6,
+   "iridescence": 1,
+   "iridescenceIOR": 2.3,
+   "iridescenceThicknessRange": [
+    150,
+    1300
+   ]
+  },
+  "gradient": {
+   "centre": "#7cffd8",
+   "middle": "#5468ff",
+   "edge": "#ff2ea6",
+   "power": 1.2
+  },
+  "dichroic": {
+   "scale": 0.96,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Chameleon Purple-Gold",
+  "matcapId": "dopamine_chameleon_velvet",
+  "note": "Chameleon: purple metal whose coating flips to gold facing the light and cyan at the edges.",
+  "params": {
+   "color": "#b020a8",
+   "roughness": 0.32,
+   "metalness": 1,
+   "envMapIntensity": 1.6,
+   "clearcoat": 0.5,
+   "clearcoatRoughness": 0.06,
+   "iridescence": 1,
+   "iridescenceIOR": 1.9,
+   "iridescenceThicknessRange": [
+    420,
+    620
+   ]
+  },
+  "gradient": {
+   "centre": "#c020b8",
+   "middle": "#8a10b0",
+   "edge": "#20a0ff",
+   "power": 1.6
+  },
+  "dichroic": {
+   "scale": 0.5,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Mermaid Scales",
+  "matcapId": "dopamine_mermaid_scale",
+  "note": "Mermaid: aqua to blue to violet metal with a teal-green coating.",
+  "params": {
+   "color": "#4a9ad8",
+   "roughness": 0.3,
+   "metalness": 1,
+   "envMapIntensity": 1.6,
+   "iridescence": 1,
+   "iridescenceIOR": 1.9,
+   "iridescenceThicknessRange": [
+    300,
+    800
+   ]
+  },
+  "gradient": {
+   "centre": "#3cf0c8",
+   "middle": "#3c78f0",
+   "edge": "#7a2cd8",
+   "power": 1.4
+  },
+  "dichroic": {
+   "scale": 0.8,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Cyber Opal",
+  "matcapId": "dopamine_cyber_opal",
+  "note": "Opal: pale rose metal, soft wide patches of pink, lilac and sky blue.",
+  "params": {
+   "color": "#e8b8d0",
+   "roughness": 0.34,
+   "metalness": 1,
+   "envMapIntensity": 1.6,
+   "iridescence": 1,
+   "iridescenceIOR": 1.7,
+   "iridescenceThicknessRange": [
+    250,
+    650
+   ]
+  },
+  "gradient": {
+   "centre": "#ffc2dc",
+   "middle": "#c0b0ff",
+   "edge": "#6ab0ff",
+   "power": 1.4
+  },
+  "dichroic": {
+   "scale": 0.56,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Iridescent Soap",
+  "matcapId": "dopamine_soap_bubble",
+  "note": "Soap: bright white metal under a strong swirling soap film (see-through glass version left out: it hides on a plain background).",
+  "params": {
+   "color": "#f4f4f8",
+   "roughness": 0.12,
+   "metalness": 0.85,
+   "envMapIntensity": 1.5,
+   "clearcoat": 1,
+   "clearcoatRoughness": 0.03,
+   "iridescence": 1,
+   "iridescenceIOR": 1.6,
+   "iridescenceThicknessRange": [
+    250,
+    750
+   ]
+  },
+  "dichroic": {
+   "scale": 0.7,
+   "swirl": 0.5
+  },
+  "gradient": {
+   "centre": "#ffffff",
+   "middle": "#f0e8ff",
+   "edge": "#c8fff0",
+   "power": 1.5
+  }
+ },
+ {
+  "name": "Twin · Laser Pop",
+  "matcapId": "dopamine_laser_neon",
+  "note": "Laser: hot magenta metal, acid-yellow centre, indigo edge, tight coating bands.",
+  "params": {
+   "color": "#e0207a",
+   "roughness": 0.28,
+   "metalness": 1,
+   "envMapIntensity": 1.6,
+   "iridescence": 1,
+   "iridescenceIOR": 2.1,
+   "iridescenceThicknessRange": [
+    250,
+    600
+   ]
+  },
+  "gradient": {
+   "centre": "#e8ff3a",
+   "middle": "#ff1e7a",
+   "edge": "#3238c8",
+   "power": 1.3
+  },
+  "dichroic": {
+   "scale": 1.04,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Unicorn Stardust",
+  "matcapId": "dopamine_unicorn_stardust",
+  "note": "Unicorn: pastel pink to lilac to sky metal with soft rainbow patches.",
+  "params": {
+   "color": "#d8b0e8",
+   "roughness": 0.34,
+   "metalness": 1,
+   "envMapIntensity": 1.6,
+   "iridescence": 1,
+   "iridescenceIOR": 1.75,
+   "iridescenceThicknessRange": [
+    200,
+    700
+   ]
+  },
+  "gradient": {
+   "centre": "#ffb8e0",
+   "middle": "#c0a8ff",
+   "edge": "#5ad0ff",
+   "power": 1.4
+  },
+  "dichroic": {
+   "scale": 0.64,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Shooting Star",
+  "matcapId": "dopamine_shooting_star",
+  "note": "Shooting star: cyan metal core, crimson edge, cool blue coating.",
+  "params": {
+   "color": "#4ab0d0",
+   "roughness": 0.3,
+   "metalness": 1,
+   "envMapIntensity": 1.6,
+   "iridescence": 0.9,
+   "iridescenceIOR": 1.8,
+   "iridescenceThicknessRange": [
+    350,
+    650
+   ]
+  },
+  "gradient": {
+   "centre": "#4cf2ff",
+   "middle": "#2c6a96",
+   "edge": "#e01a2e",
+   "power": 1.6
+  },
+  "dichroic": {
+   "scale": 0.56,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Luminescent Milk",
+  "matcapId": "glass_milk_opal",
+  "note": "Milk opal: creamy body with an aqua opal film at the edges.",
+  "params": {
+   "color": "#e6cdb4",
+   "roughness": 0.3,
+   "metalness": 0.35,
+   "envMapIntensity": 0.9,
+   "clearcoat": 0.8,
+   "clearcoatRoughness": 0.08,
+   "iridescence": 1,
+   "iridescenceIOR": 1.6,
+   "iridescenceThicknessRange": [
+    250,
+    550
+   ]
+  },
+  "gradient": {
+   "centre": "#ecd2b8",
+   "middle": "#c8d0d0",
+   "edge": "#5cd8f0",
+   "power": 1.8
+  },
+  "dichroic": {
+   "scale": 0.5,
+   "swirl": 0.4
+  }
+ },
+ {
+  "name": "Twin · Lustrous Pearl",
+  "matcapId": "pearl",
+  "note": "Pearl: silvery nacre, half metal, faint pink-green film.",
+  "params": {
+   "color": "#c8c8cc",
+   "roughness": 0.3,
+   "metalness": 0.6,
+   "envMapIntensity": 1.0,
+   "clearcoat": 0.6,
+   "clearcoatRoughness": 0.12,
+   "iridescence": 0.8,
+   "iridescenceIOR": 1.5,
+   "iridescenceThicknessRange": [
+    250,
+    450
+   ]
+  },
+  "gradient": {
+   "centre": "#d8d8dc",
+   "edge": "#8c9094",
+   "power": 1.6
+  },
+  "dichroic": {
+   "scale": 0.88,
+   "swirl": 0.4
+  }
+ }
+]

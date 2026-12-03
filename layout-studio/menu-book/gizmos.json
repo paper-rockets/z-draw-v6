@@ -1,0 +1,291 @@
+{
+ "schema": 1,
+ "menus": [
+  {
+   "id": "transform-options",
+   "title": "Transform options",
+   "icon": "transform",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "gizmo:gear"
+   ],
+   "hides": [
+    "selection-actions",
+    "clipboard",
+    "guide-controls",
+    "guide-segments",
+    "gizmo-readout"
+   ],
+   "items": [
+    {
+     "id": "transform-centre",
+     "kind": "button",
+     "words": "Centre at origin",
+     "action": "transform.centre",
+     "icon": "target"
+    },
+    {
+     "id": "transform-flip-x",
+     "kind": "button",
+     "words": "Flip horizontal",
+     "action": "transform.flip",
+     "value": "x",
+     "icon": "flip-h"
+    },
+    {
+     "id": "transform-flip-y",
+     "kind": "button",
+     "words": "Flip vertical",
+     "action": "transform.flip",
+     "value": "y",
+     "icon": "flip-v"
+    },
+    {
+     "id": "transform-kind",
+     "kind": "pills",
+     "words": "Transform",
+     "action": "transform.kind",
+     "value": "distance",
+     "choices": [
+      {
+       "value": "distance",
+       "words": "Move by",
+       "action": "transform.kind",
+       "icon": "move"
+      },
+      {
+       "value": "angle",
+       "words": "Rotate by",
+       "action": "transform.kind",
+       "icon": "rotate"
+      },
+      {
+       "value": "scale",
+       "words": "Scale by",
+       "action": "transform.kind",
+       "icon": "size"
+      }
+     ]
+    },
+    {
+     "id": "move-axis",
+     "kind": "pills",
+     "words": "Move axis",
+     "action": "transform.axis",
+     "value": "x",
+     "choices": [
+      {
+       "value": "x",
+       "words": "X",
+       "action": "transform.axis"
+      },
+      {
+       "value": "y",
+       "words": "Y",
+       "action": "transform.axis"
+      },
+      {
+       "value": "z",
+       "words": "Z",
+       "action": "transform.axis"
+      }
+     ],
+     "when": {
+      "field": "transform-kind",
+      "equals": "distance"
+     }
+    },
+    {
+     "id": "rotate-axis",
+     "kind": "pills",
+     "words": "Rotate axis",
+     "action": "transform.axis",
+     "value": "screen",
+     "choices": [
+      {
+       "value": "x",
+       "words": "X",
+       "action": "transform.axis"
+      },
+      {
+       "value": "y",
+       "words": "Y",
+       "action": "transform.axis"
+      },
+      {
+       "value": "z",
+       "words": "Z",
+       "action": "transform.axis"
+      },
+      {
+       "value": "screen",
+       "words": "Screen",
+       "action": "transform.axis"
+      }
+     ],
+     "when": {
+      "field": "transform-kind",
+      "equals": "angle"
+     }
+    },
+    {
+     "id": "scale-axis",
+     "kind": "pills",
+     "words": "Scale axis",
+     "action": "transform.axis",
+     "value": "uniform",
+     "choices": [
+      {
+       "value": "x",
+       "words": "X",
+       "action": "transform.axis"
+      },
+      {
+       "value": "y",
+       "words": "Y",
+       "action": "transform.axis"
+      },
+      {
+       "value": "z",
+       "words": "Z",
+       "action": "transform.axis"
+      },
+      {
+       "value": "uniform",
+       "words": "All",
+       "action": "transform.axis"
+      }
+     ],
+     "when": {
+      "field": "transform-kind",
+      "equals": "scale"
+     }
+    },
+    {
+     "id": "transform-value",
+     "kind": "field",
+     "words": "Exact value",
+     "action": "transform.value",
+     "value": "0.50 m",
+     "input": "text"
+    },
+    {
+     "id": "transform-apply",
+     "kind": "button",
+     "words": "Apply",
+     "action": "transform.apply",
+     "icon": "check"
+    },
+    {
+     "id": "transform-units",
+     "kind": "note",
+     "words": "Move: m, cm or mm · Turn: degrees · Scale: × or %"
+    }
+   ],
+   "states": [
+    {
+     "id": "crown-gizmo-menu",
+     "row": 51,
+     "placement": "selection",
+     "anchor": "crown-gizmo-gear",
+     "values": {
+      "transform-kind": "distance",
+      "move-axis": "x",
+      "transform-value": "0.50 m",
+      "navigator": "crown"
+     }
+    },
+    {
+     "id": "collar-gizmo-menu",
+     "row": 52,
+     "placement": "selection",
+     "anchor": "collar-gizmo-gear",
+     "values": {
+      "transform-kind": "distance",
+      "move-axis": "x",
+      "transform-value": "0.50 m",
+      "navigator": "collar"
+     }
+    },
+    {
+     "id": "spatial-gizmo-menu",
+     "row": 53,
+     "placement": "selection",
+     "anchor": "spatial-gizmo-gear",
+     "values": {
+      "transform-kind": "distance",
+      "move-axis": "x",
+      "transform-value": "0.50 m",
+      "navigator": "spatial"
+     }
+    },
+    {
+     "id": "transform-options",
+     "row": 55,
+     "placement": "selection",
+     "anchor": "active-gizmo-gear",
+     "values": {
+      "transform-kind": "distance",
+      "move-axis": "x",
+      "transform-value": "0.50 m",
+      "navigator": "active"
+     }
+    },
+    {
+     "id": "puck-transform-options",
+     "row": 55,
+     "placement": "selection",
+     "anchor": "puck-transform-options",
+     "values": {
+      "transform-kind": "distance",
+      "move-axis": "x",
+      "transform-value": "0.50 m",
+      "navigator": "puck"
+     }
+    }
+   ]
+  },
+  {
+   "id": "gizmo-gear",
+   "title": "Gizmo options",
+   "icon": "transform",
+   "surface": "strip",
+   "width": "normal",
+   "opensFrom": [
+    "gizmo:active-gear"
+   ],
+   "items": [
+    {
+     "id": "gear-options",
+     "kind": "pills",
+     "words": "Transform options",
+     "value": "options",
+     "choices": [
+      {
+       "value": "options",
+       "words": "Transform options",
+       "ariaLabel": "Transform options",
+       "icon": "settings",
+       "go": "transform-options",
+       "short": "Options"
+      }
+     ],
+     "short": "Options"
+    }
+   ],
+   "states": [
+    {
+     "id": "gizmo-transform-options-gear",
+     "row": 56,
+     "placement": "selection",
+     "anchor": "active-gizmo-gear",
+     "values": {
+      "gizmo.pitch": "PITCH"
+     }
+    }
+   ],
+   "hides": []
+  }
+ ]
+}

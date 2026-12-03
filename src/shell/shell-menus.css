@@ -1,0 +1,242 @@
+/*
+ * Menus in the see-through look (V3, 2026-10-06): small solid pale smoke-grey
+ * cards, no blur. Title row = icon + title + X. Flat rows (icon + label +
+ * chevron or check), thin dividers, blue only for active items and switches.
+ * Bottom-bar menus pop up above their button (ShellPanel.tsx places them).
+ * Target: owner's "Menu study" picture (Brush, Size, Surface, Assist, Add, Layers).
+ * Every selector starts with "html " so it beats the second copy of shell.css
+ * that board.css loads later. Colours: --zd-pop tokens in shell-seethrough.css.
+ */
+
+/* ── Frame ── */
+html .zd-panel {
+  background: var(--zd-pop);
+  border: 1px solid var(--zd-pop-line);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgb(20 27 38 / 14%), 0 1px 3px rgb(20 27 38 / 8%);
+}
+html.dark .zd-panel { box-shadow: 0 12px 30px rgb(0 0 0 / 40%); }
+html .zd-panel[data-size='compact'] { width: var(--zd-menu-m); }
+html .zd-panel:not([data-size]) { width: var(--zd-menu-m); }
+html .zd-panel[data-size='wide'] { width: var(--zd-menu-m); }
+
+html .zd-panel-head {
+  gap: 10px;
+  min-height: 52px;
+  padding: 4px 4px 4px 16px;
+  border-bottom: 1px solid var(--zd-pop-line);
+}
+html .zd-panel-icon { display: grid; place-items: center; flex: 0 0 auto; color: var(--zd-text); }
+html .zd-panel-icon svg { width: 20px; height: 20px; }
+html .zd-panel-title { font-size: var(--text-menu-title); font-weight: 600; letter-spacing: 0; }
+html .zd-panel-subtitle { margin-top: 0; font-size: var(--text-menu-label); }
+html .zd-panel-close { width: 44px; height: 44px; border-radius: 12px; }
+html .zd-panel-close svg { width: 18px; height: 18px; }
+html .zd-panel-body { padding: 4px 12px 10px; }
+
+/* ── Rows: flat, divided by thin lines, no boxes ── */
+html .zd-row,
+html .zd-choice {
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+html .zd-row + .zd-row,
+html .zd-choice + .zd-choice { margin-top: 0; border-top: 1px solid var(--zd-pop-line); }
+html .zd-row-title { font-size: var(--text-menu-body); font-weight: 500; }
+html .zd-row-hint { font-size: var(--text-menu-label); }
+html .zd-choice svg { width: 26px; height: 26px; color: var(--zd-text-2); }
+html .zd-choice[data-active='true'] { background: transparent; border: 0; color: var(--zd-text); }
+html .zd-choice[data-active='true'] .zd-row-hint { color: var(--zd-text-2); }
+html .zd-row-check { width: 20px !important; height: 20px !important; flex: 0 0 auto; color: var(--zd-selected-text) !important; }
+@media (hover: hover) {
+  html .zd-panel .zd-row:not(:disabled):hover,
+html .zd-panel .zd-choice:not(:disabled):hover,
+html .zd-panel .zd-brush-card:not(:disabled):hover { background: var(--zd-hover); }
+}
+html .zd-divider { margin: 6px 0; background: var(--zd-pop-line); }
+html .zd-switch-row { min-height: 52px; padding: 4px; }
+html .zd-switch-row-title { font-size: var(--text-menu-body); }
+html .zd-switch-row-hint { font-size: var(--text-menu-label); }
+html .zd-link-row { min-height: 48px; margin-top: 0; padding: 0 4px; border-top: 1px solid var(--zd-pop-line); border-radius: 0; font-size: var(--text-menu-body); }
+html .zd-note { margin-top: 8px; font-size: var(--text-menu-label); }
+
+/* ── Brush: a list of strokes with names, check on the chosen one ── */
+html .zd-brush-grid { grid-template-columns: 1fr; gap: 0; }
+html .zd-brush-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+}
+html .zd-brush-card + .zd-brush-card { border-top: 1px solid var(--zd-pop-line); }
+html .zd-brush-card[data-active='true'] { background: transparent; border: 0; color: var(--zd-text); }
+html .zd-brush-card-preview { flex: 0 0 112px; height: 40px; }
+html .zd-brush-card-preview svg { max-width: 112px; /* not a menu width */ max-height: 40px; }
+html .zd-brush-card-text { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+html .zd-brush-card-name { font-size: var(--text-menu-body); }
+html .zd-brush-card[data-active='true'] .zd-brush-card-hint { color: var(--zd-text-2); }
+
+/* ── Size: dot preview beside the number, slider with Thin / Wide ── */
+html .zd-number { height: 44px; background: var(--zd-pop-field); border-color: var(--zd-pop-line); }
+
+/* ── Older menu contents (Assist, Add, Layers, Select, Preferences) ── */
+html .zd-legacy :is(div, section, label)[class*='bg-neutral-100'],
+html .zd-legacy :is(div, section, label)[class*='bg-black/['],
+html .zd-legacy :is(div, section, label)[class*='bg-white/['] {
+  background: transparent !important;
+  border-color: var(--zd-pop-line) !important;
+}
+html.light .zd-legacy button[class~='bg-white'],
+html.light .zd-legacy button[class*='bg-white/'],
+html.light .zd-legacy button[class*='bg-neutral-100'],
+html.dark .zd-legacy button[class*='bg-black/'],
+html.dark .zd-legacy button[class*='bg-white/['],
+html.dark .zd-legacy button[class*='bg-neutral-800'] {
+  background: var(--zd-pop-field) !important;
+  border-color: var(--zd-pop-line) !important;
+}
+
+/* ── Text tabs (ShellTabs.tsx): blue + underline when chosen. Assist switch rows. ── */
+html .zd-tabs { display: flex; gap: 2px; margin-top: 2px; flex: 1 1 auto; }
+html .zd-tabs-row { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 4px; }
+html .zd-tabs-row + .zd-tabs-row,
+html .zd-tabs-row + .zd-row,
+html .zd-row + .zd-tabs-row { border-top: 1px solid var(--zd-pop-line); }
+html .zd-tabs-row .zd-tabs { margin-top: 0; flex: 0 1 auto; margin-left: auto; }
+html .zd-tabs-label { flex: 0 0 auto; font-size: var(--text-menu-body); font-weight: 500; }
+html .zd-tab svg { width: 16px; height: 16px; margin-right: 4px; vertical-align: -3px; }
+html .zd-btn.zd-tab {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 0 2px;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  font-size: var(--text-menu-body);
+  font-weight: 500;
+  color: var(--zd-text-2);
+}
+html .zd-btn.zd-tab[data-active='true'] { background: transparent; color: var(--zd-selected-text); border-bottom-color: var(--zd-selected-text); }
+/* Title block grows (the icon span now comes first, so shell.css's div:first-child rule misses it). */
+html .zd-panel-head > div { flex: 1 1 auto; text-align: left; }
+
+/* ── Layers: flat rows, blue bar on the chosen one, + Layer / + Group under the list ── */
+html .zd-layer-row {
+  position: relative;
+  padding: 8px 4px 8px 10px;
+  cursor: pointer;
+  border-top: 1px solid var(--zd-pop-line);
+}
+html .zd-layer-row:first-child { border-top: 0; }
+html .zd-layer-row[data-active='true']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--zd-selected-text);
+}
+@media (hover: hover) { html .zd-layer-row:hover { background: var(--zd-hover); } }
+html .zd-layer-row .text-xs { font-size: var(--text-menu-body); }
+html .zd-layer-row input[type='range'] { accent-color: var(--zd-selected-text) !important; background: var(--zd-pop-line) !important; }
+html .zd-layer-row .zd-btn[style] { background: var(--zd-pop-field) !important; border-color: var(--zd-pop-line) !important; }
+html .zd-layers-add {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 6px;
+  border-top: 1px solid var(--zd-pop-line);
+}
+html .zd-layers-add .zd-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  font-size: var(--text-menu-body);
+  font-weight: 500;
+  border-radius: 10px;
+}
+html .zd-layers-add .zd-btn + .zd-btn { position: relative; }
+html .zd-layers-add .zd-btn + .zd-btn::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 1px; background: var(--zd-pop-line); }
+
+html .zd-tabs-row .zd-btn.zd-tab { flex: 0 0 auto; padding: 0 10px; }
+
+/* Section labels: small plain words, not capitals. */
+html .zd-panel .zd-section-title {
+  margin: 10px 4px 2px;
+  font-size: var(--text-menu-body);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html .zd-panel .zd-section-title:first-child { margin-top: 6px; }
+
+/* Older menus that build their own choice buttons pass zd-tab + zd-tab-on. */
+html .zd-btn.zd-tab.zd-tab-on { background: transparent; color: var(--zd-selected-text); border-bottom-color: var(--zd-selected-text); }
+html .zd-tabs-wrap { flex-wrap: wrap; }
+html .zd-tabs-wrap .zd-btn.zd-tab { flex: 1 1 40%; }
+html .zd-btn.zd-tab { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+
+/* ── Select ── */
+html .zd-select { display: flex; flex-direction: column; gap: 2px; }
+html .zd-select-status { display: flex; align-items: center; min-height: 40px; padding: 4px 4px 0; font-size: var(--text-menu-body); font-weight: 500; color: var(--zd-text); }
+html .zd-select-status[data-picked='false'] { color: var(--zd-text-2); font-weight: 400; }
+html .zd-select-detail { color: var(--zd-text-2); }
+html .zd-select-hint { margin: 2px 4px 4px; font-size: var(--text-menu-label); color: var(--zd-text-2); }
+html .zd-select-actions { display: flex; flex-direction: column; border-top: 1px solid var(--zd-pop-line); }
+html .zd-select-action { font-size: var(--text-menu-body); font-weight: 500; }
+html .zd-select-action svg { width: 20px !important; height: 20px !important; flex: 0 0 auto; }
+html .zd-select-danger { color: var(--zd-danger); }
+html .zd-select-action:disabled { opacity: .4; }
+
+/* ── Preferences (StudioSettingsSheet.tsx): plain rows, small section labels ── */
+html .zd-panel .paperrocket-preferences .zd-tabs-row { padding: 0; border-bottom: 1px solid var(--zd-pop-line); }
+html .zd-panel .paperrocket-stepper button {
+  background: var(--zd-pop-field) !important;
+  border-color: var(--zd-pop-line) !important;
+  color: var(--zd-text) !important;
+  font-weight: 500;
+}
+
+/* Duplicate mirrored: a label with three flat axis buttons */
+html .zd-select-mirror { display: flex; align-items: center; gap: 4px; padding: 0 10px 0 16px; min-height: 48px; }
+html .zd-select-mirror-label { flex: 1; font-size: var(--text-menu-body); font-weight: 500; }
+html .zd-select-mirror-btn {
+  min-width: 44px; min-height: 44px; border: 0; border-radius: 12px; background: var(--zd-pop-field);
+  color: inherit; font: inherit; font-size: var(--text-menu-body); font-weight: 650; cursor: pointer;
+}
+html .zd-select-mirror-btn:hover { filter: brightness(0.96); }
+
+/* Select > Transform and View > Camera: shared command grid */
+html .zd-transform-body { display: flex; flex-direction: column; gap: 6px; padding: 6px 10px 10px; }
+html .zd-transform-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 6px 10px; }
+html .zd-transform-body .zd-transform-grid { padding: 0; }
+html .zd-transform-btn,
+html .zd-transform-seg .zd-btn,
+html .zd-transform-apply {
+  min-height: 44px; border: 0; border-radius: 12px; background: var(--zd-pop-field);
+  color: inherit; font: inherit; font-size: var(--text-menu-body); font-weight: 600; cursor: pointer; padding: 0 10px;
+}
+html .zd-transform-btn:disabled { opacity: 0.45; cursor: default; }
+html .zd-transform-seg { display: flex; gap: 6px; }
+html .zd-transform-seg .zd-btn { flex: 1; }
+html .zd-transform-seg .zd-btn[aria-pressed='true'] { background: var(--zd-m-accent); color: var(--zd-m-on-accent); }
+html .zd-transform-exact { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+html .zd-transform-exact input {
+  min-width: 0; min-height: 44px; border: 0; border-radius: 12px; padding: 0 12px;
+  background: var(--zd-pop-field); color: inherit; font: inherit; font-size: var(--text-menu-body); user-select: text;
+}
+html .zd-transform-apply { background: var(--zd-m-accent); color: var(--zd-m-on-accent); min-width: 76px; }
+html .zd-transform-error { margin: 0; color: var(--zd-m-danger); font-size: var(--text-menu-body); }
+html .zd-view-camera .zd-group-label { padding: 6px 16px 0; }
+/* Steady Stroke try-it pad: solid field, takes every touch so the sheet does not scroll while drawing. */

@@ -1,0 +1,11 @@
+/* Bars on the right (shell/barsSide.ts): the whole layout is mirrored, so all bars sit on one side. */
+html[data-bars-side='right']:root[data-layout='quiet'] .zd-qcluster {
+  left: auto;
+  right: calc(var(--zd-safe-right) + var(--zd-gap));
+}
+html[data-bars-side='right']:root[data-layout='quiet'] .zd-header { flex-direction: row-reverse; }
+html[data-bars-side='right']:root[data-layout='quiet'] .zd-header-left { align-items: flex-end; }
+html[data-bars-side='right']:root[data-layout='quiet'] .zd-qtools {
+  right: auto;
+  left: calc(var(--zd-safe-left) + var(--zd-gap));
+}

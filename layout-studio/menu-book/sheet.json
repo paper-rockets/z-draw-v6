@@ -1,0 +1,438 @@
+{
+ "schema": 1,
+ "menus": [
+  {
+   "id": "drawing-place",
+   "title": "Where you draw",
+   "icon": "sheet",
+   "iconMap": {
+    "field": "drawingPlace",
+    "values": {
+     "air": "air",
+     "onsheet": "sheet",
+     "onmodel": "model"
+    }
+   },
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "brick:onsheet"
+   ],
+   "items": [
+    {
+     "id": "drawing-place",
+     "kind": "pills",
+     "words": "Where you draw",
+     "action": "drawing.place",
+     "valueKey": "drawingPlace",
+     "value": "onsheet",
+     "labelHidden": true,
+     "choices": [
+      {
+       "value": "air",
+       "words": "In air",
+       "icon": "air",
+       "testId": "place-air",
+       "action": "drawing.place"
+      },
+      {
+       "value": "onsheet",
+       "words": "Sheet",
+       "icon": "sheet",
+       "testId": "place-onsheet",
+       "action": "drawing.place"
+      },
+      {
+       "value": "onmodel",
+       "words": "On model",
+       "icon": "on-model",
+       "testId": "place-onmodel",
+       "action": "drawing.place",
+       "disabledWhen": {
+        "field": "hasModel",
+        "truthy": true
+       }
+      }
+     ]
+    }
+   ],
+   "states": [
+    {
+     "id": "drawing-place-pop-up",
+     "row": 46,
+     "placement": "brick",
+     "anchor": "onsheet",
+     "values": {
+      "sheetTask": "place",
+      "drawingPlace": "onsheet",
+      "hasModel": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "sheet",
+   "title": "Sheet",
+   "icon": "sheet",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "brick:onsheet",
+    "brick:sheet"
+   ],
+   "items": [
+    {
+     "id": "sheet-task-tabs",
+     "kind": "pills",
+     "words": "Sheet controls",
+     "valueKey": "sheetTask",
+     "value": "operations",
+     "choices": [
+      {
+       "value": "look",
+       "words": "Look",
+       "go": "look",
+       "icon": "look",
+       "short": "Look"
+      },
+      {
+       "value": "operations",
+       "words": "Place",
+       "go": "operations",
+       "icon": "sheet"
+      }
+     ],
+     "labelHidden": true
+    }
+   ],
+   "pages": {
+    "look": {
+     "items": [
+      {
+       "id": "appearance",
+       "kind": "pills",
+       "words": "Look",
+       "action": "sheet.appearance",
+       "valueKey": "appearance",
+       "value": "grid",
+       "choices": [
+        {
+         "value": "grid",
+         "words": "Grid",
+         "action": "sheet.appearance",
+         "icon": "grid"
+        },
+        {
+         "value": "paper",
+         "words": "Paper",
+         "action": "sheet.appearance",
+         "icon": "paper"
+        }
+       ]
+      },
+      {
+       "id": "pattern",
+       "kind": "pills",
+       "words": "Pattern",
+       "action": "sheet.pattern",
+       "valueKey": "sheetPattern",
+       "value": "lines",
+       "when": {
+        "field": "appearance",
+        "equals": "grid"
+       },
+       "choices": [
+        {
+         "value": "lines",
+         "words": "Lines",
+         "action": "sheet.pattern",
+         "icon": "pattern-line"
+        },
+        {
+         "value": "dots",
+         "words": "Dots",
+         "action": "sheet.pattern",
+         "icon": "pattern-dot"
+        }
+       ]
+      },
+      {
+       "id": "pattern-size",
+       "kind": "slider",
+       "words": "Grid size",
+       "action": "sheet.pattern_size",
+       "valueKey": "patternSize",
+       "value": 100,
+       "min": 50,
+       "max": 200,
+       "step": 10,
+       "input": "number",
+       "icon": "size",
+       "when": {
+        "field": "appearance",
+        "equals": "grid"
+       }
+      },
+      {
+       "id": "sheet-colour",
+       "kind": "field",
+       "words": "Sheet colour",
+       "action": "sheet.colour",
+       "valueKey": "sheetColour",
+       "value": "#f3f1eb",
+       "input": "color"
+      },
+      {
+       "id": "width",
+       "kind": "slider",
+       "words": "Width",
+       "action": "sheet.width",
+       "valueKey": "width",
+       "value": 3.6,
+       "min": 1,
+       "max": 8,
+       "step": 0.1,
+       "input": "number",
+       "icon": "width"
+      },
+      {
+       "id": "height",
+       "kind": "slider",
+       "words": "Height",
+       "action": "sheet.size_height",
+       "valueKey": "height",
+       "value": 2.7,
+       "min": 1,
+       "max": 8,
+       "step": 0.1,
+       "input": "number",
+       "icon": "height"
+      },
+      {
+       "id": "see-through",
+       "kind": "slider",
+       "words": "See-through",
+       "action": "sheet.opacity",
+       "valueKey": "seeThrough",
+       "value": 0,
+       "min": 0,
+       "max": 100,
+       "step": 5,
+       "input": "number",
+       "icon": "opacity",
+       "short": "Ghost"
+      },
+      {
+       "id": "hide-sheet",
+       "kind": "button",
+       "words": "Hide sheet",
+       "action": "sheet.hide",
+       "icon": "eye-off"
+      }
+     ]
+    },
+    "operations": {
+     "items": [
+      {
+       "id": "sheet-facing",
+       "kind": "row-group",
+       "items": [
+        {
+         "id": "face-me",
+         "kind": "button",
+         "words": "Face me",
+         "action": "sheet.face_camera",
+         "icon": "face-me"
+        },
+        {
+         "id": "floor",
+         "kind": "button",
+         "words": "Floor",
+         "action": "sheet.plane.ground",
+         "icon": "floor"
+        },
+        {
+         "id": "front",
+         "kind": "button",
+         "words": "Front",
+         "action": "sheet.plane.front",
+         "icon": "front"
+        },
+        {
+         "id": "side",
+         "kind": "button",
+         "words": "Side",
+         "action": "sheet.plane.side",
+         "icon": "side"
+        }
+       ],
+       "words": "Sheet facing"
+      },
+      {
+       "id": "sheet-turning",
+       "kind": "row-group",
+       "items": [
+        {
+         "id": "turn-90",
+         "kind": "button",
+         "words": "Turn 90°",
+         "hint": "Hold and drag to slide it across the floor.",
+         "action": "sheet.turn.quarter",
+         "icon": "rotate"
+        },
+        {
+         "id": "turn",
+         "kind": "button",
+         "words": "Turn",
+         "hint": "Move and turn with the joystick or ring on the sheet.",
+         "action": "sheet.turn.start",
+         "when": {
+          "field": "turning",
+          "equals": false
+         },
+         "icon": "turn"
+        },
+        {
+         "id": "finish-turn",
+         "kind": "button",
+         "words": "Done turning",
+         "action": "sheet.turn.finish",
+         "when": {
+          "field": "turning",
+          "equals": true
+         },
+         "icon": "check",
+         "short": "Done"
+        }
+       ],
+       "words": "Turning"
+      },
+      {
+       "id": "sheet-sheets",
+       "kind": "row-group",
+       "items": [
+        {
+         "id": "new-sheet",
+         "kind": "button",
+         "words": "New sheet",
+         "action": "sheet.add",
+         "icon": "add"
+        },
+        {
+         "id": "next-sheet",
+         "kind": "button",
+         "words": "Next sheet",
+         "action": "sheet.next",
+         "when": {
+          "field": "multipleSheets",
+          "equals": true
+         },
+         "icon": "forward",
+         "short": "Next"
+        },
+        {
+         "id": "delete-sheet",
+         "kind": "button",
+         "words": "Delete sheet",
+         "hint": "Its lines stay in the drawing.",
+         "action": "sheet.delete",
+         "when": {
+          "field": "multipleSheets",
+          "equals": true
+         },
+         "icon": "trash",
+         "short": "Delete"
+        }
+       ],
+       "words": "Sheets"
+      },
+      {
+       "id": "shape",
+       "kind": "pills",
+       "words": "Shape",
+       "action": "sheet.shape",
+       "valueKey": "shape",
+       "value": "portrait",
+       "choices": [
+        {
+         "value": "portrait",
+         "words": "Tall",
+         "action": "sheet.shape",
+         "icon": "tall"
+        },
+        {
+         "value": "square",
+         "words": "Square",
+         "action": "sheet.shape",
+         "icon": "square"
+        },
+        {
+         "value": "landscape",
+         "words": "Wide",
+         "action": "sheet.shape",
+         "icon": "wide"
+        }
+       ]
+      },
+      {
+       "id": "elevation",
+       "kind": "field",
+       "words": "Sheet height",
+       "action": "sheet.height.set",
+       "input": "number",
+       "valueKey": "sheetHeight",
+       "value": 0,
+       "step": 0.01,
+       "unit": "m"
+      }
+     ]
+    }
+   },
+   "states": [
+    {
+     "id": "sheet-look-size-box",
+     "row": 47,
+     "page": "look",
+     "placement": "brick",
+     "anchor": "onsheet",
+     "values": {
+      "sheetTask": "look",
+      "appearance": "grid",
+      "width": 3.6,
+      "height": 2.7,
+      "seeThrough": 0,
+      "sheetColour": "#f3f1eb",
+      "sheetPattern": "lines",
+      "patternSize": 100
+     }
+    },
+    {
+     "id": "sheet-menu",
+     "row": 48,
+     "page": "operations",
+     "placement": "brick",
+     "anchor": "onsheet",
+     "values": {
+      "sheetTask": "operations",
+      "turning": false,
+      "multipleSheets": false,
+      "shape": "landscape"
+     }
+    },
+    {
+     "id": "sheet-menu-multiple",
+     "row": 48,
+     "page": "operations",
+     "placement": "brick",
+     "anchor": "onsheet",
+     "values": {
+      "sheetTask": "operations",
+      "turning": false,
+      "multipleSheets": true,
+      "shape": "landscape"
+     }
+    }
+   ]
+  }
+ ]
+}

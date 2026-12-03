@@ -1,0 +1,59 @@
+/* Owner requirement: one visible text size and one toolbar icon size.
+   Legacy toolbar metrics below remain untouched: hidden captions reserve space.
+   Icon scale changes the artwork around its centre, never its layout slot. */
+html:root[data-layout='quiet'] body :not(svg):not(svg *):not(canvas):not(:is(
+  .zd-header, .zd-header *, .zd-qtools, .zd-qtools *, .zd-qcluster, .zd-qcluster *,
+  .zd-qmodes-dock, .zd-qmodes-dock *
+)) {
+  font-size: var(--zd-ui-font-size) !important;
+  font-family: var(--zd-font-ui) !important;
+}
+
+html[data-layout='quiet'] :is(
+  .zd-qgroup .zd-label, .zd-qpaint > button .zd-label,
+  .zd-qvs-name, .zd-qvs-num, .zd-qmode-text
+) { visibility: hidden !important; }
+
+html[data-layout='quiet'] .zd-qchip {
+  font-size: calc(var(--zd-ui-font-size) / var(--remix-ui-scale, 1)) !important;
+}
+html[data-layout='quiet'] .zd-qopacity-pop :not(svg):not(svg *) {
+  font-size: calc(var(--zd-ui-font-size) / var(--remix-ui-scale, 1)) !important;
+}
+
+[data-zd-toolbar-icon], [data-zd-fixed-text] {
+  scale: var(--zd-display-scale, 1);
+  transform-origin: center;
+}
+[data-zd-toolbar-icon] { translate: var(--zd-icon-x, 0px) var(--zd-icon-y, 0px); }
+svg[data-filled-icon] { stroke: none !important; }
+
+/* The project title and status keep their original inline widths. */
+.zd-header-copy { display: inline-block; }
+html[data-layout='quiet'] .zd-project-name { position: relative; }
+html[data-layout='quiet'] .zd-project-name-reserve { visibility: hidden; }
+html[data-layout='quiet'] .zd-project-name-copy { position: absolute; inset: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: calc(var(--zd-ui-font-size) / var(--remix-ui-scale, 1)); color: var(--zd-q-ink); }
+
+/* Save state supports the title instead of competing with the primary toolbar icons. */
+html[data-layout='quiet'] .zd-status {
+  margin-left: 10px;
+}
+html[data-layout='quiet'] .zd-status-item[data-state='saved'] {
+  gap: 4px;
+  color: var(--zd-q-muted);
+  opacity: 0.62;
+  font-weight: 400;
+}
+html[data-layout='quiet'] .zd-status-item[data-state='saved'] svg {
+  width: 16px !important;
+  height: 16px !important;
+  scale: none !important;
+  stroke-width: 1.25;
+}
+
+/* Save status: one label at a time in a fixed footprint, so "Saving" and "Autosave on" never overlap */
+.zd-status { position: relative; display: inline-flex; align-items: center; min-width: 7.5em; white-space: nowrap; }
+.zd-status > .zd-status-item { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Every choice row has a visible title */
+.zd-dialog-choices-title { padding: 10px 12px 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--zd-text-2, #9aa0a6); }

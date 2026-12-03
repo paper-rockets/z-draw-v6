@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "files": [
+  "add.json",
+  "assets.json",
+  "chrome.json",
+  "colour.json",
+  "drawing.json",
+  "gizmos.json",
+  "guides.json",
+  "help.json",
+  "project.json",
+  "scene.json",
+  "selection.json",
+  "settings.json",
+  "sheet.json",
+  "view.json",
+  "drafts.json"
+ ]
+}

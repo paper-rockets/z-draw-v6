@@ -1,0 +1,219 @@
+/* Dot / Dot 2 gizmo box: bottom right, label above the tripod. Solid panels, no see-through look. */
+.zd-dot-box { position: fixed; right: 8px; bottom: 50px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; pointer-events: none; }
+.zd-dot-label { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-right: 4px; }
+.zd-dot-chip { pointer-events: none; display: flex; align-items: center; gap: 8px; background: #2a2a2a; border: 2px solid #a9a69f; border-radius: 12px; padding: 6px 12px; color: #f2ede6; font-size: 14px; font-weight: 600; }
+.zd-dot-chip b { letter-spacing: 0.08em; }
+.zd-dot-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.zd-dot-hint { pointer-events: none; color: #a9a69f; font-size: 12px; }
+.zd-dot-row { display: flex; gap: 6px; align-items: center; pointer-events: auto; }
+.zd-dot-snaplab { color: #a9a69f; font-size: 13px; margin-right: 2px; }
+.zd-dot-b { height: 38px; min-width: 56px; padding: 0 12px; border-radius: 10px; border: 1px solid #4a4c53; background: #2a2a2a; color: #f2ede6; font: inherit; font-size: 14px; font-weight: 600; touch-action: none; }
+.zd-dot-b[aria-pressed='true'] { background: #f2ede6; color: #1b1d21; }
+.zd-dot-b:disabled { opacity: 0.4; }
+.zd-dot-danger { color: #ff8f8f; }
+.zd-dot-svg { width: min(320px, 84vw, 50vh); height: min(320px, 84vw, 50vh); touch-action: none; overflow: visible; pointer-events: none; }
+
+/* Nothing picked: the tripod stays (so the view can still be turned) but fades back; no label, no menus. */
+.zd-dot-box { transition: opacity 0.2s; }
+.zd-dot-box[data-picked='no'] { opacity: 0.38; }
+.zd-dot-box[data-picked='no']:hover, .zd-dot-box[data-picked='no']:active { opacity: 0.6; }
+/* Being carried to a new place (hold the middle, then drag). */
+.zd-dot-box[data-carrying='yes'] { opacity: 1; transition: none; }
+
+/* Copy / Paste / Delete bar floating just above the picked thing (DotPickBar.tsx); left/top come from transform. */
+.zd-pick-bar { position: fixed; left: 0; top: 0; z-index: 41; pointer-events: auto; touch-action: none; }
+
+/* Axis lines through the picked thing (owner 2026-10-21): behind the tripod, never catch a touch. */
+.zd-dot-axes { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 39; pointer-events: none; }
+
+/* Owner 2026-10-22: smaller Dot menu (label + hint), and with nothing picked the tripod shrinks to a small, faint circle-sized Dot. */
+.zd-dot-chip { gap: 6px; padding: 3px 9px; border-width: 1px; border-radius: 9px; font-size: 12px; }
+.zd-dot-dot { width: 9px; height: 9px; }
+.zd-dot-hint { font-size: 10px; }
+.zd-dot-b { height: 30px; min-width: 44px; padding: 0 8px; font-size: 12px; }
+.zd-dot-svg { transition: width 0.2s, height 0.2s, filter 0.22s ease-out; }
+/* Owner 2026-10-30: grey while nothing is picked and it is not in use; the colours fade in when something is
+   picked or a finger is on a part (data-busy comes from the multi gizmo's status text). */
+.zd-dot-box[data-picked='no'][data-busy='no'] .zd-dot-svg { filter: grayscale(1) brightness(0.92); transition-duration: 0.2s, 0.2s, 0.32s; }
+/* Owner 2026-11-21 ('scale it down 25 percent when not in use, and when user touch, it scales up'): the Crown rests at 75 %
+   and grows to full size while a finger or mouse is on it (DotGizmoHost sets data-touch). */
+.zd-dot-box[data-multi='yes'] .zd-dot-svg { scale: 0.75; transform-origin: 50% 50%; transition: width 0.2s, height 0.2s, filter 0.22s ease-out, scale 0.18s ease-out; }
+.zd-dot-box[data-multi='yes'][data-touch='yes'] .zd-dot-svg { scale: 1; }
+@media (prefers-reduced-motion: reduce) { .zd-dot-svg { transition: none; } }
+.zd-dot-box[data-picked='no'] .zd-dot-svg { width: min(200px, 40vw, 30vh); height: min(200px, 40vw, 30vh); }
+
+/* Owner 2026-10-22: the multi gizmo (Crown & Crescent) replaces the old tripod. With nothing picked only the arms and discs fade back: the middle stays fully solid. */
+.zd-dot-box[data-multi='yes'][data-picked='no'], .zd-dot-box[data-multi='yes'][data-picked='no']:hover, .zd-dot-box[data-multi='yes'][data-picked='no']:active { opacity: 1; }
+.zd-dot-box[data-multi='yes'][data-picked='no'] .zd-multi-fade { opacity: 0.38; }
+.zd-dot-box[data-multi='yes'][data-picked='no']:hover .zd-multi-fade, .zd-dot-box[data-multi='yes'][data-picked='no']:active .zd-multi-fade { opacity: 0.6; }
+.zd-dot-box[data-multi='yes'][data-carrying='yes'] .zd-multi-fade { opacity: 1; }
+
+/* Owner 2026-10-26: a drag handle (carries the gizmo at once) and a minimise button under the tripod; minimised it is one small button. */
+.zd-dot-stage { position: relative; }
+.zd-dot-tools { position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); display: flex; gap: 6px; pointer-events: auto; }
+/* Portrait: the 3D guide bar sits across the bottom centre; keep Minimise and its gear clear above it. */
+@media (orientation: portrait) { body:has([data-testid="guide-control-bar"]) .zd-dot-tools { transform: translate(-50%, -170px); } }
+.zd-dot-tool, .zd-dot-restore { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 10px; border: 1px solid var(--zd-q-line, #4a4c53); background: var(--zd-q-surface, #2a2a2a); color: var(--zd-m-ink, #f2ede6); cursor: pointer; touch-action: none; }
+.zd-dot-tool[data-testid='dot-grip'] { cursor: grab; }
+.zd-dot-box[data-carrying='yes'] .zd-dot-tool[data-testid='dot-grip'] { cursor: grabbing; }
+.zd-dot-restore { width: 44px; height: 44px; border-radius: 50%; pointer-events: auto; box-shadow: var(--zd-q-shadow); cursor: grab; }
+.zd-dot-box[data-min='yes'] .zd-dot-label, .zd-dot-box[data-min='yes'] .zd-dot-stage { display: none; }
+.zd-dot-box[data-min='yes'] { opacity: 1; }
+/* A general button rule sets touch-action: manipulation, so a finger drag was taken over by the browser after one step
+   (owner 2026-10-26: "the pill barely moves"). These buttons are dragged, so the browser must leave the finger alone. */
+html body .zd-dot-box .zd-dot-restore, html body .zd-dot-box .zd-dot-tool { touch-action: none !important; }
+
+/* Group 5 R5 (owner 2026-11-01): the Snap box (Free / 45 / 90) uses the grey menu look: solid grey panel, tab-style buttons. */
+.zd-dot-row { padding: 4px 6px; border-radius: 12px; background: var(--zd-m-surface, #e9e9e7); border: 1px solid var(--zd-m-line, rgb(0 0 0 / 12%)); }
+.zd-dot-snaplab { color: var(--zd-m-muted, #686866); }
+.zd-dot-row .zd-dot-b { background: var(--zd-m-surface-2, #dadad8); border-color: transparent; color: var(--zd-m-ink, #252525); }
+.zd-dot-row .zd-dot-b[aria-pressed='true'] { background: var(--zd-m-accent, #252525); color: var(--zd-m-on-accent, #fff); }
+
+/* Owner 2026-11-01 (Sketchbook layout): the gizmo stays hidden until something is picked. */
+.zd-dot-box[data-picked='no'] { visibility: hidden; pointer-events: none; }
+/* Menu overhaul (2026-11-03): SVG parts with pointer-events:all still catch taps while hidden; they covered the View menu rows. */
+.zd-dot-box[data-picked='no'] * { pointer-events: none !important; }
+/* Owner 2026-11-20: while a finger is the drawing tool, the gizmo stays on screen with nothing picked, so the view can still
+   be turned (drag across the gizmo) or snapped (tap a disc). Viewport sets html[data-finger-draw]; a pen touch clears it. */
+html[data-finger-draw='true'] .zd-dot-box[data-picked='no'] { visibility: visible; }
+html[data-finger-draw='true'] .zd-dot-box[data-picked='no'] [data-kind] { pointer-events: all !important; }
+.zd-dot-svg .zd-orbit-catch { pointer-events: none !important; }
+html[data-finger-draw='true'] .zd-dot-svg .zd-orbit-catch { pointer-events: all !important; }
+/* Owner 2026-11-21 ('that is the gizmo to move the view'): while finger drawing with nothing picked the gizmo is the view gimbal,
+   so it shows in full colour at its normal size, not greyed out. */
+html[data-finger-draw='true'] .zd-dot-box[data-picked='no'], html[data-finger-draw='true'] .zd-dot-box[data-picked='no'] .zd-multi-fade { opacity: 1 !important; }
+html[data-finger-draw='true'] .zd-dot-box[data-picked='no'] .zd-dot-svg { filter: none !important; }
+
+/* Menu overhaul (2026-11-03): while the picked-thing Actions menu is open, the gizmo, its gear and the Copy/Delete bar step aside. */
+html[data-selection-book-open] :is(.zd-dot-box, [data-testid="dot-pick-bar"], [data-testid="gizmo-options-gear"], [data-testid="gizmo-options"]) { visibility: hidden; pointer-events: none; }
+html[data-selection-book-open] [data-testid="panel-select"] { visibility: hidden; pointer-events: none; }
+
+/* Menu overhaul (2026-11-03): the four Edit lines windows (menu book "hides") also hide the picked-thing strip, the Copy/Delete bar and the gizmo while open. */
+html:has([data-testid="push-pull-panel"], [data-testid="panel-smooth-lines"], [data-testid="panel-bend-path"], [data-testid="panel-edit-make-surface"]) :is([data-selection-action-bar], .zd-dot-box, [data-testid="dot-pick-bar"], [data-testid="gizmo-options-gear"], [data-testid="gizmo-options"]) { visibility: hidden; pointer-events: none; }
+
+/* Owner 2026-11-03 ("black menu doesnt match", "overlap"): the gizmo's label, hint, Snap box and buttons use the light menu look, and the gizmo sits clear of the right rail. */
+.zd-dot-box { right: 72px; }
+html body .zd-dot-chip { background: #e9e9e7; border: 1px solid rgb(0 0 0 / 12%); color: #252525; }
+html body .zd-dot-hint, html body .zd-dot-snaplab { color: #686866; }
+html body .zd-dot-row { background: #e9e9e7; border: 1px solid rgb(0 0 0 / 12%); }
+html body .zd-dot-row .zd-dot-b { background: #dadad8; border-color: transparent; color: #252525; }
+html body .zd-dot-row .zd-dot-b[aria-pressed='true'] { background: #252525; color: #fff; }
+html body .zd-dot-tool, html body .zd-dot-restore { background: #e9e9e7; border-color: rgb(0 0 0 / 12%); color: #252525; }
+html body .selection-frame, html body .selection-frame[data-theme='dark'] { --selection-label-bg: #e9e9e7; --selection-label-ink: #252525; --selection-label-muted: #686866; --selection-label-line: rgb(0 0 0 / 12%); }
+
+/* Tablet test 2026-11-04: when the gizmo is parked near the right edge its label, hint and Snap box slid under the right toolbar; they now stay left of it. */
+html body .zd-dot-box .zd-dot-label { margin-right: var(--zd-dot-shift, 0px); }
+html body .zd-pick-bar { width: max-content; }
+/* Owner 2026-11-18 ("Move under"): the Snap row sits centred under the gizmo, just above Minimise and the gear. */
+/* Its place is set by DotGizmoHost.tsx: just under the lowest disc, with Minimise and the gear on the same line to its right. */
+.zd-dot-snap-under { position: absolute; left: 0; top: 70%; white-space: nowrap; }
+/* Tablet test 2026-11-04: the menu book says every main menu hides the gizmo; the gear (z-index 45) was still drawn on top of the View menu in landscape. */
+html:has([data-testid^="panel-"], [data-testid="guide-options-panel"]) :is([data-testid="gizmo-options-gear"], [data-testid="gizmo-options"]) { visibility: hidden; pointer-events: none; }
+/* Owner 2026-11-18 ("colours of the menu don't match"): the gear beside Minimise follows the theme and came out black
+   next to the light Minimise and Snap row. All three now use the same light look and the same 44 px size. */
+html body .zd-gizmo-gear { background: #e9e9e7; border-color: rgb(0 0 0 / 12%); color: #252525; }
+html body .zd-dot-tools .zd-dot-tool { width: 44px; height: 44px; border-radius: 12px; }
+/* Owner 2026-11-18 ("I thought this was supposed to get fixed"): the chosen Snap button was black, everything else
+   chosen in the app is the peach accent (Draw, Angled, Settings tabs). Same accent here. */
+html body .zd-dot-row .zd-dot-b[aria-pressed='true'] { background: var(--zd-ed-accent, #e3c5b5); color: var(--zd-ed-on-accent, #252525); }
+/* Owner 2026-11-18 (Spetchpad clip, "just build it"): the switch beside Minimise puts arrows and rings on the picked thing.
+   They are drawn in a full-screen layer under the gizmo's buttons; only the arrows and rings catch the finger. */
+.zd-sheet-gizmo { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; overflow: visible; pointer-events: none; z-index: 39; touch-action: none; }
+.zd-sheet-gizmo[data-on='no'] { display: none; }
+html body .zd-dot-tools .zd-dot-tool[aria-pressed='true'] { background: var(--zd-ed-accent, #e3c5b5); color: var(--zd-ed-on-accent, #252525); }
+html[data-selection-book-open] .zd-sheet-gizmo,
+html:has([data-testid="push-pull-panel"], [data-testid="panel-smooth-lines"], [data-testid="panel-bend-path"], [data-testid="panel-edit-make-surface"]) .zd-sheet-gizmo { visibility: hidden; }
+html[data-selection-book-open] .zd-sheet-gizmo *,
+html:has([data-testid="push-pull-panel"], [data-testid="panel-smooth-lines"], [data-testid="panel-bend-path"], [data-testid="panel-edit-make-surface"]) .zd-sheet-gizmo * { pointer-events: none !important; }
+
+/* Owner 2026-11-19 ("move all of these combined together up there"; picked "Two rows"): one bar at the top centre.
+   Row 1: "1 line | Actions" and Copy / Paste / Delete. Row 2: Snap, the arrows switch, Minimise, the gear (pickDock.ts). */
+.zd-pick-dock { position: fixed; left: 50%; top: 8px; transform: translateX(-50%); z-index: 44; display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: calc(100vw - 16px); pointer-events: none; }
+.zd-pick-dock-row { display: flex; align-items: center; justify-content: center; gap: 6px; pointer-events: auto; }
+.zd-pick-dock-row:empty { display: none; }
+html body .zd-pick-dock .zd-selection-bar { position: static !important; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; transform: none !important; order: 0; max-width: none; }
+html body .zd-pick-dock .zd-pick-bar { position: static !important; transform: none !important; order: 1; }
+html body .zd-pick-dock .zd-dot-snap-under { position: static !important; transform: none !important; order: 0; }
+html body .zd-pick-dock .zd-dot-tools { position: static !important; transform: none !important; order: 1; }
+html body .zd-pick-dock .zd-gizmo-gear { position: static !important; order: 2; }
+/* The words "1 line" are in row 1, so the label beside the outline is not needed. */
+html:has(.zd-pick-dock [data-selection-action-bar]) .selection-frame-label { display: none !important; }
+/* While the Actions menu or an Edit lines window is open, or a main menu covers the screen, the arrow settings step aside (as before). */
+html[data-selection-book-open] .zd-pick-dock-row[data-row='2'],
+html:has([data-testid="push-pull-panel"], [data-testid="panel-smooth-lines"], [data-testid="panel-bend-path"], [data-testid="panel-edit-make-surface"]) .zd-pick-dock-row[data-row='2'],
+html:has([data-testid^="panel-"], [data-testid="guide-options-panel"]) .zd-pick-dock-row[data-row='2'] { visibility: hidden; pointer-events: none; }
+html:has([data-testid="push-pull-panel"], [data-testid="panel-smooth-lines"], [data-testid="panel-bend-path"], [data-testid="panel-edit-make-surface"]) .zd-pick-dock { visibility: hidden; }
+html:has([data-testid="push-pull-panel"], [data-testid="panel-smooth-lines"], [data-testid="panel-bend-path"], [data-testid="panel-edit-make-surface"]) .zd-pick-dock * { pointer-events: none !important; }
+
+/* Owner 2026-11-19 ("replace it by a single row; make sure it matches the rest of the UI"): the two rows become ONE row in
+   ONE panel with the side bars' look (same surface, edge line, shadow and corners, copied from a bar in pickDock.ts).
+   Buttons inside are flat like the bar buttons; the chosen one is the peach accent; thin lines split the groups. */
+html body .zd-pick-dock { flex-direction: row; align-items: center; gap: 2px; padding: 4px; box-sizing: border-box; background: var(--zd-ed-surface, #e9e9e7); border: 1px solid var(--zd-ed-line, rgb(0 0 0 / 12%)); box-shadow: 0 4px 12px #0002; border-radius: var(--zd-pick-dock-r, 16px); pointer-events: auto; white-space: nowrap; }
+html body .zd-pick-dock[hidden] { display: none; }
+html body .zd-pick-dock-row { display: contents; }
+html body .zd-pick-dock .mk-frame { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; gap: 2px !important; border-radius: 0 !important; display: flex; align-items: center; width: auto !important; }
+html body .zd-pick-dock .zd-dot-row { background: transparent; border: 0; padding: 0; gap: 2px; border-radius: 0; }
+html body .zd-pick-dock :is(.m-row, .zd-dot-b, .zd-dot-tool, .zd-gizmo-gear) { height: 44px; min-height: 44px; min-width: 44px; padding: 0 10px; margin: 0; border: 0 !important; border-radius: var(--zd-ed-row-r, 10px); background: transparent !important; color: var(--zd-ed-fg, #252525) !important; font-size: 14px; font-weight: 600; box-shadow: none !important; width: auto; display: inline-flex; align-items: center; justify-content: center; }
+html body .zd-pick-dock :is(.zd-dot-tool, .zd-gizmo-gear) { width: 44px; padding: 0; }
+html body .zd-pick-dock :is(.m-row, .zd-dot-b, .zd-dot-tool, .zd-gizmo-gear):is([aria-pressed='true'], [aria-expanded='true']) { background: var(--zd-ed-accent, #e3c5b5) !important; color: var(--zd-ed-on-accent, #252525) !important; }
+html body .zd-pick-dock :is(.m-note, .zd-dot-snaplab) { padding: 0 6px 0 8px; margin: 0; color: var(--zd-ed-muted, #686866); font-size: 13px; font-weight: 600; }
+/* Group order in the one row: what is picked | Copy Delete | Snap | arrows switch, Minimise, gear. */
+html body .zd-pick-dock .zd-pick-bar, html body .zd-pick-dock .zd-dot-snap-under, html body .zd-pick-dock .zd-dot-tools { border-left: 1px solid var(--zd-ed-line, rgb(0 0 0 / 12%)) !important; padding-left: 2px !important; margin-left: 2px !important; }
+html body .zd-pick-dock .zd-dot-tools { gap: 2px; }
+/* Rows are now one line, so a hidden group must take no room (was visibility: hidden). */
+html[data-selection-book-open] body .zd-pick-dock-row[data-row='2'],
+html:has([data-testid^="panel-"], [data-testid="guide-options-panel"]) body .zd-pick-dock-row[data-row='2'] { display: none; }
+html body .zd-pick-dock .mk-frame { flex-direction: row !important; flex-wrap: nowrap !important; height: auto !important; }
+html body .zd-pick-dock .zd-selection-bar { order: 0; }
+html body .zd-pick-dock .zd-pick-bar { order: 1; }
+html body .zd-pick-dock .zd-dot-snap-under { order: 2; }
+html body .zd-pick-dock .zd-dot-tools { order: 3; }
+html body .zd-pick-dock .zd-gizmo-gear { order: 4; }
+html body .zd-pick-dock .mk-frame > .m-head { display: none !important; }
+html body .zd-pick-dock .mk-frame > .m-body { display: flex !important; flex-direction: row !important; align-items: center; gap: 2px; padding: 0 !important; margin: 0 !important; overflow: visible !important; max-height: none !important; }
+/* Never wrap: one row. Tighter spacing; if it still does not fit (phone, Paste showing) pickDock.ts sets data-tight and the
+   word "Snap" and some padding go, so it stays one row inside the screen. */
+html body .zd-pick-dock, html body .zd-pick-dock .mk-frame, html body .zd-pick-dock .m-body, html body .zd-pick-dock .zd-dot-row, html body .zd-pick-dock .zd-dot-tools { flex-wrap: nowrap !important; }
+html body .zd-pick-dock :is(.mk-frame, .m-body, .zd-dot-row, .zd-dot-tools, .m-row, .m-note, .zd-dot-b, .zd-dot-tool, .zd-gizmo-gear) { flex-shrink: 0; }
+html body .zd-pick-dock :is(.m-row, .zd-dot-b) { padding: 0 8px; }
+html body .zd-pick-dock[data-tight] .zd-dot-snaplab { display: none; }
+html body .zd-pick-dock[data-tight] :is(.m-row, .zd-dot-b) { padding: 0 6px; min-width: 40px; }
+html body .zd-pick-dock[data-tight] :is(.zd-dot-tool, .zd-gizmo-gear) { width: 40px; min-width: 40px; }
+/* Buttons keep their own width (the menu kit stretches strip buttons to share the width). */
+html body .zd-pick-dock :is(.mk-frame, .m-body, .zd-dot-row, .zd-dot-tools) { width: auto !important; min-width: 0 !important; max-width: none !important; flex: none !important; }
+html body .zd-pick-dock :is(.m-row, .m-note, .zd-dot-b) { flex: none !important; width: auto !important; max-width: none !important; }
+html body .zd-pick-dock :is(.zd-dot-tool, .zd-gizmo-gear) { flex: none !important; }
+html body .zd-pick-dock { max-width: none; }
+/* Centred with left: 50% the panel could only use half the screen and squeezed its buttons together on the phone. */
+html body .zd-pick-dock { width: max-content; }
+html body .zd-pick-dock .zd-selection-bar { width: max-content !important; max-width: none !important; flex: none !important; }
+html body .zd-pick-dock { transform: translateX(-50%) scale(var(--zd-pick-dock-scale, 1)); transform-origin: 50% 0; }
+/* Owner 2026-11-19: the picked thing's name ("Sphere", "1 line") is the first item of the top bar. When the
+   "1 line | Actions" strip is there it already names the pick, so the name is not shown twice. */
+html body .zd-pick-dock .zd-pick-name { order: -1; color: var(--zd-ed-fg, #252525); font-weight: 700; flex: none; }
+html body .zd-pick-dock:has([data-selection-action-bar]) .zd-pick-name { display: none; }
+html:has(.zd-pick-dock:not([hidden])) .selection-frame-label:not([data-placement='top-center']) { display: none !important; }
+/* Owner 2026-11-30: the angle or size read-out while dragging with the picked thing's Turn or Size (PickTurnRow.tsx). */
+html body .zd-pick-turn-tag { padding: 3px 8px; border-radius: 6px; background: #252525; color: #fff; font-size: 12px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+/* Owner 2026-11-30 (Sketch 3D's turn bar for anything picked, PickTurnRow.tsx): ONE row under the picked bar, the same panel
+   and flat buttons as the picked bar (rules above); the switched-on one (Tip, Turn, Size) has the peach accent. */
+html body .zd-pick-turn-row.mk-frame { display: flex; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center; gap: 2px !important; padding: 4px !important; margin: 0 !important; width: max-content !important; min-height: 0 !important; height: auto !important; box-sizing: border-box; background: var(--zd-ed-surface, #e9e9e7) !important; border: 1px solid var(--zd-ed-line, rgb(0 0 0 / 12%)) !important; box-shadow: 0 4px 12px #0002 !important; border-radius: var(--zd-pick-dock-r, 16px) !important; white-space: nowrap; }
+html body .zd-pick-turn-row.mk-frame > .m-head { display: none !important; }
+html body .zd-pick-turn-row.mk-frame > .m-body { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center; gap: 2px; padding: 0 !important; margin: 0 !important; overflow: visible !important; max-height: none !important; }
+html body .zd-pick-turn-row .m-row { height: 44px; min-height: 44px; min-width: 44px; padding: 0 10px; margin: 0; gap: 6px; border: 0 !important; border-radius: var(--zd-ed-row-r, 10px); background: transparent !important; color: var(--zd-ed-fg, #252525) !important; font-size: 14px; font-weight: 600; box-shadow: none !important; width: auto; display: inline-flex; align-items: center; justify-content: center; }
+html body .zd-pick-turn-row .m-row svg { width: 18px; height: 18px; flex: none; }
+html body .zd-pick-turn-row .m-row.m-primary { background: var(--zd-ed-accent, #e3c5b5) !important; color: var(--zd-ed-on-accent, #252525) !important; }
+html body .zd-pick-turn-row .m-row, html body .zd-pick-turn-row .m-row span { white-space: nowrap; word-break: keep-all; flex: none; }
+/* Owner 2026-11-30 (phone picture: words running into each other): the shared menu rules capped the row at 440 px and let its
+   buttons shrink on any screen over 600 wide. The row is as wide as its buttons; PickTurnRow.tsx scales it down if needed. */
+html body .zd-pick-turn-row.mk-frame { max-width: none !important; }
+html body .zd-pick-turn-row.mk-frame .m-body > .m-row { flex: 0 0 auto !important; }
+/* Last sheet: Delete is greyed, it cannot go. */
+html body .zd-pick-turn-row .m-row:disabled { opacity: .38; }
+/* Phone: picture above the word (as in Sketch 3D), so all eight (Clone and Delete too, owner 2026-11-30) fit across;
+   a narrower screen scales the whole row down (PickTurnRow.tsx), it never cuts a button off. */
+@media (max-width: 600px) {
+  html body .zd-pick-turn-row.mk-frame { max-width: none !important; gap: 0 !important; }
+  html body .zd-pick-turn-row.mk-frame > .m-body { gap: 0; overflow: visible !important; }
+  html body .zd-pick-turn-row .m-row { flex-direction: column; gap: 2px; height: 50px; min-width: 44px; padding: 0 1px; font-size: 11px; }
+}

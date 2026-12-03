@@ -1,0 +1,173 @@
+/* ONE token file for every menu in the app (Colour menu is the reference).
+   Change a value here and every menu changes: Project, Projects, Layers, Preferences, Colour, Brush, Size,
+   Guide, dialogs, the Tactile gizmo panel (public/tactile-gizmo/theme.css repeats the same numbers
+   because it lives in its own page) and the test-tools dot menu.
+   Rules that use these tokens: menu-family.css. Widths: menu-sizes.css (240 / 320 / 560). */
+:root {
+  /* shape */
+  --zd-m-radius: 16px;
+  --zd-m-border: 1px;
+  /* Owner's one-size interface rule: title, label and hint share this size. */
+  --zd-ui-font-size: 15px;
+  --zd-ui-icon-size: 22px;
+  /* Sparse and shallow draw-on glyphs need a larger optical extent than the denser toolbar icons. */
+  --zd-ui-mode-icon-size: 30px;
+  /* font: change it HERE only */
+  --zd-font-ui: 'Geist Variable', 'Geist', Inter, ui-sans-serif, system-ui, sans-serif;
+  --zd-font-mono: 'Geist Mono', ui-monospace, Consolas, monospace;
+  --zd-m-font: var(--zd-font-ui);
+  /* width steps (MENU_SIZING_PLAN.md): small / medium / large */
+  --zd-menu-s: 240px;
+  --zd-menu-m: 320px;
+  --zd-menu-l: 560px;
+  --zd-menu-editor: 1120px;
+  --zd-menu-bar: 480px;      /* the camera-shots play bar (a bar, not a menu) */
+  --zd-menu-lights: 248px;   /* Studio Lights exception */
+  --zd-menu-popup: 168px;    /* Size / Opacity slider pop-ups */
+
+  /* placement: gap to button and screen edge (read by menuPlace.ts) */
+  --zd-menu-gap: 16px;
+  --zd-menu-edge: 8px;
+  /* Owner 2026-10-31: gap between a side toolbar column and any menu beside it, the same as the Tools list. */
+  --zd-menu-side-gap: 11px;
+
+  /* title bar */
+  --zd-menu-head-h: 40px;
+  --zd-m-head-h: 40px;
+  --zd-m-head-pad-x: 10px;
+  --zd-m-head-to-first: 12px;
+
+  /* rows & body spacing */
+  --zd-m-row-side: 15px;
+
+  /* section labels (e.g. "Shapes") */
+  --zd-m-section-top: 12px;
+  --zd-m-section-bottom: 4px;
+  --zd-m-title-size: var(--zd-ui-font-size); --zd-m-title-weight: 600;
+  --zd-m-row-size: var(--zd-ui-font-size); --zd-m-row-weight: 500;
+  --zd-m-sub-size: var(--zd-ui-font-size); --zd-m-sub-weight: 400;
+  --zd-m-line-height: 19.5px;
+  --zd-m-title-line-height: 25.5px;
+  --zd-m-head-padding: 6px 10px;
+  --zd-m-head-gap: 8px;
+  --zd-m-body-padding: 12px 14px 14px;
+  --zd-m-control-radius: 8px;
+  --zd-m-item-gap: 6px; /* owner 2026-11-17: spacing A (was 8). Head 40, body padding 4 top 10 bottom. */
+  --zd-m-icon-stroke: 1.35;
+  --zd-m-row-h: 44px;
+  --zd-m-icon-size: 20px;
+  --zd-m-row-pad-x: 12px;
+  --zd-m-row-pad-y: 8px;
+  --zd-m-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  /* feel (MENU_REVAMP_PLAN.md section 4): menus open from their button, close faster, press gives way */
+  --zd-m-open-ms: 180ms;
+  --zd-m-close-ms: 120ms;
+  --zd-m-page-ms: 200ms;
+  --zd-m-press-ms: 120ms;
+  --zd-m-press-scale: 0.97;
+  --zd-m-sheet-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+/* Light */
+:root:not(.dark) {
+  --zd-m-surface: #e9e9e7;   /* soft light grey, not white (owner 2026-10-26) */
+  --zd-m-surface-2: #dadad8;
+  --zd-m-line: rgb(0 0 0 / 12%);
+  --zd-m-ink: #252525;
+  --zd-m-muted: #686866;
+  --zd-m-accent: #252525;
+  --zd-m-accent-soft: rgb(0 0 0 / 8%);
+  --zd-m-on-accent: #ffffff;
+  --zd-m-danger: #b42318;
+  --zd-m-bg: #ececea;                       /* canvas / workspace behind menus */
+  --zd-m-halo: rgb(233 233 231 / 85%);      /* faint glow behind thin icons */
+  --zd-m-shadow: 0 1px 2px rgb(0 0 0 / 8%), 0 10px 24px -14px rgb(0 0 0 / 28%);
+  --zd-m-switch-off: #cfcfcd;
+  --zd-m-switch-on: #252525;
+  --zd-m-knob-off: #ffffff;
+  --zd-m-knob-on: #ffffff;
+}
+/* Grey */
+:root.ui-grey:not(.dark) {
+  --zd-m-surface: #dcdcda;
+  --zd-m-surface-2: #cbcbc9;
+  --zd-m-line: rgb(0 0 0 / 15%);
+  --zd-m-ink: #202020;
+  --zd-m-muted: #4f4f4d;
+  --zd-m-accent: #202020;
+  --zd-m-accent-soft: rgb(0 0 0 / 10%);
+  --zd-m-bg: #d4d4d2;
+  --zd-m-switch-off: #b5b5b3;
+  --zd-m-switch-on: #202020;
+}
+/* Dark */
+:root.dark {
+  --zd-m-surface: #2a2a2a;
+  --zd-m-surface-2: #373737;
+  --zd-m-line: rgb(255 255 255 / 13%);
+  --zd-m-ink: #ececec;
+  --zd-m-muted: #a7a7a5;
+  --zd-m-accent: #ececec;
+  --zd-m-accent-soft: rgb(255 255 255 / 11%);
+  --zd-m-on-accent: #1e1e1e;
+  --zd-m-danger: #ff8a80;
+  --zd-m-bg: #1b1b1b;
+  --zd-m-halo: rgb(27 27 27 / 85%);
+  --zd-m-shadow: 0 1px 2px rgb(0 0 0 / 25%), 0 12px 26px -14px rgb(0 0 0 / 60%);
+  --zd-m-switch-off: #4a4a4a;
+  --zd-m-switch-on: #ececec;
+  --zd-m-knob-off: #9a9a98;
+  --zd-m-knob-on: #1e1e1e;
+}
+/* The Quiet layout reads its own --zd-q-* names; point them at the shared tokens. */
+html:root[data-layout='quiet'] {
+  --zd-q-bg: var(--zd-m-bg);
+  --zd-q-halo: var(--zd-m-halo);
+  --zd-q-surface: var(--zd-m-surface);
+  --zd-q-surface-2: var(--zd-m-surface-2);
+  --zd-q-line: var(--zd-m-line);
+  --zd-q-ink: var(--zd-m-ink);
+  --zd-q-muted: var(--zd-m-muted);
+  --zd-q-accent: var(--zd-m-accent);
+  --zd-q-accent-soft: var(--zd-m-accent-soft);
+  --zd-q-on-accent: var(--zd-m-on-accent);
+  --zd-q-shadow: var(--zd-m-shadow);
+}
+
+/* Fixed colours that are not theme colours: pure white / black and the hue ramp of the colour wheel */
+:root {
+  --zd-m-white: #ffffff;
+  --zd-m-black: #000000;
+  --zd-m-hue-ramp: #f00, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00;
+  --zd-m-check-a: #8a949c;                  /* transparency checkerboard */
+  --zd-m-check-b: #d8dde0;
+}
+
+/* App icon palette (AppIcon): cream bodies in dark, deep ink in light; holes take the canvas colour */
+:root { --zd-ic-base: #fff0d8; --zd-ic-cut: #17191c; --zd-ic-blue: #56a5ff; --zd-ic-blue-2: #357ac9; --zd-ic-red: #ff655d; --zd-ic-amber: #ffb432; --zd-ic-green: #58d9a6; }
+:root:not(.dark) { --zd-ic-base: #2f3640; --zd-ic-cut: var(--zd-q-bg); --zd-ic-blue: #2f86ea; --zd-ic-red: #f0524a; --zd-ic-amber: #f0a020; --zd-ic-green: #2fbf86; }
+
+/* Popover helpers the older dialogs read (--zd-pop, --zd-pop-line, --zd-pop-field), kept for Classic */
+html:root, html.light { --zd-pop: #e8e8e6; --zd-pop-line: rgb(0 0 0 / 12%); --zd-pop-field: #f0f0ee; }
+html.light.ui-grey { --zd-pop: #dcdcda; --zd-pop-line: rgb(0 0 0 / 14%); --zd-pop-field: #e9e9e7; }
+html.dark { --zd-pop: #2f2f2f; --zd-pop-line: rgb(255 255 255 / 16%); --zd-pop-field: #262626; --pr-menu-rgb: 47 47 47; }
+
+/* Classic layout theme values (the Quiet layout maps over these with the tokens above) */
+:root,
+html.light {
+  --zd-surface: #ffffff; --zd-inset: #f1f4f8; --zd-workspace: #e8ecf1; --zd-text: #20262f; --zd-text-2: #465264;
+  --zd-selected: #e7f0ff; --zd-selected-text: #232323; --zd-line: rgb(0 0 0 / 20%); --zd-divider: rgb(0 0 0 / 14%);
+  --zd-hover: rgb(0 0 0 / 6%); --zd-shadow: 0 8px 24px rgb(0 0 0 / 14%), 0 1px 3px rgb(0 0 0 / 10%);
+  --zd-danger: #b42318; --zd-ok: #1a7f37; --zd-warn: #9a5b00;
+}
+html.light.ui-grey {
+  --zd-surface: #d6d6d4; --zd-inset: #e2e2e0; --zd-workspace: #d2d2d0; --zd-text: #20262f; --zd-text-2: #4a4a48;
+  --zd-selected: #c9c9c7; --zd-selected-text: #232323; --zd-line: rgb(0 0 0 / 14%); --zd-divider: rgb(0 0 0 / 11%);
+  --zd-hover: rgb(0 0 0 / 6%); --zd-shadow: 0 6px 20px rgb(0 0 0 / 12%), 0 1px 2px rgb(0 0 0 / 8%);
+  --zd-ok: #17652d; --zd-warn: #7a4800; --zd-danger: #9b1c12;
+}
+html.dark {
+  --zd-surface: #2f2f2f; --zd-inset: #262626; --zd-workspace: #1f1f1f; --zd-text: #f2f2f2; --zd-text-2: #d6d6d6;
+  --zd-selected: #3a3a3a; --zd-selected-text: #ececec; --zd-line: rgb(255 255 255 / 12%); --zd-divider: rgb(255 255 255 / 9%);
+  --zd-hover: rgb(255 255 255 / 6%); --zd-shadow: 0 8px 24px rgb(0 0 0 / 35%);
+  --zd-danger: #ff8a80; --zd-ok: #7ee2a0; --zd-warn: #ffc56b;
+}

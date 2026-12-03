@@ -1,0 +1,22 @@
+/* Dial 4, 6 and 7 in the app: where the dial lives. The dial's own look is dial.css. Solid colours, no blur. */
+.zd-dial-host { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+.zd-dial-host[data-hidden="yes"] { visibility: hidden; }
+.zd-dial-host[data-hidden="yes"] * { visibility: hidden !important; pointer-events: none !important; }
+/* the row of tool buttons over the dial is not used: the key on the dial switches View and Shape */
+.zd-dial-host .dial-faces { display: none !important; }
+html body .zd-dial-host .dial-root, html body .zd-dial-host .dial-root * { touch-action: none !important; }
+
+/* Same moments the Crown stepped aside (see dotGizmo.css). */
+html[data-selection-book-open] .zd-dial-host,
+html:has([data-testid="push-pull-panel"], [data-testid="panel-smooth-lines"], [data-testid="panel-bend-path"], [data-testid="panel-edit-make-surface"]) .zd-dial-host { visibility: hidden; }
+html[data-selection-book-open] .zd-dial-host *,
+html:has([data-testid="push-pull-panel"], [data-testid="panel-smooth-lines"], [data-testid="panel-bend-path"], [data-testid="panel-edit-make-surface"]) .zd-dial-host * { visibility: hidden !important; pointer-events: none !important; }
+
+/* no yellow on the dials (owner 2026-11-26 "blue instead of yellow", as on the dials page) */
+.zd-dial-host .dial-root [fill="#e3a23c" i] { fill: #5aa9e6 !important; }
+.zd-dial-host .dial-root [stroke="#e3a23c" i] { stroke: #5aa9e6 !important; }
+.zd-dial-host .dial-root[style*="e3a23c" i],
+.zd-dial-host .dial-root [style*="--ac: #e3a23c" i],
+.zd-dial-host .dial-root [style*="--ac:#e3a23c" i] { --ac: #5aa9e6 !important; }
+.zd-dial-host .dial-root [style*="stroke: rgb(227, 162, 60)"] { stroke: #5aa9e6 !important; }
+.zd-dial-host .dial-root [style*="fill: rgb(227, 162, 60)"] { fill: #5aa9e6 !important; }

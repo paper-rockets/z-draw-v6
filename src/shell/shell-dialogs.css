@@ -1,0 +1,144 @@
+/* Solid, compact menus share the same material as the small dock popovers. */
+html .zd-dialog-position { position:fixed; inset:64px 18px 16px auto; width:var(--zd-menu-m); z-index:56; pointer-events:none; display:flex; align-items:flex-start; }
+html .zd-dialog-position--wide { width:var(--zd-menu-m); }
+html .zd-dialog-position--library { width:var(--zd-menu-l); }
+html .zd-dialog { --zd-accent:var(--zd-m-accent); --zd-muted:var(--zd-text-2); pointer-events:auto; width:100%; max-height:100%; display:flex; flex-direction:column; background:var(--zd-pop); color:var(--zd-text); border:1px solid var(--zd-pop-line); border-radius:16px; box-shadow:0 5px 22px rgb(20 28 40 / 13%); overflow:hidden; font-size:14px; line-height:1.45; font-family:var(--zd-font-ui); outline:none; }
+html .zd-dialog-header { min-height:52px; display:flex; align-items:center; gap:10px; padding:0 8px 0 16px; flex-shrink:0; border-bottom:1px solid var(--zd-pop-line); }
+html .zd-dialog-header h2 { font-size: var(--text-menu-title); font-weight:600; letter-spacing:-.25px; margin:0; flex:1; }
+html .zd-dialog-icon { width:44px; height:44px; display:grid; place-items:center; flex-shrink:0; border:0; background:transparent; color:inherit; border-radius:8px; cursor:pointer; }
+html .zd-dialog-body { padding:0 14px 14px; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+html .zd-dialog button { font:inherit; cursor:pointer; }
+html .zd-dialog button:disabled { opacity:.45; cursor:default; }
+html .zd-dialog button:focus-visible, html .zd-dialog summary:focus-visible, html .zd-dialog input:focus-visible, html .zd-dialog select:focus-visible { outline:2px solid var(--zd-accent); outline-offset:2px; }
+html .zd-dialog-row { width:100%; min-height:50px; display:flex; gap:12px; align-items:center; text-align:left; background:transparent; color:inherit; border:0; border-radius:8px; padding:8px 4px; }
+html .zd-dialog-row-copy { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+html .zd-dialog small, html .zd-dialog-note { font-size: var(--text-menu-label); color:var(--zd-muted); line-height:1.5; }
+html .zd-dialog-note { margin:8px 0 12px; }
+html .zd-dialog-section { font-size: var(--text-menu-label); font-weight:600; color:var(--zd-muted); margin:14px 0 4px; }
+html .zd-dialog-divider { height:1px; margin:6px 0; background:var(--zd-pop-line); }
+html .zd-dialog-field { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; }
+html .zd-dialog-value { font-variant-numeric:tabular-nums; white-space:nowrap; }
+html .zd-dialog-slider-row { display:grid; grid-template-columns:76px minmax(0,1fr) 48px; align-items:center; gap:10px; min-height:52px; }
+html .zd-dialog-slider-row > span { text-align:right; font-size: var(--text-menu-label); }
+html .zd-dialog-choices { display:flex; flex-wrap:wrap; gap:0; border-bottom:1px solid var(--zd-pop-line); margin:4px 0 12px; }
+html .zd-dialog-choices button { border:0; background:transparent; color:var(--zd-muted); min-height:44px; flex:1; padding:8px; border-bottom:2px solid transparent; }
+html .zd-dialog-choices button[aria-pressed=true] { color:var(--zd-accent); border-bottom-color:var(--zd-accent); }
+html .zd-dialog input:not([type=range]):not([type=checkbox]):not([type=file]), html .zd-dialog select { background:var(--zd-pop-field); color:inherit; border:1px solid var(--zd-pop-line); border-radius:8px; min-height:44px; padding:8px 10px; width:100%; font-size: var(--text-menu-body); }
+html .zd-dialog input[type=range] { width:100%; min-height:32px; accent-color:var(--zd-accent); }
+html .zd-dialog-actions { display:flex; gap:8px; margin-top:12px; }
+html .zd-dialog-primary, html .zd-dialog-secondary { min-height:44px; padding:8px 14px; border:0; border-radius:9px; flex:1; display:flex; align-items:center; justify-content:center; gap:8px; }
+html .zd-dialog-primary { background:var(--zd-accent); color:var(--zd-m-on-accent); font-weight:600; }
+html .zd-dialog-secondary { background:transparent; color:inherit; }
+html .zd-dialog details { border-top:1px solid var(--zd-pop-line); margin-top:10px; }
+html .zd-dialog summary { min-height:48px; cursor:pointer; display:flex; align-items:center; gap:8px; }
+html .zd-dialog summary::after { content:'›'; margin-left:auto; font-size:20px; }
+html .zd-dialog details[open] > summary::after { transform:rotate(90deg); }
+html .zd-dialog summary::-webkit-details-marker { display:none; }
+html .zd-dialog-status { font-size: var(--text-menu-label); padding:8px 0; overflow-wrap:anywhere; }
+html .zd-dialog-save { display:flex; gap:8px; align-items:center; margin:4px 0 12px; }
+html .zd-dialog-save input { min-width:0; flex:1; }
+html .zd-dialog-save button { flex:0; }
+html .zd-dialog-project { display:flex; align-items:center; border-bottom:1px solid var(--zd-pop-line); }
+html .zd-dialog-project img, html .zd-dialog-thumb { width:44px; height:44px; object-fit:cover; border-radius:6px; }
+html .zd-dialog-progress { width:100%; accent-color:var(--zd-accent); }
+html .paperrocket-ui .zd-dialog:focus-visible { outline:none; }
+html .zd-model-options { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+html .zd-model-options .zd-dialog-section { margin-top:0; }
+html .zd-model-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 10px; margin:14px 0; }
+html .zd-model-item { min-height:100px; display:flex; align-items:center; flex-direction:column; gap:6px; text-align:center; border:0; border-radius:8px; background:transparent; color:inherit; padding:4px; font-size: var(--text-menu-label); }
+html .zd-model-preview { width:100%; height:72px; display:grid; place-items:center; }
+html .zd-model-image { width:100%; height:100%; object-fit:contain; }
+/* Codex F12: the picture stays inside its box so the name sits on its own row below it (the grid row used to grow to the picture). */
+html .zd-model-preview { grid-template:100% / 100%; overflow:hidden; }
+html .zd-dialog--wide .zd-model-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+html .zd-dialog .zd-model-grid--quick { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+html .zd-model-grid--quick .zd-model-item { font-size: var(--text-menu-label); overflow-wrap:anywhere; }
+html .zd-model-grid--quick .zd-model-preview { height:64px; }
+html .zd-model-tile { position:relative; display:flex; flex-direction:column; }
+html .zd-model-tile .zd-model-item { flex:1; width:100%; }
+html .zd-model-hide { position:absolute; top:2px; right:2px; width:28px; height:28px; display:flex; align-items:center; justify-content:center; border:0; border-radius:6px; background:var(--zd-pop); color:inherit; opacity:.75; }
+html .zd-model-hide:hover { opacity:1; }
+html .zd-model-unhide { border:0; background:transparent; color:inherit; opacity:.7; padding:8px 0; text-align:left; font-size: var(--text-menu-label); }
+html .zd-import-drop { width:100%; min-height:124px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; background:transparent; color:inherit; border:1px dashed var(--zd-pop-line); border-radius:10px; }
+html .zd-import-preview { height:192px; width:100%; overflow:hidden; position:relative; border-radius:10px; }
+html .zd-light-direction { display:flex; flex-direction:column; gap:0; align-items:center; padding:0; flex:0 0 auto; }
+html .zd-light-direction > div:first-child { align-self:stretch; }
+/* Same look as the navigation gizmo (public/tactile-gizmo/wheel.css): soft disc + shiny white ball.
+   132px disc; DOME_RANGE in SimpleSceneIlluminationModal.tsx (48) keeps the 32px ball inside the rim. */
+html .zd-light-dome { position:relative; width:132px; height:132px; flex-shrink:0; border-radius:50%; border:1px solid var(--zd-m-line, var(--zd-pop-line)); display:flex; align-items:center; justify-content:center; touch-action:none; cursor:grab; background:radial-gradient(circle at 40% 35%, var(--zd-m-surface, var(--zd-pop-field)), var(--zd-m-surface-2, var(--zd-pop-field))); box-shadow:var(--zd-m-shadow, 0 14px 34px rgba(0,0,0,0.25)), inset 0 1px 0 rgba(255,255,255,0.35); transition:box-shadow 180ms cubic-bezier(0.16,1,0.3,1); }
+html .zd-light-dome.dragging { cursor:grabbing; box-shadow:var(--zd-m-shadow, 0 14px 34px rgba(0,0,0,0.25)), 0 0 0 1px var(--zd-m-muted, var(--zd-pop-line)); }
+html .zd-light-ring { width:66px; height:66px; border:1px dashed var(--zd-m-line, var(--zd-pop-line)); border-radius:50%; opacity:0.8; }
+html .zd-light-cross { position:absolute; inset:15px; pointer-events:none; }
+html .zd-light-cross::before, html .zd-light-cross::after { content:''; position:absolute; background:var(--zd-m-line, var(--zd-pop-line)); opacity:0.8; }
+html .zd-light-cross::before { left:50%; top:0; bottom:0; width:1px; }
+html .zd-light-cross::after { top:50%; left:0; right:0; height:1px; }
+html .zd-light-puck { position:absolute; width:32px; height:32px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ffffff 0%, #f8fafc 50%, #cbd5e1 100%); border:1px solid rgba(255,255,255,0.7); box-shadow:0 8px 20px rgba(0,0,0,0.35), inset 0 2px 2px rgba(255,255,255,0.8), inset 0 -3px 6px rgba(0,0,0,0.2); pointer-events:none; display:flex; align-items:center; justify-content:center; color:#c58a12; transition:box-shadow 180ms cubic-bezier(0.16,1,0.3,1); }
+html .zd-light-dome.dragging .zd-light-puck { box-shadow:0 0 22px rgba(255,214,120,0.6), 0 10px 24px rgba(0,0,0,0.4), inset 0 2px 2px rgba(255,255,255,0.8), inset 0 -3px 6px rgba(0,0,0,0.2); }
+html .zd-light-dome:focus-visible { outline:2px solid var(--zd-accent); outline-offset:2px; }
+html .zd-light-tones { display:flex; gap:4px; }
+html .zd-light-tones button { flex:1; min-height:44px; padding:4px 2px; border:0; background:transparent; color:inherit; display:flex; align-items:center; justify-content:center; gap:5px; font-size: var(--text-menu-label); border-bottom:2px solid transparent; }
+html .zd-light-tones button > span { width:16px; height:16px; border-radius:50%; border:1px solid var(--zd-pop-line); }
+html .zd-light-tones button[aria-pressed=true] { border-bottom-color:var(--zd-accent); }
+/* Existing detailed tool controls keep their handlers; the enclosing cards become flat groups. */
+html .zd-dialog-flat :is(div,span,p,label,button) { color:var(--zd-text) !important; }
+html .zd-dialog-flat div { background:transparent !important; box-shadow:none !important; border-color:var(--zd-pop-line) !important; }
+html .zd-dialog-flat div[class*='rounded'] { border-width:0 !important; border-radius:0 !important; padding-inline:0; }
+html .zd-dialog-flat details { background:transparent !important; padding:0 !important; border-radius:0 !important; border-width:0; border-top:1px solid var(--zd-pop-line); }
+html .zd-dialog-flat :is(.text-menu-label,.text-menu-tiny) { font-size: var(--text-menu-label) !important; }
+html .zd-dialog-flat .text-xs { font-size: var(--text-menu-body) !important; }
+html .zd-dialog-flat .uppercase { text-transform:none; letter-spacing:0; }
+html .zd-dialog-flat .font-bold { font-weight:600; }
+html .zd-dialog-flat button:not(.zd-switch) { min-width:44px; min-height:44px; background:transparent !important; color:var(--zd-text) !important; border:0 !important; border-radius:8px; box-shadow:none !important; }
+html .zd-dialog-flat button[aria-pressed=true]:not(.zd-switch) { color:var(--zd-accent) !important; box-shadow:inset 0 -2px var(--zd-accent) !important; }
+html .zd-dialog-flat button.zd-dialog-primary { background:var(--zd-accent) !important; color:var(--zd-m-on-accent) !important; }
+html .zd-dialog-flat button.zd-dialog-primary :is(div, span, p, label) { color:inherit !important; }
+html .zd-dialog-flat input[type=range] { accent-color:var(--zd-accent); background:transparent; appearance:auto; }
+html .zd-dialog-flat button.zd-dialog-swatch { background:transparent !important; border-radius:50%; flex:1; min-width:44px; position:relative; }
+html .zd-dialog-swatch::before { content:''; display:block; width:22px; height:22px; background:var(--zd-swatch); border:1px solid var(--zd-pop-line); border-radius:50%; margin:auto; }
+html .zd-dialog-swatches { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; }
+html .zd-reference { width:var(--zd-menu-m); max-height:calc(100dvh - 112px); background:var(--zd-pop) !important; color:var(--zd-text) !important; border:1px solid var(--zd-pop-line) !important; border-radius:16px; box-shadow:0 5px 22px rgb(20 28 40 / 13%) !important; z-index:56; }
+html .zd-reference .drag-handle { min-height:52px; padding:0 8px 0 14px; }
+html .zd-reference .drag-handle span:first-of-type { font-size: var(--text-menu-body); }
+html .zd-reference button { min-width:44px; min-height:44px; font-size: var(--text-menu-body); }
+html .zd-reference button[aria-pressed=true] { color:var(--zd-m-accent) !important; background:transparent !important; }
+html .zd-reference :is(span,p,svg) { color:var(--zd-text) !important; }
+html .zd-reference input[type=range] { min-height:32px; accent-color:var(--zd-m-accent); }
+html .zd-reference-preview { width:100%; height:144px; object-fit:contain; border-radius:8px; }
+html .zd-reference [data-testid='reference-to-sheet'] { background:transparent !important; color:var(--zd-text) !important; border:0; justify-content:flex-start; font-weight:400; }
+html .zd-reference-more { border-top:1px solid var(--zd-pop-line); }
+html .zd-reference-more summary { min-height:44px; display:flex; align-items:center; cursor:pointer; font-size: var(--text-menu-body); }
+html .zd-reference-more summary::after { content:'›'; margin-left:auto; font-size:20px; }
+html .zd-reference-more summary::-webkit-details-marker { display:none; }
+html .zd-reference-more[open] summary::after { transform:rotate(90deg); }
+html .zd-reference-more button { background:transparent !important; color:var(--zd-text) !important; border:0; box-shadow:none; }
+html .zd-reference-delete { width:100%; display:flex; gap:10px; align-items:center; }
+html .zd-reference button:focus-visible, html .zd-reference summary:focus-visible { outline:2px solid var(--zd-m-accent); outline-offset:2px; }
+html .zd-deform-strength { display:grid; grid-template-columns:64px 1fr 36px; align-items:center; gap:10px; min-height:44px; font-size: var(--text-menu-body); }
+html .zd-deform-strength input { min-width:0; width:100%; height:32px; accent-color:var(--zd-m-accent); }
+html .zd-panel .zd-deform-flat .zd-section-title { margin:8px 0 0; }
+html .zd-panel .zd-deform-flat .zd-row { min-height:44px; }
+html .zd-reference > div:nth-child(2) { max-height:calc(100dvh - 180px); }
+html.dark .zd-dialog-choices button[aria-pressed=true], html.dark .zd-dialog-flat button[aria-pressed=true]:not(.zd-switch) { color:var(--zd-selected-text) !important; border-bottom-color:var(--zd-selected-text); }
+@media (hover:hover) { html .zd-dialog-row:hover, html .zd-dialog-icon:hover, html .zd-dialog-secondary:hover { background:var(--zd-pop-line); } }
+
+/* Start-up question: keep going or start new. Solid card on a plain dim layer (no blur). */
+html .zd-startup-scrim { position:fixed; inset:0; z-index:9000; display:flex; align-items:center; justify-content:center; padding:16px; background:rgb(20 27 38 / 45%); }
+html .zd-startup-card { width:min(var(--zd-menu-m),100%); }
+html .zd-startup-copy { margin:4px 0 14px; font-size: var(--text-menu-body); line-height:1.45; }
+html .zd-startup-actions { display:flex; flex-direction:column; gap:8px; }
+html .zd-startup-actions button { min-height:52px; font-size: var(--text-menu-body); }
+html .zd-startup-new { border:1px solid var(--zd-pop-line) !important; }
+html .zd-startup-note { margin:12px 0 0; font-size: var(--text-menu-label); color:var(--zd-text-2); }
+
+html.dark .zd-dialog button:focus-visible, html.dark .zd-dialog input:focus-visible, html.dark .zd-dialog select:focus-visible, html.dark .zd-dialog summary:focus-visible { outline-color: var(--zd-selected-text); }
+html .zd-deform-strength { grid-template-columns: 64px 1fr 56px; }
+html .zd-deform-value { min-height: 44px; padding: 0; border: 0; background: none; color: var(--zd-text-2); font: inherit; font-variant-numeric: tabular-nums; text-align: right; cursor: pointer; }
+html .zd-liquify-flat .zd-note { margin: 0; }
+
+/* Confirm box for actions that lose work (WorkLossDecisionSheet): the same menu frame, centred over a dim backdrop. */
+html .zd-workloss-backdrop { position:fixed; inset:0; z-index:10000; display:flex; align-items:center; justify-content:center; padding:16px; background:rgb(0 0 0 / 55%); }
+html .zd-workloss { width:min(100%, 380px); max-height:calc(100dvh - 32px); box-shadow:0 18px 44px rgb(0 0 0 / 45%); }
+html .zd-workloss-text { margin:14px 2px 2px; font-size:var(--text-menu-body); line-height:1.45; color:var(--zd-text); }
+html .zd-dialog-actions--stack { flex-direction:column; }
+html .zd-dialog-danger { min-height:44px; padding:8px 14px; --zd-danger-ink:color-mix(in srgb, #d92d20 55%, var(--zd-text)); border:1px solid var(--zd-danger-ink); border-radius:9px; flex:1; display:flex; align-items:center; justify-content:center; gap:8px; background:transparent; color:var(--zd-danger-ink); font-weight:600; }
+html .zd-dialog-actions--stack > button { flex:none; }

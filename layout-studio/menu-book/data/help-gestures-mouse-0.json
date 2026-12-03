@@ -1,0 +1,7 @@
+[
+ {"id":"left-drag","words":"Left button drag","hint":"Draw"},
+ {"id":"wheel","words":"Mouse wheel","hint":"Zoom in and out"},
+ {"id":"middle-drag","words":"Middle button drag","hint":"Slide the view sideways and up or down"},
+ {"id":"double-left","words":"Double click (left)","hint":"Snap to the nearest straight-on view"},
+ {"id":"right-turn","words":"Right button drag","hint":"Turn the view around the middle"}
+]

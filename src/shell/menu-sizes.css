@@ -1,0 +1,91 @@
+/*
+ * One size system for every Quiet-layout menu (MENU_SIZING_PLAN.md, 2026-10-18).
+ * Colour reference width: 320; Clay uses the wider editor token. Same close button,
+ * title and row height everywhere. Loaded last by QuietShell, so it wins over the
+ * older per-panel widths. Classic layout is not touched.
+ *
+ * UI Scale: the Quiet top bar, tool groups and strips already ignore the UI-scale
+ * zoom (layout-quiet-look.css). Menus now do the same, so every menu is drawn at
+ * one size instead of some at 105% and some at 100%.
+ */
+:root {
+  --zd-menu-edge: 8px;       /* gap to the screen edge on small screens */
+  --zd-menu-head-h: 52px;    /* header band of edge-to-edge menus */
+  --zd-menu-head-in: 44px;   /* header row inside padded cards (8-10px card padding = same band) */
+  --zd-menu-close: 44px;
+  --zd-menu-row-h: 44px;
+  --zd-menu-radius: var(--zd-m-radius);
+}
+
+/* ── No UI-scale zoom on menus ── */
+:root[data-layout='quiet'] .zd-panel,
+:root[data-layout='quiet'] .paperrocket-studio-sheet,
+:root[data-layout='quiet'] .paperrocket-studio-shelf,
+:root[data-layout='quiet'] .paperrocket-pro-panel,
+:root[data-layout='quiet'] .paperrocket-context-panel,
+:root[data-layout='quiet'] .paperrocket-color-studio-overlay .paperrocket-color-studio { zoom: 1; }
+
+/* The side Colour/Looks panel had its own zoom rule (shell.css), so it still scaled with UI Scale. */
+html:root[data-layout='quiet'] .paperrocket-color-studio-overlay--side .paperrocket-color-studio {
+  zoom: 1;
+  width: min(var(--zd-menu-m), calc(100vw - 24px)) !important;
+  max-width: min(var(--zd-menu-m), calc(100vw - 24px)) !important;
+}
+
+/* Heights that divided by the UI scale for the old zoom. */
+:root[data-layout='quiet'] .zd-panel[data-anchor='left'] {
+  max-height: calc(100dvh - var(--zd-content-top) - var(--zd-dock-space));
+}
+:root[data-layout='quiet'] .zd-panel[data-anchor='right'],
+:root[data-layout='quiet'] .zd-panel[data-anchor='project'] {
+  max-height: calc(100dvh - var(--zd-safe-top) - var(--zd-gap) - var(--zd-header-h) - 10px - var(--zd-dock-space));
+}
+
+/* ── Medium (320): every normal menu and tool panel ── */
+:root[data-layout='quiet'] .zd-panel,
+:root[data-layout='quiet'] .zd-panel[data-anchor],
+:root[data-layout='quiet'] .zd-panel[data-size],
+:root[data-layout='quiet'] .zd-panel[data-sheet-id='layers'],
+:root[data-layout='quiet'] .zd-qguide,
+:root[data-layout='quiet'] .zd-dialog-position,
+:root[data-layout='quiet'] .zd-dialog-position--wide,
+:root[data-layout='quiet'] .zd-views,
+:root[data-layout='quiet'] .zd-guide,
+:root[data-layout='quiet'] .zd-reference,
+:root[data-layout='quiet'] .zd-colour-pop {
+  width: min(var(--zd-menu-m), calc(100vw - 2 * var(--zd-menu-edge))) !important;
+  max-width: calc(100vw - 2 * var(--zd-menu-edge)) !important;
+  box-sizing: border-box;
+}
+
+/* ── Small (240): quick pickers ── */
+:root[data-layout='quiet'] .zd-panel[data-sheet-id='size'],
+:root[data-layout='quiet'] .zd-qopacity-pop {
+  width: min(var(--zd-menu-m), calc(100vw - 2 * var(--zd-menu-edge))) !important;
+}
+
+/* Camera shots is a play bar along the bottom, not a menu: its controls need its own
+   480 width (at 320 the speed buttons run together). It keeps the shared corners and tabs. */
+
+/* ── Large (560): lists with pictures ── */
+:root[data-layout='quiet'] .zd-dialog-position--library {
+  width: min(var(--zd-menu-m), calc(100vw - 2 * var(--zd-menu-edge))) !important;
+}
+
+/* ── Phone: every menu is one full-width sheet (8px from each edge), as before ── */
+
+
+/* The Colour menu is the width reference, including quick pickers and libraries.
+   Clay retains the single larger --zd-menu-editor width. */
+html:root[data-layout='quiet'] body :is(.zd-panel, .zd-dialog, .zd-qguide, .zd-views, .zd-guide, .zd-colour-pop, .zd-qopacity-pop, .zd-reference, .zd-shots, .zd-tt-menu, .zd-pr-menu, .nv-menu, .zd-four-tools-menu, .jn-mode-menu, .jn-settings-menu, .zd-sheet-menu, .zd-keypad, .paperrocket-color-studio, .paperrocket-menu-surface):not(#clay-editor),
+html:root[data-layout='quiet'] body .zd-panel[data-anchor],
+html:root[data-layout='quiet'] body .zd-dialog-position:not(:has(#clay-editor)) {
+  width: min(var(--zd-menu-m), calc(100vw - 2 * var(--zd-menu-edge))) !important;
+  max-width: calc(100vw - 2 * var(--zd-menu-edge)) !important;
+  box-sizing: border-box;
+}
+html:root[data-layout='quiet'] body .zd-dialog-position > .zd-dialog:not(#clay-editor) { width: 100% !important; }
+html:root[data-layout='quiet'] body .zd-dialog-position:has(#clay-editor) {
+  width: min(var(--zd-menu-editor), calc(100vw - 32px)) !important;
+}
+html:root[data-layout='quiet'] body #clay-editor { width: 100% !important; }

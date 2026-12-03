@@ -1,0 +1,1351 @@
+{
+ "schema": 1,
+ "menus": [
+  {
+   "id": "colour",
+   "title": "Colour",
+   "icon": "color",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "brick:colour"
+   ],
+   "items": [
+    {
+     "id": "picked-lines-note",
+     "kind": "note",
+     "words": "Changes {pickedLinesWords}",
+     "when": {
+      "field": "linesPicked",
+      "equals": true
+     }
+    },
+    {
+     "id": "tabs",
+     "kind": "pills",
+     "words": "Colour sections",
+     "ariaLabel": "Colour sections",
+     "labelHidden": true,
+     "valueKey": "colourTab",
+     "value": "colour",
+     "choices": [
+      {
+       "value": "colour",
+       "words": "Colour",
+       "icon": "palette",
+       "go": "colour-more"
+      },
+      {
+       "value": "precise",
+       "words": "Precise",
+       "icon": "sliders",
+       "go": "precise"
+      },
+      {
+       "value": "material",
+       "words": "Material",
+       "icon": "shiny-ball",
+       "go": "material"
+      },
+      {
+       "value": "brushes",
+       "words": "3D",
+       "icon": "cube",
+       "go": "brushes"
+      },
+      {
+       "value": "pattern",
+       "words": "Pattern",
+       "icon": "grid",
+       "go": "pattern",
+       "when": {
+        "field": "livingBrush",
+        "equals": false
+       }
+      }
+     ],
+     "when": {
+      "field": "colourMore",
+      "notEquals": false
+     }
+    }
+   ],
+   "pages": {
+    "colour": {
+     "items": [
+      {
+       "id": "wheel",
+       "kind": "field",
+       "words": "Hue",
+       "ariaLabel": "Hue",
+       "visibleLabel": false,
+       "action": "colour.apply",
+       "valueKey": "color",
+       "value": "#000000",
+       "input": "color",
+       "widget": "ColourPicker"
+      },
+      {
+       "id": "palette-back",
+       "kind": "button",
+       "words": "Previous colours",
+       "ariaLabel": "Previous colours",
+       "icon": "back",
+       "action": "colour.palette.previous",
+       "when": {
+        "field": "colourMore",
+        "notEquals": false
+       }
+      },
+      {
+       "id": "palette-page",
+       "kind": "note",
+       "words": "{palettePage} / {palettePages}",
+       "when": {
+        "field": "colourMore",
+        "notEquals": false
+       }
+      },
+      {
+       "id": "palette-next",
+       "kind": "button",
+       "words": "Next colours",
+       "ariaLabel": "Next colours",
+       "icon": "forward",
+       "action": "colour.palette.next",
+       "when": {
+        "field": "colourMore",
+        "notEquals": false
+       }
+      },
+      {
+       "id": "ready-colours",
+       "kind": "list",
+       "words": "Ready colours",
+       "source": "colour.palettes",
+       "action": "colour.apply",
+       "display": "swatches",
+       "columns": 6,
+       "limit": 12,
+       "offsetKey": "paletteOffset",
+       "dataKey": "readyColours",
+       "when": {
+        "field": "colourMore",
+        "notEquals": false
+       }
+      },
+      {
+       "id": "favourite-toggle",
+       "kind": "button",
+       "words": "Save this colour to favourites",
+       "ariaLabel": "Save this colour to favourites",
+       "icon": "star",
+       "action": "colour.favourite.toggle",
+       "when": {
+        "field": "colourMore",
+        "notEquals": false
+       },
+       "primary": {
+        "field": "colourIsFavourite",
+        "equals": true
+       }
+      },
+      {
+       "id": "last-used",
+       "kind": "list",
+       "words": "Recent colours",
+       "source": "colour.lastUsed",
+       "dataKey": "lastUsed",
+       "action": "colour.apply",
+       "display": "swatches",
+       "columns": 6,
+       "limit": 6,
+       "emptyWords": "No recent colours yet.",
+       "when": {
+        "field": "colourMore",
+        "equals": false
+       }
+      },
+      {
+       "id": "more",
+       "kind": "button",
+       "words": "More",
+       "ariaLabel": "More: ready colours, favourites, material, Precise and Pattern",
+       "icon": "more",
+       "go": "colour-more",
+       "when": {
+        "field": "colourMore",
+        "equals": false
+       }
+      },
+      {
+       "id": "sample-screen",
+       "kind": "button",
+       "words": "Pick a colour from the drawing",
+       "ariaLabel": "Pick a colour from the drawing",
+       "icon": "pipette",
+       "action": "colour.sample.screen",
+       "when": {
+        "field": "sampleAvailable",
+        "equals": true
+       }
+      },
+      {
+       "id": "finish",
+       "kind": "pills",
+       "words": "Paint finish",
+       "action": "colour.finish",
+       "valueKey": "finish",
+       "value": "shadeless",
+       "choices": [
+        {
+         "value": "shadeless",
+         "words": "Flat"
+        },
+        {
+         "value": "shaded",
+         "words": "Shaded"
+        }
+       ],
+       "when": [
+        {
+         "field": "plainPaintAvailable",
+         "equals": true
+        },
+        {
+         "field": "colourMore",
+         "notEquals": false
+        }
+       ]
+      },
+      {
+       "id": "shine",
+       "kind": "slider",
+       "words": "Shine",
+       "action": "colour.shine",
+       "valueKey": "shine",
+       "value": 20,
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "unit": "%",
+       "when": [
+        {
+         "field": "plainShaded",
+         "equals": true
+        },
+        {
+         "field": "colourMore",
+         "notEquals": false
+        }
+       ]
+      },
+      {
+       "id": "metal",
+       "kind": "slider",
+       "words": "Metal",
+       "action": "colour.metal",
+       "valueKey": "metal",
+       "value": 0,
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "unit": "%",
+       "when": [
+        {
+         "field": "plainShaded",
+         "equals": true
+        },
+        {
+         "field": "colourMore",
+         "notEquals": false
+        }
+       ]
+      },
+      {
+       "id": "rocket-material",
+       "kind": "pills",
+       "words": "Material",
+       "action": "colour.rocket_material",
+       "valueKey": "rocketMaterial",
+       "value": "FLAT",
+       "choices": [
+        {
+         "value": "FLAT",
+         "words": "Flat"
+        },
+        {
+         "value": "SHADED",
+         "words": "Shaded"
+        },
+        {
+         "value": "GLOW",
+         "words": "Glow"
+        },
+        {
+         "value": "CUTOUT",
+         "words": "Cutout"
+        }
+       ],
+       "when": [
+        {
+         "field": "rocketBrush",
+         "equals": true
+        },
+        {
+         "field": "colourMore",
+         "notEquals": false
+        }
+       ]
+      },
+      {
+       "id": "rocket-shine",
+       "kind": "slider",
+       "words": "Shine",
+       "action": "colour.shine",
+       "valueKey": "shine",
+       "value": 20,
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "unit": "%",
+       "when": [
+        {
+         "field": "rocketShaded",
+         "equals": true
+        },
+        {
+         "field": "colourMore",
+         "notEquals": false
+        }
+       ]
+      },
+      {
+       "id": "rocket-metal",
+       "kind": "slider",
+       "words": "Metal",
+       "action": "colour.metal",
+       "valueKey": "metal",
+       "value": 0,
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "unit": "%",
+       "when": [
+        {
+         "field": "rocketShaded",
+         "equals": true
+        },
+        {
+         "field": "colourMore",
+         "notEquals": false
+        }
+       ]
+      },
+      {
+       "id": "glow",
+       "kind": "slider",
+       "words": "Glow",
+       "action": "colour.glow",
+       "valueKey": "glow",
+       "value": 70,
+       "min": 0,
+       "max": 100,
+       "step": 5,
+       "unit": "%",
+       "when": [
+        {
+         "field": "rocketGlow",
+         "equals": true
+        },
+        {
+         "field": "colourMore",
+         "notEquals": false
+        }
+       ]
+      },
+      {
+       "id": "glow-quality",
+       "kind": "pills",
+       "words": "Glow quality",
+       "action": "colour.glow.quality",
+       "valueKey": "glowQuality",
+       "value": "low",
+       "choices": [
+        {
+         "value": "low",
+         "words": "Glow Low"
+        },
+        {
+         "value": "high",
+         "words": "Glow High"
+        }
+       ],
+       "when": [
+        {
+         "field": "glowQualityVisible",
+         "equals": true
+        },
+        {
+         "field": "colourMore",
+         "notEquals": false
+        }
+       ]
+      }
+     ]
+    },
+    "precise": {
+     "items": [
+      {
+       "id": "preview",
+       "kind": "field",
+       "words": "Colour preview",
+       "ariaLabel": "Colour preview",
+       "visibleLabel": false,
+       "valueKey": "hex",
+       "value": "#38BDF8",
+       "input": "text",
+       "widget": "colour-preview"
+      },
+      {
+       "id": "hsb-hue",
+       "kind": "slider",
+       "display": "text",
+       "words": "Hue",
+       "action": "colour.hsb.hue",
+       "valueKey": "hue",
+       "value": 210,
+       "min": 0,
+       "max": 359,
+       "step": 1,
+       "unit": "°",
+       "when": {
+        "field": "model",
+        "equals": "hsb"
+       }
+      },
+      {
+       "id": "saturation",
+       "kind": "slider",
+       "display": "text",
+       "words": "Saturation",
+       "action": "colour.hsb.saturation",
+       "valueKey": "saturation",
+       "value": 65,
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "unit": "%",
+       "when": {
+        "field": "model",
+        "equals": "hsb"
+       }
+      },
+      {
+       "id": "brightness",
+       "kind": "slider",
+       "display": "text",
+       "words": "Brightness",
+       "action": "colour.hsb.brightness",
+       "valueKey": "brightness",
+       "value": 55,
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "unit": "%",
+       "when": {
+        "field": "model",
+        "equals": "hsb"
+       }
+      },
+      {
+       "id": "revert",
+       "kind": "button",
+       "words": "Back to the starting colour",
+       "ariaLabel": "Back to the starting colour",
+       "icon": "undo",
+       "action": "colour.revert"
+      },
+      {
+       "id": "hex",
+       "kind": "field",
+       "words": "Hex code",
+       "ariaLabel": "Hex code",
+       "labelHidden": true,
+       "visibleLabel": false,
+       "commit": "blur",
+       "action": "colour.hex",
+       "valueKey": "hex",
+       "value": "#38BDF8",
+       "input": "text"
+      },
+      {
+       "id": "copy-hex",
+       "kind": "button",
+       "words": "Copy hex code",
+       "ariaLabel": "Copy hex code",
+       "icon": "copy",
+       "action": "colour.copy.hex"
+      },
+      {
+       "id": "rocket-material",
+       "kind": "pills",
+       "words": "Material",
+       "action": "colour.rocket_material",
+       "valueKey": "rocketMaterial",
+       "value": "FLAT",
+       "choices": [
+        {
+         "value": "FLAT",
+         "words": "Flat"
+        },
+        {
+         "value": "SHADED",
+         "words": "Shaded"
+        },
+        {
+         "value": "GLOW",
+         "words": "Glow"
+        },
+        {
+         "value": "CUTOUT",
+         "words": "Cutout"
+        }
+       ],
+       "when": {
+        "field": "rocketBrush",
+        "equals": true
+       }
+      }
+     ]
+    },
+    "material": {
+     "items": [
+      {
+       "id": "material-controls",
+       "kind": "row-group",
+       "words": "Material controls",
+       "items": [
+        {
+         "id": "look-kind",
+         "kind": "pills",
+         "words": "Kind",
+         "labelHidden": true,
+         "ariaLabel": "How the material is drawn",
+         "action": "colour.looks.collection",
+         "valueKey": "lookKind",
+         "value": "matcap",
+         "choices": [
+          {
+           "value": "matcap",
+           "words": "Painted"
+          },
+          {
+           "value": "lit",
+           "words": "Lit"
+          }
+         ]
+        },
+        {
+         "id": "apply-target",
+         "kind": "pills",
+         "words": "Use on",
+         "action": "colour.look.target",
+         "valueKey": "target",
+         "value": "brush",
+         "choices": [
+          {
+           "value": "brush",
+           "words": "Lines"
+          },
+          {
+           "value": "model",
+           "words": "Model",
+           "disabledWhen": {
+            "field": "modelTargetAvailable",
+            "equals": false
+           }
+          }
+         ],
+         "labelHidden": true,
+         "ariaLabel": "Use on"
+        }
+       ]
+      },
+      {
+       "id": "painted-group",
+       "kind": "pills",
+       "words": "Material groups",
+       "labelHidden": true,
+       "ariaLabel": "Material groups",
+       "action": "colour.looks.group",
+       "valueKey": "lookGroup",
+       "value": "glass",
+       "choices": [
+        {
+         "value": "glass",
+         "words": "Glass"
+        },
+        {
+         "value": "bright",
+         "words": "Bright"
+        },
+        {
+         "value": "metal",
+         "words": "Metal"
+        },
+        {
+         "value": "matte",
+         "words": "Matte"
+        },
+        {
+         "value": "moving",
+         "words": "Moving"
+        }
+       ],
+       "when": {
+        "field": "lookKind",
+        "equals": "matcap"
+       }
+      },
+      {
+       "id": "lit-group",
+       "kind": "pills",
+       "words": "Material groups",
+       "labelHidden": true,
+       "ariaLabel": "Material groups",
+       "action": "colour.looks.group",
+       "valueKey": "lookGroup",
+       "value": "glass",
+       "choices": [
+        {
+         "value": "glass",
+         "words": "Glass"
+        },
+        {
+         "value": "dichroic",
+         "words": "Dichroic"
+        },
+        {
+         "value": "neon",
+         "words": "Neon"
+        },
+        {
+         "value": "paint",
+         "words": "Paint"
+        },
+        {
+         "value": "twins",
+         "words": "Twins"
+        }
+       ],
+       "when": {
+        "field": "lookKind",
+        "equals": "lit"
+       }
+      },
+      {
+       "id": "looks",
+       "kind": "list",
+       "words": "Materials",
+       "source": "looks.all",
+       "action": "colour.look.apply",
+       "dataKey": "liveLooks",
+       "display": "tiles",
+       "columns": 3,
+       "scroll": true,
+       "labelHidden": true
+      },
+      {
+       "id": "line-shadows",
+       "kind": "switch",
+       "words": "Lines cast and get shadows",
+       "action": "look.line_shadows.toggle",
+       "valueKey": "lineShadows",
+       "value": true,
+       "when": {
+        "field": "lookKind",
+        "equals": "lit"
+       }
+      }
+     ],
+     "note": "Owner 2026-11-20 chose concept C: Painted | Lit on top, Use on, that kind's groups, the grid (one group at a time); Lit adds the line shadows switch. Owner 'need a more open view': Painted | Lit and Lines | Model share one row (no Use on heading) so the grid gets more room."
+    },
+    "brushes": {
+     "items": [
+      {
+       "id": "plant-group",
+       "kind": "pills",
+       "words": "Plant groups",
+       "ariaLabel": "Plant groups",
+       "labelHidden": true,
+       "action": "colour.brush3d.group",
+       "valueKey": "plantGroup",
+       "value": "meadows",
+       "choices": [
+        {
+         "value": "meadows",
+         "words": "Meadows"
+        },
+        {
+         "value": "bunches",
+         "words": "Bunches"
+        },
+        {
+         "value": "single",
+         "words": "Single"
+        },
+        {
+         "value": "extras",
+         "words": "Extras"
+        }
+       ]
+      },
+      {
+       "id": "object-brushes",
+       "kind": "list",
+       "words": "3D brushes",
+       "source": "brushes3d.botanicalAndInsect",
+       "action": "colour.brush3d.apply",
+       "dataKey": "liveBrushes",
+       "display": "tiles",
+       "columns": 2,
+       "groupKey": "plantGroup",
+       "labelHidden": true,
+       "scroll": true
+      },
+      {
+       "id": "flight-speed",
+       "kind": "slider",
+       "words": "Flight speed",
+       "action": "colour.brush3d.flight_speed",
+       "valueKey": "insectSpeed",
+       "value": 1,
+       "min": 0.3,
+       "max": 2.5,
+       "step": 0.05,
+       "unit": "x",
+       "when": {
+        "field": "brushKind",
+        "equals": "insect"
+       }
+      },
+      {
+       "id": "wing-speed",
+       "kind": "slider",
+       "words": "Wing speed",
+       "action": "colour.brush3d.wing_speed",
+       "valueKey": "insectFlutter",
+       "value": 1,
+       "min": 0.2,
+       "max": 2,
+       "step": 0.05,
+       "unit": "x",
+       "when": {
+        "field": "brushKind",
+        "equals": "insect"
+       }
+      },
+      {
+       "id": "fullness",
+       "kind": "slider",
+       "words": "Fullness",
+       "action": "colour.brush3d.fullness",
+       "valueKey": "botanicalDensity",
+       "value": 1,
+       "min": 0.4,
+       "max": 2,
+       "step": 0.05,
+       "when": {
+        "field": "brushKind",
+        "equals": "botanical"
+       }
+      },
+      {
+       "id": "grow-speed",
+       "kind": "slider",
+       "words": "Grow speed",
+       "action": "colour.brush3d.grow_speed",
+       "valueKey": "botanicalGrowth",
+       "value": 0.85,
+       "min": 0.2,
+       "max": 2.5,
+       "step": 0.05,
+       "unit": "x",
+       "when": {
+        "field": "brushKind",
+        "equals": "botanical"
+       }
+      },
+      {
+       "id": "plant-look",
+       "kind": "pills",
+       "words": "Look",
+       "ariaLabel": "Meadow look",
+       "action": "colour.brush3d.look",
+       "valueKey": "plantLook",
+       "value": "real",
+       "choices": [
+        {
+         "value": "real",
+         "words": "Realistic"
+        },
+        {
+         "value": "toon",
+         "words": "Toon"
+        }
+       ],
+       "when": [
+        {
+         "field": "brushKind",
+         "equals": "botanical"
+        },
+        {
+         "field": "plantLookable",
+         "equals": true
+        }
+       ]
+      },
+      {
+       "id": "water-type",
+       "kind": "pills",
+       "words": "Water",
+       "ariaLabel": "Water shape",
+       "action": "colour.brush3d.water",
+       "valueKey": "plantWater",
+       "value": "auto",
+       "choices": [
+        {
+         "value": "auto",
+         "words": "Auto"
+        },
+        {
+         "value": "puddle",
+         "words": "Puddle"
+        },
+        {
+         "value": "pond",
+         "words": "Lake"
+        }
+       ],
+       "when": [
+        {
+         "field": "brushKind",
+         "equals": "botanical"
+        },
+        {
+         "field": "waterPickable",
+         "equals": true
+        }
+       ]
+      },
+      {
+       "id": "bank-type",
+       "kind": "pills",
+       "words": "Fill",
+       "ariaLabel": "Bank fill",
+       "action": "colour.brush3d.bank",
+       "valueKey": "plantBank",
+       "value": "grass",
+       "choices": [
+        {
+         "value": "grass",
+         "words": "Grass"
+        },
+        {
+         "value": "meadow",
+         "words": "Meadow"
+        }
+       ],
+       "when": [
+        {
+         "field": "brushKind",
+         "equals": "botanical"
+        },
+        {
+         "field": "bankPickable",
+         "equals": true
+        }
+       ]
+      },
+      {
+       "id": "wind-light",
+       "kind": "row",
+       "words": "Wind and light",
+       "go": "wind-light"
+      }
+     ]
+    },
+    "wind-light": {
+     "back": "brushes",
+     "items": [
+      {
+       "id": "wind-strength",
+       "kind": "slider",
+       "words": "Strength",
+       "action": "colour.brush3d.wind_strength",
+       "valueKey": "windStrength",
+       "value": 0,
+       "min": 0,
+       "max": 2,
+       "step": 0.05
+      },
+      {
+       "id": "wind-direction",
+       "kind": "slider",
+       "words": "Direction",
+       "action": "colour.brush3d.wind_direction",
+       "valueKey": "windAngle",
+       "value": 0,
+       "min": 0,
+       "max": 359,
+       "step": 1,
+       "unit": "°"
+      },
+      {
+       "id": "sunlight",
+       "kind": "switch",
+       "words": "Plants lit by the sun",
+       "action": "colour.brush3d.sunlight.toggle",
+       "valueKey": "sunlight",
+       "value": true
+      },
+      {
+       "id": "sunlight-note",
+       "kind": "note",
+       "words": "Light and shade follow Studio lights."
+      }
+     ]
+    },
+    "pattern": {
+     "items": [
+      {
+       "id": "pattern",
+       "kind": "tiles",
+       "words": "Pattern",
+       "action": "colour.pattern",
+       "valueKey": "pattern",
+       "value": 0,
+       "columns": 3,
+       "choices": [
+        {
+         "value": 0,
+         "words": "None",
+         "icon": "pattern-none"
+        },
+        {
+         "value": 1,
+         "words": "Dot",
+         "icon": "pattern-dot"
+        },
+        {
+         "value": 2,
+         "words": "Line",
+         "icon": "pattern-line"
+        },
+        {
+         "value": 3,
+         "words": "Cross",
+         "icon": "pattern-cross"
+        },
+        {
+         "value": 4,
+         "words": "Terrazzo",
+         "icon": "pattern-terrazzo"
+        },
+        {
+         "value": 5,
+         "words": "Stippled dot",
+         "icon": "pattern-stipple"
+        }
+       ]
+      },
+      {
+       "id": "density",
+       "kind": "slider",
+       "words": "Intensity",
+       "action": "colour.pattern.intensity",
+       "valueKey": "density",
+       "value": 0.5,
+       "min": 0,
+       "max": 1,
+       "step": 0.01,
+       "when": {
+        "field": "patternActive",
+        "equals": true
+       }
+      },
+      {
+       "id": "angle",
+       "kind": "slider",
+       "words": "Angle",
+       "action": "colour.pattern.angle",
+       "valueKey": "rotation",
+       "value": 45,
+       "min": 0,
+       "max": 180,
+       "step": 1,
+       "unit": "°",
+       "when": {
+        "field": "patternActive",
+        "equals": true
+       }
+      },
+      {
+       "id": "contrast",
+       "kind": "slider",
+       "words": "Contrast",
+       "action": "colour.pattern.contrast",
+       "valueKey": "contrast",
+       "value": 1,
+       "min": -1,
+       "max": 1,
+       "step": 0.01,
+       "when": {
+        "field": "patternActive",
+        "equals": true
+       }
+      }
+     ]
+    }
+   },
+   "states": [
+    {
+     "id": "colour",
+     "row": 12,
+     "page": "colour",
+     "values": {
+      "colourTab": "colour",
+      "color": "#000000",
+      "finish": "shadeless",
+      "brushIsLiving": false,
+      "rocketMaterial": "FLAT",
+      "shine": 20,
+      "metal": 0,
+      "highGlowAvailable": false,
+      "palettePage": "basics",
+      "favourites": [],
+      "lastUsed": [
+       "#000000"
+      ],
+      "rocketBrush": true,
+      "livingBrush": false,
+      "paletteOffset": 0,
+      "palettePages": 2,
+      "paintModeAvailable": true,
+      "plainPaintAvailable": false,
+      "plainShaded": false,
+      "rocketShaded": false,
+      "rocketGlow": false,
+      "glowQualityVisible": false,
+      "colourMore": false,
+      "sampleAvailable": true
+     }
+    },
+    {
+     "id": "colour-more",
+     "row": 12,
+     "page": "colour",
+     "values": {
+      "colourTab": "colour",
+      "color": "#000000",
+      "finish": "shadeless",
+      "brushIsLiving": false,
+      "rocketMaterial": "FLAT",
+      "shine": 20,
+      "metal": 0,
+      "highGlowAvailable": false,
+      "palettePage": "basics",
+      "favourites": [],
+      "lastUsed": [
+       "#000000"
+      ],
+      "rocketBrush": true,
+      "livingBrush": false,
+      "paletteOffset": 0,
+      "palettePages": 2,
+      "paintModeAvailable": true,
+      "plainPaintAvailable": false,
+      "plainShaded": false,
+      "rocketShaded": false,
+      "rocketGlow": false,
+      "glowQualityVisible": false,
+      "colourMore": true,
+      "sampleAvailable": true
+     }
+    },
+    {
+     "id": "colour-glow-quality",
+     "row": 12,
+     "page": "colour",
+     "values": {
+      "colourTab": "colour",
+      "color": "#000000",
+      "brushIsLiving": false,
+      "rocketMaterial": "GLOW",
+      "glow": 0.7,
+      "highGlowAvailable": true,
+      "glowQuality": "low",
+      "palettePage": "basics",
+      "favourites": [],
+      "lastUsed": [
+       "#000000"
+      ],
+      "rocketBrush": true,
+      "livingBrush": false,
+      "paletteOffset": 0,
+      "palettePages": 2,
+      "paintModeAvailable": true,
+      "plainPaintAvailable": false,
+      "plainShaded": false,
+      "rocketShaded": false,
+      "rocketGlow": true,
+      "glowQualityVisible": true,
+      "colourMore": true
+     }
+    },
+    {
+     "id": "colour-precise",
+     "row": 13,
+     "page": "precise",
+     "values": {
+      "colourTab": "precise",
+      "model": "oklch",
+      "lightness": 0,
+      "chroma": 0,
+      "hue": 0,
+      "hex": "#000000",
+      "rocketBrush": true,
+      "livingBrush": false,
+      "paletteOffset": 0,
+      "palettePage": 1,
+      "palettePages": 2,
+      "paintModeAvailable": true,
+      "plainPaintAvailable": false,
+      "plainShaded": false,
+      "rocketShaded": false,
+      "rocketGlow": false,
+      "glowQualityVisible": false
+     }
+    },
+    {
+     "id": "colour-precise-hsb",
+     "row": 13,
+     "page": "precise",
+     "values": {
+      "colourTab": "precise",
+      "model": "hsb",
+      "hue": 0,
+      "saturation": 0,
+      "brightness": 0,
+      "hex": "#000000",
+      "rocketBrush": true,
+      "livingBrush": false,
+      "paletteOffset": 0,
+      "palettePage": 1,
+      "palettePages": 2,
+      "paintModeAvailable": true,
+      "plainPaintAvailable": false,
+      "plainShaded": false,
+      "rocketShaded": false,
+      "rocketGlow": false,
+      "glowQualityVisible": false
+     }
+    },
+    {
+     "id": "colour-material",
+     "row": 14,
+     "page": "material",
+     "values": {
+      "colourTab": "material",
+      "collection": "featured",
+      "shaderFavourites": [],
+      "materialPage": 1,
+      "materialAtStart": true,
+      "materialAtEnd": true,
+      "materialPicked": false,
+      "target": "brush",
+      "rocketBrush": true,
+      "livingBrush": false,
+      "paletteOffset": 0,
+      "palettePage": 1,
+      "palettePages": 2,
+      "paintModeAvailable": true,
+      "plainPaintAvailable": false,
+      "plainShaded": false,
+      "rocketShaded": false,
+      "rocketGlow": false,
+      "glowQualityVisible": false,
+      "lookKind": "matcap",
+      "lookGroup": "glass",
+      "lineShadows": true
+     }
+    },
+    {
+     "id": "colour-material-lit",
+     "row": 14,
+     "page": "material",
+     "values": {
+      "colourTab": "material",
+      "collection": "lit",
+      "shaderFavourites": [],
+      "materialPage": 1,
+      "materialAtStart": true,
+      "materialAtEnd": true,
+      "materialPicked": false,
+      "target": "brush",
+      "rocketBrush": true,
+      "livingBrush": false,
+      "paletteOffset": 0,
+      "palettePage": 1,
+      "palettePages": 2,
+      "paintModeAvailable": true,
+      "plainPaintAvailable": false,
+      "plainShaded": false,
+      "rocketShaded": false,
+      "rocketGlow": false,
+      "glowQualityVisible": false,
+      "lookKind": "lit",
+      "lookGroup": "dichroic",
+      "lineShadows": true
+     }
+    },
+    {
+     "id": "colour-material-model-target",
+     "row": 14,
+     "page": "material",
+     "values": {
+      "colourTab": "material",
+      "collection": "featured",
+      "shaderFavourites": [],
+      "materialPage": 1,
+      "materialAtStart": true,
+      "materialAtEnd": true,
+      "materialPicked": false,
+      "target": "model",
+      "rocketBrush": true,
+      "livingBrush": false,
+      "paletteOffset": 0,
+      "palettePage": 1,
+      "palettePages": 2,
+      "paintModeAvailable": true,
+      "plainPaintAvailable": false,
+      "plainShaded": false,
+      "rocketShaded": false,
+      "rocketGlow": false,
+      "glowQualityVisible": false,
+      "lookKind": "matcap",
+      "lookGroup": "glass",
+      "lineShadows": true
+     }
+    },
+    {
+     "id": "colour-3d-brushes",
+     "row": 15,
+     "page": "brushes",
+     "values": {
+      "colourTab": "brushes",
+      "brushKind": "botanical",
+      "colourSet": "meadowStorybook",
+      "botanicalDensity": 1,
+      "botanicalGrowth": 0.85,
+      "windStrength": 0.45,
+      "windAngle": 19,
+      "sunlight": true,
+      "rocketBrush": true,
+      "livingBrush": false,
+      "paletteOffset": 0,
+      "palettePage": 1,
+      "palettePages": 2,
+      "paintModeAvailable": true,
+      "plainPaintAvailable": false,
+      "plainShaded": false,
+      "rocketShaded": false,
+      "rocketGlow": false,
+      "glowQualityVisible": false,
+      "plantGroup": "meadows",
+      "plantName": "Wildflower Meadow",
+      "insectSpeed": 1,
+      "insectFlutter": 1,
+      "plantLook": "real",
+      "plantLookable": false,
+      "waterPickable": false,
+      "bankPickable": false
+     }
+    },
+    {
+     "id": "colour-3d-wind-light",
+     "row": 15,
+     "page": "wind-light",
+     "values": {
+      "colourTab": "brushes",
+      "windStrength": 0.45,
+      "windAngle": 19,
+      "sunlight": true,
+      "rocketBrush": true,
+      "livingBrush": false,
+      "paletteOffset": 0,
+      "palettePage": 1,
+      "palettePages": 2,
+      "paintModeAvailable": true,
+      "plainPaintAvailable": false,
+      "plainShaded": false,
+      "rocketShaded": false,
+      "rocketGlow": false,
+      "glowQualityVisible": false,
+      "plantGroup": "meadows",
+      "plantName": "Wildflower Meadow"
+     }
+    },
+    {
+     "id": "colour-pattern",
+     "row": 16,
+     "page": "pattern",
+     "values": {
+      "colourTab": "pattern",
+      "pattern": 0,
+      "patternActive": false,
+      "density": 0.5,
+      "rotation": 45,
+      "contrast": 1,
+      "rocketBrush": true,
+      "livingBrush": false,
+      "paletteOffset": 0,
+      "palettePage": 1,
+      "palettePages": 2,
+      "paintModeAvailable": true,
+      "plainPaintAvailable": false,
+      "plainShaded": false,
+      "rocketShaded": false,
+      "rocketGlow": false,
+      "glowQualityVisible": false
+     }
+    },
+    {
+     "id": "colour-plain-brush",
+     "row": 12,
+     "page": "colour",
+     "values": {
+      "color": "#000000",
+      "rocketBrush": true,
+      "livingBrush": false,
+      "finish": "shadeless",
+      "paletteOffset": 0,
+      "palettePage": 1,
+      "palettePages": 2,
+      "favourites": [],
+      "lastUsed": [],
+      "paintModeAvailable": true,
+      "plainPaintAvailable": false,
+      "plainShaded": false,
+      "rocketShaded": false,
+      "rocketGlow": false,
+      "glowQualityVisible": false,
+      "colourMore": true
+     }
+    }
+   ],
+   "pageHeightToken": "colourHeight"
+  }
+ ]
+}

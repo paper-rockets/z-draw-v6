@@ -1,0 +1,932 @@
+{
+ "schema": 1,
+ "menus": [
+  {
+   "id": "replay",
+   "title": "Replay",
+   "icon": "play",
+   "surface": "strip",
+   "width": "normal",
+   "flow": "wrap",
+   "opensFrom": [
+    "camera:replay-open"
+   ],
+   "hides": [],
+   "items": [
+    {
+     "id": "replay-count",
+     "kind": "note",
+     "words": "Lines",
+     "valueKey": "replay.count"
+    },
+    {
+     "id": "replay-play-pause",
+     "kind": "button",
+     "words": "{replay.playLabel}",
+     "action": "replay.toggle",
+     "valueKey": "replay.playLabel",
+     "when": {
+      "field": "replay.active",
+      "equals": true
+     },
+     "icon": "play"
+    },
+    {
+     "id": "replay-again",
+     "kind": "button",
+     "words": "Again",
+     "action": "replay.start",
+     "when": {
+      "field": "replay.status",
+      "equals": "done"
+     },
+     "icon": "redo"
+    },
+    {
+     "id": "replay-speed",
+     "kind": "pills",
+     "words": "Replay speed",
+     "action": "replay.speed",
+     "valueKey": "replay.speed",
+     "value": 1,
+     "choices": [
+      {
+       "value": 1,
+       "words": "1×",
+       "action": "replay.speed"
+      },
+      {
+       "value": 2,
+       "words": "2×",
+       "action": "replay.speed"
+      },
+      {
+       "value": 4,
+       "words": "4×",
+       "action": "replay.speed"
+      }
+     ],
+     "when": {
+      "field": "replay.hasLines",
+      "equals": true
+     }
+    },
+    {
+     "id": "replay-turn-slowly",
+     "kind": "switch",
+     "words": "Turn slowly",
+     "action": "replay.autoTurn",
+     "valueKey": "replay.autoTurn",
+     "value": false,
+     "when": {
+      "field": "replay.hasLines",
+      "equals": true
+     },
+     "icon": "rotate"
+    },
+    {
+     "id": "replay-close",
+     "kind": "button",
+     "words": "Stop replay",
+     "action": "replay.stop",
+     "icon": "close"
+    }
+   ],
+   "states": [
+    {
+     "id": "replay-bar",
+     "row": 31,
+     "placement": "bottom",
+     "anchor": "camera:replay-open",
+     "values": {
+      "replay.status": "playing",
+      "replay.count": "3 of 8 lines",
+      "replay.speed": 1,
+      "replay.autoTurn": false,
+      "replay.active": true,
+      "replay.playLabel": "Pause",
+      "replay.hasLines": true
+     }
+    },
+    {
+     "id": "replay-empty",
+     "row": 31,
+     "placement": "bottom",
+     "anchor": "camera:replay-open",
+     "values": {
+      "replay.status": "empty",
+      "replay.count": "Nothing to replay yet",
+      "replay.speed": 1,
+      "replay.autoTurn": false,
+      "replay.active": false,
+      "replay.playLabel": "Play",
+      "replay.hasLines": false
+     }
+    },
+    {
+     "id": "replay-paused",
+     "row": 31,
+     "placement": "bottom",
+     "anchor": "camera:replay-open",
+     "values": {
+      "replay.status": "paused",
+      "replay.count": "3 of 8 lines",
+      "replay.speed": 2,
+      "replay.autoTurn": true,
+      "replay.active": true,
+      "replay.playLabel": "Play",
+      "replay.hasLines": true
+     }
+    },
+    {
+     "id": "replay-done",
+     "row": 31,
+     "placement": "bottom",
+     "anchor": "camera:replay-open",
+     "values": {
+      "replay.status": "done",
+      "replay.count": "8 of 8 lines",
+      "replay.speed": 1,
+      "replay.autoTurn": false,
+      "replay.active": false,
+      "replay.playLabel": "Play",
+      "replay.hasLines": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "saved-views",
+   "title": "Saved views",
+   "icon": "bookmark",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "camera:saved-views-open"
+   ],
+   "hides": [
+    "selection-actions",
+    "clipboard",
+    "guide-controls",
+    "guide-segments",
+    "gizmo"
+   ],
+   "items": [
+    {
+     "id": "saved-views-list",
+     "kind": "list",
+     "words": "Saved views",
+     "source": "camera.savedViews",
+     "dataKey": "savedViews",
+     "action": "camera.savedView.go",
+     "sample": [
+      {
+       "id": "view-1",
+       "words": "View 1",
+       "hint": "Saved camera position"
+      }
+     ],
+     "emptyWords": "Turn the drawing to a place you like, then save it.",
+     "labelHidden": true
+    },
+    {
+     "id": "save-current-view",
+     "kind": "button",
+     "words": "Save this view",
+     "action": "camera.savedView.save",
+     "primary": true,
+     "icon": "save"
+    },
+    {
+     "id": "delete-saved-view",
+     "kind": "button",
+     "words": "Delete selected view",
+     "action": "camera.savedView.delete",
+     "when": {
+      "field": "savedViews.hasViews",
+      "equals": true
+     },
+     "valueKey": "savedViews.selectedId",
+     "icon": "trash"
+    }
+   ],
+   "states": [
+    {
+     "id": "saved-views-bar",
+     "row": 32,
+     "placement": "bottom",
+     "anchor": "camera:saved-views-open",
+     "values": {
+      "savedViews": [],
+      "savedViews.selected": false,
+      "savedViews.hasViews": false
+     }
+    },
+    {
+     "id": "saved-views-with-view",
+     "row": 32,
+     "placement": "bottom",
+     "anchor": "camera:saved-views-open",
+     "values": {
+      "savedViews": [
+       {
+        "id": "view-1",
+        "name": "View 1",
+        "flat": false
+       }
+      ],
+      "savedViews.selected": true,
+      "savedViews.hasViews": true,
+      "savedViews.selectedId": "view-1"
+     }
+    }
+   ]
+  },
+  {
+   "id": "camera-shots",
+   "title": "Camera shots",
+   "icon": "film",
+   "surface": "strip",
+   "width": "wide",
+   "flow": "wrap",
+   "opensFrom": [
+    "export:camera-shots-open"
+   ],
+   "hides": [],
+   "items": [
+    {
+     "id": "shot-thirds-grid",
+     "kind": "switch",
+     "words": "Thirds grid",
+     "action": "camera.shots.thirds",
+     "valueKey": "shots.thirds",
+     "value": false,
+     "icon": "grid"
+    },
+    {
+     "id": "shot-camera-info",
+     "kind": "switch",
+     "words": "Camera info",
+     "action": "camera.shots.info",
+     "valueKey": "shots.info",
+     "value": false,
+     "icon": "info"
+    },
+    {
+     "id": "shot-camera-readout",
+     "kind": "note",
+     "words": "Camera position and lens",
+     "valueKey": "shots.cameraInfo",
+     "when": {
+      "field": "shots.info",
+      "equals": true
+     }
+    },
+    {
+     "id": "shot-play-pause",
+     "kind": "button",
+     "words": "Play",
+     "action": "camera.shots.togglePlayback",
+     "when": {
+      "field": "shots.canPlay",
+      "equals": true
+     },
+     "valueKey": "shots.playLabel",
+     "icon": "play"
+    },
+    {
+     "id": "shot-speed",
+     "kind": "pills",
+     "words": "Speed",
+     "action": "camera.shots.speed",
+     "valueKey": "shots.speed",
+     "value": 1,
+     "choices": [
+      {
+       "value": 0.5,
+       "words": "0.5×",
+       "action": "camera.shots.speed"
+      },
+      {
+       "value": 1,
+       "words": "1×",
+       "action": "camera.shots.speed"
+      },
+      {
+       "value": 2,
+       "words": "2×",
+       "action": "camera.shots.speed"
+      }
+     ]
+    },
+    {
+     "id": "shot-loop-mode",
+     "kind": "pills",
+     "words": "Repeat",
+     "action": "camera.shots.loopMode",
+     "valueKey": "shots.loopMode",
+     "value": "loop",
+     "choices": [
+      {
+       "value": "loop",
+       "words": "Loop",
+       "action": "camera.shots.loopMode",
+       "icon": "repeat"
+      },
+      {
+       "value": "pingpong",
+       "words": "Back and forth",
+       "action": "camera.shots.loopMode",
+       "icon": "pingpong",
+       "short": "Bounce"
+      },
+      {
+       "value": "oneway",
+       "words": "Play once",
+       "action": "camera.shots.loopMode",
+       "icon": "forward"
+      }
+     ]
+    },
+    {
+     "id": "shot-add",
+     "kind": "button",
+     "words": "Save this view as a shot",
+     "action": "camera.shots.add",
+     "icon": "add"
+    },
+    {
+     "id": "shot-timeline",
+     "kind": "slider",
+     "words": "Playback position",
+     "action": "camera.shots.scrub",
+     "valueKey": "shots.progress",
+     "value": 0,
+     "min": 0,
+     "max": 1,
+     "step": 0.01,
+     "when": {
+      "field": "shots.canPlay",
+      "equals": true
+     },
+     "icon": "time"
+    },
+    {
+     "id": "shot-list",
+     "kind": "list",
+     "words": "Shots in playback order",
+     "source": "camera.shots",
+     "dataKey": "shots",
+     "action": "camera.shots.select",
+     "sample": [
+      {
+       "id": "shot-1",
+       "words": "Shot 1",
+       "hint": "Camera pose and lens saved"
+      },
+      {
+       "id": "shot-2",
+       "words": "Shot 2",
+       "hint": "Camera pose and lens saved"
+      }
+     ],
+     "emptyWords": "Turn the view to a place you like and save a shot."
+    },
+    {
+     "id": "shot-selection-count",
+     "kind": "note",
+     "words": "Picked shots",
+     "valueKey": "shots.selectedCount",
+     "when": {
+      "field": "shots.selecting",
+      "equals": true
+     }
+    },
+    {
+     "id": "shot-replace",
+     "kind": "button",
+     "words": "Use this view",
+     "action": "camera.shots.replaceSelected",
+     "when": {
+      "field": "shots.oneSelected",
+      "equals": true
+     },
+     "icon": "use-view"
+    },
+    {
+     "id": "shot-earlier",
+     "kind": "button",
+     "words": "Move earlier",
+     "action": "camera.shots.moveEarlier",
+     "disabledWhen": {
+      "field": "shots.canMoveEarlier",
+      "equals": false
+     },
+     "when": {
+      "field": "shots.hasSelection",
+      "equals": true
+     },
+     "icon": "back"
+    },
+    {
+     "id": "shot-later",
+     "kind": "button",
+     "words": "Move later",
+     "action": "camera.shots.moveLater",
+     "disabledWhen": {
+      "field": "shots.canMoveLater",
+      "equals": false
+     },
+     "when": {
+      "field": "shots.hasSelection",
+      "equals": true
+     },
+     "icon": "forward"
+    },
+    {
+     "id": "shot-delete",
+     "kind": "button",
+     "words": "Delete selected shots",
+     "action": "camera.shots.deleteSelected",
+     "when": {
+      "field": "shots.hasSelection",
+      "equals": true
+     },
+     "icon": "trash"
+    },
+    {
+     "id": "shot-close",
+     "kind": "button",
+     "words": "Close camera shots",
+     "action": "camera.shots.close",
+     "icon": "close"
+    }
+   ],
+   "states": [
+    {
+     "id": "camera-shots-bar",
+     "row": 33,
+     "placement": "bottom",
+     "anchor": "export:camera-shots-open",
+     "values": {
+      "shots": [],
+      "shots.count": 0,
+      "shots.canPlay": false,
+      "shots.playing": false,
+      "shots.speed": 1,
+      "shots.loopMode": "loop",
+      "shots.progress": 0,
+      "shots.thirds": false,
+      "shots.info": false,
+      "shots.selecting": false,
+      "shots.hasSelection": false,
+      "shots.oneSelected": false,
+      "shots.hasShots": false,
+      "shots.playLabel": "Play",
+      "shots.canMoveEarlier": false,
+      "shots.canMoveLater": false
+     }
+    },
+    {
+     "id": "camera-shots-one",
+     "row": 33,
+     "placement": "bottom",
+     "anchor": "export:camera-shots-open",
+     "values": {
+      "shots": [
+       {
+        "id": "shot-1",
+        "name": "Shot 1",
+        "fov": 50,
+        "flat": false,
+        "words": "1",
+        "ariaLabel": "Shot 1"
+       }
+      ],
+      "shots.count": 1,
+      "shots.canPlay": false,
+      "shots.playing": false,
+      "shots.speed": 1,
+      "shots.loopMode": "loop",
+      "shots.progress": 0,
+      "shots.thirds": false,
+      "shots.info": false,
+      "shots.selecting": false,
+      "shots.selectedCount": 1,
+      "shots.hasSelection": true,
+      "shots.oneSelected": true,
+      "shots.hasShots": true,
+      "shots.playLabel": "Play",
+      "shots.canMoveEarlier": false,
+      "shots.canMoveLater": false
+     }
+    },
+    {
+     "id": "camera-shots-with-shots",
+     "row": 33,
+     "placement": "bottom",
+     "anchor": "export:camera-shots-open",
+     "values": {
+      "shots": [
+       {
+        "id": "shot-1",
+        "name": "Shot 1",
+        "fov": 50,
+        "flat": false,
+        "words": "1",
+        "ariaLabel": "Shot 1"
+       },
+       {
+        "id": "shot-2",
+        "name": "Shot 2",
+        "fov": 50,
+        "flat": false,
+        "words": "2",
+        "ariaLabel": "Shot 2"
+       }
+      ],
+      "shots.count": 2,
+      "shots.canPlay": true,
+      "shots.playing": false,
+      "shots.speed": 1,
+      "shots.loopMode": "loop",
+      "shots.progress": 0,
+      "shots.thirds": false,
+      "shots.info": false,
+      "shots.selecting": false,
+      "shots.selectedCount": 1,
+      "shots.hasSelection": true,
+      "shots.oneSelected": true,
+      "shots.hasShots": true,
+      "shots.playLabel": "Play",
+      "shots.canMoveEarlier": true,
+      "shots.canMoveLater": false
+     }
+    },
+    {
+     "id": "camera-shots-playing",
+     "row": 33,
+     "placement": "bottom",
+     "anchor": "export:camera-shots-open",
+     "values": {
+      "shots": [
+       {
+        "id": "shot-1",
+        "name": "Shot 1",
+        "fov": 50,
+        "flat": false,
+        "words": "1",
+        "ariaLabel": "Shot 1"
+       },
+       {
+        "id": "shot-2",
+        "name": "Shot 2",
+        "fov": 50,
+        "flat": false,
+        "words": "2",
+        "ariaLabel": "Shot 2"
+       }
+      ],
+      "shots.count": 2,
+      "shots.canPlay": true,
+      "shots.playing": true,
+      "shots.speed": 0.5,
+      "shots.loopMode": "loop",
+      "shots.progress": 0.5,
+      "shots.thirds": true,
+      "shots.info": true,
+      "shots.cameraInfo": "Position 0.00, 0.00, 2.50 | Turn 45° | Tilt 45° | Lens 50",
+      "shots.selecting": false,
+      "shots.selectedCount": 1,
+      "shots.hasSelection": true,
+      "shots.oneSelected": true,
+      "shots.hasShots": true,
+      "shots.playLabel": "Pause",
+      "shots.canMoveEarlier": true,
+      "shots.canMoveLater": false
+     }
+    },
+    {
+     "id": "camera-shots-multi-select",
+     "row": 33,
+     "placement": "bottom",
+     "anchor": "export:camera-shots-open",
+     "values": {
+      "shots": [
+       {
+        "id": "shot-1",
+        "name": "Shot 1",
+        "fov": 50,
+        "flat": false,
+        "words": "1",
+        "ariaLabel": "Shot 1"
+       },
+       {
+        "id": "shot-2",
+        "name": "Shot 2",
+        "fov": 50,
+        "flat": false,
+        "words": "2",
+        "ariaLabel": "Shot 2"
+       }
+      ],
+      "shots.count": 2,
+      "shots.canPlay": true,
+      "shots.playing": false,
+      "shots.speed": 1,
+      "shots.loopMode": "pingpong",
+      "shots.progress": 0,
+      "shots.thirds": false,
+      "shots.info": false,
+      "shots.selecting": true,
+      "shots.selectedCount": 2,
+      "shots.hasSelection": true,
+      "shots.oneSelected": false,
+      "shots.hasShots": true,
+      "shots.playLabel": "Play",
+      "shots.canMoveEarlier": false,
+      "shots.canMoveLater": false
+     }
+    },
+    {
+     "id": "camera-shots-done",
+     "row": 33,
+     "placement": "bottom",
+     "anchor": "export:camera-shots-open",
+     "values": {
+      "shots": [
+       {
+        "id": "shot-1",
+        "name": "Shot 1",
+        "fov": 50,
+        "flat": false,
+        "words": "1",
+        "ariaLabel": "Shot 1"
+       },
+       {
+        "id": "shot-2",
+        "name": "Shot 2",
+        "fov": 50,
+        "flat": false,
+        "words": "2",
+        "ariaLabel": "Shot 2"
+       }
+      ],
+      "shots.count": 2,
+      "shots.canPlay": true,
+      "shots.playing": false,
+      "shots.speed": 2,
+      "shots.loopMode": "oneway",
+      "shots.progress": 1,
+      "shots.thirds": false,
+      "shots.info": false,
+      "shots.selecting": false,
+      "shots.selectedCount": 1,
+      "shots.hasSelection": true,
+      "shots.oneSelected": true,
+      "shots.hasShots": true,
+      "shots.playLabel": "Play",
+      "shots.canMoveEarlier": true,
+      "shots.canMoveLater": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "camera",
+   "title": "View",
+   "icon": "cube",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "brick:camera"
+   ],
+   "items": [
+    {
+     "id": "camera-tabs",
+     "kind": "pills",
+     "words": "View sections",
+     "ariaLabel": "View sections",
+     "labelHidden": true,
+     "valueKey": "viewPage",
+     "value": "camera",
+     "choices": [
+      {
+       "value": "camera",
+       "words": "Camera",
+       "go": "camera",
+       "icon": "camera"
+      },
+      {
+       "value": "show",
+       "words": "Show",
+       "go": "show",
+       "icon": "eye"
+      }
+     ]
+    }
+   ],
+   "states": [
+    {
+     "id": "camera-popup",
+     "row": 9,
+     "placement": "brick",
+     "anchor": "camera",
+     "page": "camera",
+     "values": {
+      "camera.view": "isometric",
+      "pinOrbit": false,
+      "showOrbit": false,
+      "camera.flatView": false,
+      "viewPage": "camera"
+     }
+    },
+    {
+     "id": "camera-show",
+     "row": 9,
+     "placement": "brick",
+     "anchor": "camera",
+     "page": "show",
+     "values": {
+      "camera.view": "isometric",
+      "pinOrbit": false,
+      "showOrbit": false,
+      "camera.flatView": false,
+      "viewPage": "show",
+      "view.groundGrid": true,
+      "view.globalAxis": true,
+      "view.dropShadow": true,
+      "navigator.visible": true
+     }
+    }
+   ],
+   "pages": {
+    "camera": {
+     "items": [
+      {
+       "id": "camera-views",
+       "kind": "tiles",
+       "words": "Camera",
+       "action": "camera.snapView",
+       "valueKey": "camera.view",
+       "value": "isometric",
+       "columns": 3,
+       "choices": [
+        {
+         "value": "isometric",
+         "words": "Angled",
+         "action": "camera.snapView",
+         "icon": "cube"
+        },
+        {
+         "value": "sheet",
+         "words": "Sheet",
+         "action": "camera.faceSheet",
+         "icon": "sheet"
+        },
+        {
+         "value": "front",
+         "words": "Front",
+         "action": "camera.snapView",
+         "icon": "view-front"
+        },
+        {
+         "value": "right",
+         "words": "Side",
+         "action": "camera.snapView",
+         "icon": "panel-right"
+        },
+        {
+         "value": "top",
+         "words": "Top",
+         "action": "camera.snapView",
+         "icon": "panel-top"
+        },
+        {
+         "value": "bottom",
+         "words": "Bottom",
+         "action": "camera.snapView",
+         "icon": "panel-bottom"
+        }
+       ],
+       "labelHidden": true
+      },
+      {
+       "id": "view-actions",
+       "kind": "row-group",
+       "words": "Camera actions",
+       "items": [
+        {
+         "id": "frame-selection",
+         "kind": "button",
+         "words": "Frame selection",
+         "action": "cameraToSelection",
+         "icon": "target",
+         "short": "Frame"
+        },
+        {
+         "id": "reset-view",
+         "kind": "button",
+         "words": "Reset view",
+         "action": "camera.reset",
+         "icon": "undo",
+         "short": "Reset"
+        }
+       ]
+      },
+      {
+       "id": "flat-view",
+       "kind": "switch",
+       "words": "Flat view",
+       "action": "camera.toggleProjection",
+       "valueKey": "camera.flatView",
+       "value": false,
+       "icon": "view-flat"
+      },
+      {
+       "id": "saved-views-open",
+       "kind": "row",
+       "words": "Saved views",
+       "go": "saved-views",
+       "icon": "bookmark",
+       "short": "Views"
+      },
+      {
+       "id": "replay-open",
+       "kind": "row",
+       "words": "Replay drawing",
+       "go": "replay",
+       "icon": "play",
+       "short": "Replay"
+      }
+     ]
+    },
+    "show": {
+     "items": [
+      {
+       "id": "ground-grid",
+       "kind": "switch",
+       "words": "Ground grid",
+       "action": "view.groundGrid",
+       "valueKey": "view.groundGrid",
+       "value": true,
+       "icon": "grid"
+      },
+      {
+       "id": "global-axis",
+       "kind": "switch",
+       "words": "Global axis",
+       "action": "view.globalAxis",
+       "valueKey": "view.globalAxis",
+       "value": true,
+       "icon": "axis"
+      },
+      {
+       "id": "drop-shadow",
+       "kind": "switch",
+       "words": "Shadow below",
+       "action": "view.dropShadow",
+       "valueKey": "view.dropShadow",
+       "value": true,
+       "icon": "shadow-soft"
+      },
+      {
+       "id": "navigator-visible",
+       "kind": "switch",
+       "words": "3D navigator",
+       "action": "view.navigator.visible",
+       "valueKey": "navigator.visible",
+       "value": true,
+       "icon": "compass"
+      },
+      {
+       "id": "pin-orbit",
+       "kind": "switch",
+       "words": "Pin orbit point",
+       "action": "camera.pin_orbit.toggle",
+       "valueKey": "pinOrbit",
+       "value": false,
+       "icon": "pin"
+      },
+      {
+       "id": "show-orbit",
+       "kind": "switch",
+       "words": "Show orbit point",
+       "action": "camera.show_orbit.toggle",
+       "valueKey": "showOrbit",
+       "value": false,
+       "icon": "orbit"
+      },
+      {
+       "id": "hide-controls",
+       "kind": "button",
+       "words": "Hide controls",
+       "action": "view.hideControls",
+       "icon": "eye-off"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

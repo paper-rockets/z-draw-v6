@@ -1,0 +1,783 @@
+@import "tailwindcss" source(none);
+@source "./";
+@source "../index.html";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * The only four text sizes used in menus. Use the classes text-menu-title /
+ * -body / -label / -tiny (or var(--text-menu-*) in CSS). Do not add one-off
+ * sizes: changing a token here updates every menu.
+ */
+@theme static {
+  --text-menu-title: 17px;
+  --text-menu-body: 15px;
+  --text-menu-label: 13px;
+  --text-menu-tiny: 11px;
+}
+
+:root {
+  /*
+   * The only two menu widths in the Studio. Components opt into one with
+   * data-menu-width="compact" or "wide". Do not add one-off widths: changing
+   * either token updates every menu in that family.
+   */
+  --studio-menu-compact: 240px;
+  --studio-menu-wide: 336px;
+  --studio-menu-gutter: 12px;
+}
+
+[data-menu-width='compact'] { --studio-menu-width: var(--studio-menu-compact); }
+[data-menu-width='wide'] { --studio-menu-width: var(--studio-menu-wide); }
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: auto;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* App size on a PC zooms the page (index.html); inside it, 100dvh would be the window height zoomed again. */
+html[style*='zoom'] body,
+html[style*='zoom'] #root {
+  height: 100%;
+}
+
+/* Ensure canvas takes up full available touch area cleanly */
+canvas {
+  touch-action: none;
+}
+
+/* One tactile interaction language across the Studio and every nested menu. */
+.paperrocket-ui {
+  font-family: var(--zd-font-ui, Inter, ui-sans-serif, system-ui, sans-serif);
+}
+
+.paperrocket-ui button {
+  min-height: 44px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.paperrocket-ui button:has(> svg:only-child),
+.paperrocket-ui button[aria-label]:not(:has(span)) {
+  min-width: 44px;
+}
+
+/* Top strip buttons maintain at least 44x44 CSS px touch target across all viewports */
+.studio-top-strip button {
+  /* The strip is zoomed by the UI scale, so divide it back out: 44 real pixels at 70%. */
+  min-width: calc(44px / var(--remix-ui-scale, 1)) !important;
+  min-height: calc(44px / var(--remix-ui-scale, 1)) !important;
+}
+
+/* Panel close buttons: out-specify the generic aria-label rule above so the
+   scale-aware target size actually applies. */
+.paperrocket-ui .zd-panel button.zd-panel-close {
+  min-width: calc(44px / var(--remix-ui-scale, 1));
+  min-height: calc(44px / var(--remix-ui-scale, 1));
+}
+
+.paperrocket-ui button:focus-visible,
+.paperrocket-ui input:focus-visible,
+.paperrocket-ui select:focus-visible,
+.paperrocket-ui [tabindex]:focus-visible {
+  outline: 2px solid rgb(56 189 248 / 0.7);
+  outline-offset: 2px;
+}
+
+.paperrocket-ui * {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(161 161 170 / 0.45) transparent;
+}
+
+.paperrocket-ui *::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.paperrocket-ui *::-webkit-scrollbar-thumb {
+  background: rgb(161 161 170 / 0.4);
+  border-radius: 999px;
+}
+
+.paperrocket-ui *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.paperrocket-ui [class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.paperrocket-library-tray {
+  height: 48vh;
+  height: 48dvh;
+}
+
+.paperrocket-library-tray {
+    left: 50% !important;
+    right: auto !important;
+    bottom: max(20px, calc(16px + env(safe-area-inset-bottom))) !important;
+    transform: translateX(-50%) !important;
+    width: min(calc(100vw - 32px), 440px) !important;
+    height: 56vh !important;
+    height: 56dvh !important;
+    max-height: 620px;
+  }
+
+.paperrocket-library-tray > :first-child p {
+    display: none;
+  }
+
+.paperrocket-model-grid {
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.paperrocket-model-item {
+  display: flex !important;
+  align-items: center;
+  min-height: 76px;
+  padding: 8px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.paperrocket-model-item > :last-child {
+  margin: 0 !important;
+  padding: 0 4px 0 2px !important;
+  border: 0 !important;
+}
+
+.paperrocket-model-item h3 {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  word-break: normal;
+}
+
+.paperrocket-model-upload {
+  min-height: 48px;
+  padding: 8px !important;
+  display: grid !important;
+  grid-template-columns: auto 1fr auto;
+  text-align: left !important;
+  border-width: 1px !important;
+}
+
+.paperrocket-model-upload > div > p:last-child {
+  display: none;
+}
+
+.paperrocket-layer-item {
+  padding: 9px 2px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.paperrocket-transform-navigator {
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+.paperrocket-transform-navigator #transform-navigator-header {
+  border-color: transparent !important;
+}
+
+.paperrocket-transform-navigator #transform-navigator-body {
+  overflow: visible !important;
+}
+
+.paperrocket-transform-navigator #transform-navigator-minimize-btn,
+.paperrocket-transform-navigator #transform-navigator-settings-btn {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.paperrocket-toggle,
+.pr-surface .paperrocket-toggle,
+html.light .pr-surface .paperrocket-toggle,
+html:not(.light) .pr-surface .paperrocket-toggle {
+  min-width: 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.paperrocket-toggle::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 10px;
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgb(82 82 91);
+}
+
+.paperrocket-toggle[data-state="on"]::before {
+  background: rgb(56 189 248);
+}
+
+.paperrocket-toggle > span {
+  position: absolute;
+  top: 13px !important;
+  z-index: 1;
+  width: 18px !important;
+  height: 18px !important;
+  background-color: #ffffff !important;
+}
+
+.paperrocket-toggle[data-state="on"] > span {
+  left: 21px !important;
+}
+
+.paperrocket-toggle[data-state="off"] > span {
+  left: 5px !important;
+}
+
+.paperrocket-studio-sheet {
+    left: auto !important;
+    right: 20px !important;
+    bottom: 20px !important;
+    width: min(var(--studio-menu-width, var(--studio-menu-wide)), calc(100vw - 40px)) !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 40px) !important;
+    border: 1px solid rgb(255 255 255 / 0.1) !important;
+    border-radius: 16px !important;
+  }
+
+.paperrocket-studio-sheet[data-sheet-id="settings"] {
+    width: min(var(--studio-menu-width, var(--studio-menu-wide)), calc(100vw - 40px)) !important;
+  }
+
+.paperrocket-modal-overlay {
+  background: rgb(0 0 0 / 0.6) !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.paperrocket-modal-overlay[data-pinned='true'] {
+  background: transparent !important;
+}
+
+@media (max-height: 600px) {
+  .paperrocket-modal-overlay {
+    align-items: flex-start !important;
+    padding-top: max(8px, env(safe-area-inset-top)) !important;
+    padding-bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    padding-left: max(8px, env(safe-area-inset-left)) !important;
+    padding-right: max(8px, env(safe-area-inset-right)) !important;
+  }
+}
+
+.paperrocket-color-studio-overlay--side {
+  background: transparent !important;
+  padding-left: max(72px, calc(env(safe-area-inset-left) + 72px)) !important;
+  padding-right: 16px !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+}
+
+/*
+ * Pro is a tool belt over the canvas, not a dashboard.  The source panels keep
+ * their semantic groups and every advanced control, while this layer removes
+ * the nested-card treatment and leaves a quiet, floating studio palette.
+ */
+.paperrocket-pro-panel {
+  border-radius: 18px !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.paperrocket-pro-panel[data-theme="light"] {
+  box-shadow: 0 20px 55px rgb(var(--pr-menu-shadow-rgb) / var(--pr-menu-shadow-opacity)) !important;
+}
+
+.paperrocket-pro-panel > :first-child {
+  min-height: 34px !important;
+  padding: 4px 10px !important;
+  background: transparent !important;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08) !important;
+}
+
+.paperrocket-pro-panel > :first-child h2 {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.72));
+}
+
+.paperrocket-pro-content {
+  padding: 10px !important;
+}
+
+.paperrocket-pro-content button:not(.paperrocket-color-swatch) {
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+/* Dark theme button accents */
+.paperrocket-pro-panel:not([data-theme="light"]) .paperrocket-pro-content button[class~="bg-black/30"],
+.paperrocket-pro-panel:not([data-theme="light"]) .paperrocket-pro-content button[class~="bg-neutral-900"] {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+.paperrocket-pro-panel:not([data-theme="light"]) .paperrocket-pro-content button[class~="bg-white"] {
+  color: rgb(224 247 255) !important;
+  background: rgb(56 189 248 / 0.12) !important;
+  border-color: rgb(56 189 248 / 0.72) !important;
+}
+
+/* Light theme button accents */
+.paperrocket-pro-panel[data-theme="light"] .paperrocket-pro-content button[class~="bg-white"] {
+  color: rgb(55 65 81) !important;
+  background: transparent !important;
+  border-color: rgb(17 24 39 / 0.15) !important;
+}
+
+.paperrocket-pro-panel[data-theme="light"] .paperrocket-pro-content button[class~="bg-neutral-900"] {
+  color: #ffffff !important;
+  background: #171717 !important;
+  border-color: #171717 !important;
+  font-weight: 700 !important;
+}
+
+.paperrocket-pro-panel[data-theme="light"] input[type="range"] {
+  accent-color: #171717;
+}
+
+.paperrocket-pro-content input[type="range"] {
+  accent-color: rgb(56 189 248);
+}
+
+.paperrocket-pro-panel[data-theme="light"] > :first-child {
+  border-bottom: 1px solid rgb(17 24 39 / 0.08) !important;
+}
+
+.paperrocket-pro-panel[data-theme="light"] .paperrocket-pro-content > div > div {
+  border-color: rgb(17 24 39 / 0.14) !important;
+}
+
+.paperrocket-pro-panel[data-theme="light"] > :first-child h2,
+.paperrocket-pro-panel[data-theme="light"] .paperrocket-pro-content {
+  filter: drop-shadow(0 1px 1px rgb(255 255 255 / 0.8));
+}
+
+.paperrocket-studio-sheet,
+.paperrocket-studio-sheet[data-theme="light"],
+html.light .paperrocket-studio-sheet {
+  background: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.paperrocket-studio-sheet[data-theme="dark"],
+html.dark .paperrocket-studio-sheet {
+  background: #18191d !important;
+  opacity: 1 !important;
+}
+
+/*
+ * Low-Power UI Rendering Mode
+ *
+ * Applied to <html> by the device profile on entry-tier tablets and phones.
+ *
+ * Every element, icon and control stays exactly where it is - this only turns off
+ * two compositor effects that are disproportionately expensive on a Mali/Adreno
+ * entry-tier GPU while a live WebGL canvas sits underneath:
+ *
+ *   1. backdrop-filter, used by ~79 panels here. Each one makes the compositor
+ *      snapshot and blur the pixels behind it every frame. Panels keep their
+ *      translucent look, they just no longer blur what is behind them.
+ *   2. Infinite decorative keyframe animations (pulse / ping / spin), which keep
+ *      the compositor awake and defeat the engine's idle frame pacing.
+ */
+html.low-power-ui *,
+html.low-power-ui *::before,
+html.low-power-ui *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.low-power-ui .animate-pulse,
+html.low-power-ui .animate-ping,
+html.low-power-ui .animate-spin {
+  animation: none !important;
+}
+
+/* Respect the OS-level reduced-motion setting on every device. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+*::before,
+*::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =============================================================
+   UNIFIED FLOATING SURFACE — one look for every menu, sheet,
+   panel and pop-up. A surface opts in by adding the
+   class `pr-surface` to its outermost card element. ALL visual
+   work happens here; components only add that one class.
+   ============================================================= */
+
+/* MASTER MENU CONTROLS
+   Change these values once to restyle every menu shell in the app.
+   RGB values use three numbers so color and opacity remain independent. */
+:root {
+  --pr-menu-rgb: 20 22 26;
+  --pr-menu-opacity: .96;
+  --pr-menu-border-rgb: 255 255 255;
+  --pr-menu-border-opacity: .14;
+  --pr-menu-shadow-rgb: 0 0 0;
+  --pr-menu-shadow-opacity: .48;
+}
+
+html.light,
+.pr-surface[data-theme="light"],
+.paperrocket-pro-panel[data-theme="light"],
+.paperrocket-color-studio[data-theme="light"] {
+  --pr-menu-rgb: 247 244 238;
+  --pr-menu-opacity: .97;
+  --pr-menu-border-rgb: 17 24 39;
+  --pr-menu-border-opacity: .16;
+  --pr-menu-shadow-rgb: 35 28 20;
+  --pr-menu-shadow-opacity: .18;
+}
+
+/* 1 · A menu is a compact studio instrument: clearly separated from the
+      artwork, but still quiet. The shell is opaque enough to read without
+      using backdrop blur over the live canvas. */
+.pr-surface:not(.paperrocket-toolbar-surface),
+.paperrocket-pro-panel,
+.paperrocket-color-studio {
+  background:rgb(var(--pr-menu-rgb) / var(--pr-menu-opacity)) !important;
+  border-color:rgb(var(--pr-menu-border-rgb) / var(--pr-menu-border-opacity)) !important;
+  box-shadow:0 24px 70px rgb(var(--pr-menu-shadow-rgb) / var(--pr-menu-shadow-opacity)), 0 1px 0 rgb(255 255 255 / .035) inset !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+
+html.light .pr-surface,
+.pr-surface[data-theme="light"]{
+  box-shadow:0 20px 55px rgb(var(--pr-menu-shadow-rgb) / var(--pr-menu-shadow-opacity)), 0 1px 0 rgb(255 255 255 / .7) inset !important;
+}
+
+/* Persistent floating instruments stay boxless. Only the menu they open
+   receives the shared menu surface. */
+.pr-surface.paperrocket-toolbar-surface,
+html.light .pr-surface.paperrocket-toolbar-surface {
+  background:transparent !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+}
+
+/* 2 · Inner cards and sections keep subtle backgrounds for hierarchy */
+.studio-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(161 161 170 / 0.45) transparent;
+  scrollbar-gutter: stable;
+}
+
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 4px 0;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgb(161 161 170 / 0.35);
+  border-radius: 9999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(161 161 170 / 0.6);
+}
+
+html.light .studio-scroll {
+  scrollbar-color: rgb(100 116 139 / 0.4) transparent;
+}
+
+html.light .studio-scroll::-webkit-scrollbar-thumb {
+  background: rgb(100 116 139 / 0.35);
+}
+
+html.light .studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(100 116 139 / 0.6);
+}
+
+/* soften inner divider borders into hairlines instead of hard edges */
+.pr-surface :is(div, section, aside, header, footer, nav)[class*="border"]{
+  border-color:rgb(255 255 255 / .12) !important;
+}
+html.light .pr-surface :is(div, section, aside, header, footer, nav)[class*="border"],
+.pr-surface[data-theme="light"] :is(div, section, aside, header, footer, nav)[class*="border"]{
+  border-color:rgb(17 24 39 / .14) !important;
+}
+
+/* 3 · Keep text readable over the live 3D canvas (dark is the default). */
+.pr-surface :is(h1, h2, h3, h4, h5, p, span, label, a, li, dt, dd, button){
+  text-shadow:0 1px 2px rgb(0 0 0 / .60);
+}
+html.light .pr-surface :is(h1, h2, h3, h4, h5, p, span, label, a, li, dt, dd, button),
+.pr-surface[data-theme="light"] :is(h1, h2, h3, h4, h5, p, span, label, a, li, dt, dd, button){
+  text-shadow:0 1px 1px rgb(255 255 255 / .85);
+}
+
+/* 4 · Buttons: quiet ghost by default, accent tint when active.
+       This mirrors the exact convention the whole app already uses. */
+.pr-surface button:not(.paperrocket-toggle):not(.paperrocket-color-swatch){ border-radius:9px !important; box-shadow:none !important; }
+
+/* dark theme — inactive buttons */
+html:not(.light) .pr-surface button:not(.paperrocket-toggle):is([class*="bg-black/"], [class*="bg-neutral-"], [class*="bg-zinc-"], [class*="bg-stone-"], [class*="bg-gray-"]):not([class~="bg-white"]):not([class*="bg-sky-"]):not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-red-"]){
+  background:transparent !important;
+  border-color:rgb(255 255 255 / .14) !important;
+}
+/* dark theme — active button */
+html:not(.light) .pr-surface button:not(.paperrocket-toggle)[class~="bg-white"]{
+  color:rgb(224 247 255) !important;
+  background:rgb(56 189 248 / .14) !important;
+  border-color:rgb(56 189 248 / .72) !important;
+}
+/* light theme — inactive buttons */
+html.light .pr-surface button:not(.paperrocket-toggle):is([class*="bg-white"], [class*="bg-neutral-"], [class*="bg-zinc-"], [class*="bg-stone-"], [class*="bg-gray-"]):not([class~="bg-neutral-900"]):not([class*="bg-sky-"]):not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-red-"]){
+  color:rgb(55 65 81) !important;
+  background:transparent !important;
+  border-color:rgb(17 24 39 / .15) !important;
+}
+/* light theme — active button */
+html.light .pr-surface button:not(.paperrocket-toggle)[class~="bg-neutral-900"]{
+  color: #ffffff !important;
+  background: #171717 !important;
+  border-color: #171717 !important;
+  font-weight: 700 !important;
+}
+html.light .pr-surface input[type="range"]{
+  accent-color: #171717 !important;
+}
+
+/* 5 · Text inputs inside floating surfaces float too. */
+.pr-surface input[type="text"],
+.pr-surface input:not([type]){
+  background:transparent !important;
+  border-color:rgb(255 255 255 / .18) !important;
+  box-shadow:none !important;
+}
+html.light .pr-surface input[type="text"],
+html.light .pr-surface input:not([type]){
+  color:rgb(17 24 39) !important;
+  background:transparent !important;
+  border-color:rgb(17 24 39 / .18) !important;
+  box-shadow:none !important;
+}
+
+/* 6 · Sliders keep the studio accent. */
+.pr-surface input[type="range"]{ accent-color:rgb(56 189 248); }
+
+/* =============================================================
+   MINIMAL MENU SYSTEM
+   Menus use the same visual restraint as the canvas chrome: one
+   quiet plane, hairline groups and cyan only for active state.
+   ============================================================= */
+.paperrocket-studio-sheet,
+.paperrocket-pro-panel,
+.paperrocket-context-panel,
+.paperrocket-color-studio {
+  border-radius: 16px !important;
+}
+
+.paperrocket-studio-sheet {
+  overflow: hidden;
+}
+
+.paperrocket-sheet-header {
+  min-height: 48px !important;
+  padding: 0 14px !important;
+  border-bottom: 1px solid rgb(255 255 255 / .10);
+}
+
+html.light .paperrocket-sheet-header,
+.paperrocket-studio-sheet[data-theme="light"] .paperrocket-sheet-header {
+  border-bottom-color: rgb(17 24 39 / .10);
+}
+
+.paperrocket-sheet-header h2 {
+  font-size: var(--text-menu-title) !important;
+  font-weight: 700 !important;
+}
+
+/* 44px is the smallest reliable finger target; the negative margin keeps the
+   header at its slim 48px height. */
+.paperrocket-sheet-header button {
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin-block: -4px;
+  margin-right: -6px;
+}
+
+.paperrocket-sheet-body {
+  padding: 0 14px 10px !important;
+}
+
+/* Preferences is intentionally narrower and denser than content browsers. */
+.paperrocket-studio-sheet[data-sheet-id="settings"] .paperrocket-sheet-body {
+  padding-inline: 14px !important;
+}
+
+/* The color studio is a compact horizontal tool palette on tablets/desktop. */
+.paperrocket-color-studio {
+  background: rgb(var(--pr-menu-rgb) / .98) !important;
+  border-color: rgb(var(--pr-menu-border-rgb) / var(--pr-menu-border-opacity)) !important;
+  box-shadow: 0 22px 64px rgb(var(--pr-menu-shadow-rgb) / var(--pr-menu-shadow-opacity)) !important;
+}
+
+.paperrocket-color-studio > header {
+  min-height: 52px !important;
+}
+
+.paperrocket-color-studio > nav button {
+  border-radius: 8px !important;
+}
+
+/* Every floating dialog must remain recoverable on a compressed viewport. */
+
+.paperrocket-sheet-grab {
+    display: none !important;
+  }
+
+@media (max-height: 540px) {
+  .paperrocket-studio-sheet,
+.paperrocket-color-studio {
+    top: 8px !important;
+    bottom: 8px !important;
+    max-height: none !important;
+  }
+}
+
+/* Dynamic UI Scale Control */
+.paperrocket-menu-surface {
+  border-radius: 16px;
+  font-family: inherit;
+}
+
+.paperrocket-ui .paperrocket-menu-segments button {
+  min-width: 0;
+  min-height: 28px;
+  transition-property: color, background-color, border-color, transform;
+}
+
+.paperrocket-gizmo-version > div { display: flex; width: 100%; }
+.paperrocket-gizmo-version button { flex: 1; justify-content: center; padding-inline: 6px; }
+
+:root {
+  --remix-ui-scale: 1;
+}
+
+.zd-header,
+.zd-rail,
+.zd-dock,
+.zd-plane,
+.zd-panel,
+.paperrocket-studio-mode-group,
+.paperrocket-studio-quick-group,
+.paperrocket-studio-shelf,
+.paperrocket-pro-panel,
+.paperrocket-context-panel,
+.paperrocket-library-tray,
+.jn-wrap,
+.nv-dock,
+.camera-recovery-pill,
+.gizmo-recovery-pill,
+.paperrocket-color-studio-overlay .paperrocket-color-studio,
+.paperrocket-quick-menu {
+  zoom: var(--remix-ui-scale, 1);
+}
+
+.paperrocket-studio-sheet {
+  zoom: var(--remix-ui-scale, 1);
+}
+
+.paperrocket-studio-sheet {
+    max-height: calc(min(82dvh, 100dvh - 72px) / var(--remix-ui-scale, 1)) !important;
+    right: calc(20px / var(--remix-ui-scale, 1)) !important;
+    bottom: calc(20px / var(--remix-ui-scale, 1)) !important;
+  }
+
+.paperrocket-sheet-body {
+    max-height: calc((min(82dvh, 100dvh - 72px) - 60px) / var(--remix-ui-scale, 1)) !important;
+  }
+
+
+@media (max-height: 520px) {
+  #studio-top-more-menu {
+    top: 8px !important;
+    bottom: 8px !important;
+    max-height: calc(100dvh - 16px) !important;
+  }
+  .paperrocket-studio-sheet {
+    max-height: calc(100dvh - 12px) !important;
+    bottom: 6px !important;
+  }
+  .paperrocket-sheet-body {
+    max-height: calc(100dvh - 64px) !important;
+  }
+  .paperrocket-color-studio-overlay--side {
+    align-items: flex-start !important;
+    padding-top: max(8px, env(safe-area-inset-top)) !important;
+    padding-bottom: max(8px, env(safe-area-inset-bottom)) !important;
+  }
+  .paperrocket-color-studio-overlay--side .paperrocket-color-studio {
+    max-height: calc(100dvh - 16px) !important;
+  }
+}
+.paperrocket-color-swatch {
+  border-radius: 9999px !important;
+}
+
+/* A menu remains a floating tool even on a phone. The bottom dock needs
+   breathing room, and a panel should never turn into an edge-to-edge wall. */
+.paperrocket-studio-sheet[data-sheet-id='select'],
+.paperrocket-studio-sheet[data-sheet-id='layers'] {
+  position: fixed !important;
+  left: max(72px, calc(env(safe-area-inset-left) + 72px)) !important;
+  right: auto !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  width: min(calc(100vw - 84px), var(--studio-menu-wide, 320px)) !important;
+  max-width: var(--studio-menu-wide, 320px) !important;
+  border-radius: 18px !important;
+  border: 1px solid rgb(var(--pr-menu-border-rgb) / var(--pr-menu-border-opacity)) !important;
+  max-height: min(78dvh, calc(100dvh - 56px)) !important;
+}

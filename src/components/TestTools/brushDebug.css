@@ -1,0 +1,25 @@
+/* Brush debug page: a solid panel at the top left; the test lines are drawn in the scene behind it. */
+.zd-bd {
+  position: fixed; left: 8px; top: 8px; z-index: 70; width: min(300px, calc(100vw - 16px)); max-height: calc(100vh - 16px);
+  display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: var(--zd-m-radius, 12px);
+  background: var(--zd-m-surface, #1d1f24); color: var(--zd-m-ink, #f2f2f2); border: 1px solid var(--zd-m-line, #3a3d44);
+  box-shadow: var(--zd-m-shadow, 0 4px 16px rgba(0, 0, 0, 0.35));
+}
+.zd-bd-head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; font-size: 14px; }
+.zd-bd-list { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+.zd-bd button {
+  min-height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: inherit; font-size: 13px; text-align: left; cursor: pointer;
+}
+.zd-bd button:hover:not(:disabled) { background: var(--zd-m-surface-2, #2a2d33); }
+.zd-bd button:disabled { opacity: 0.5; cursor: default; }
+.zd-bd-head button { min-height: 32px; }
+.zd-bd-status { margin: 0; padding: 4px; font-size: 12px; line-height: 1.4; color: var(--zd-m-muted, #a0a4ab); }
+
+/* Labels that follow the lines while the view turns. */
+.zd-bd-labels { position: fixed; inset: 0; z-index: 65; pointer-events: none; }
+.zd-bd-label {
+  position: absolute; left: 0; top: 0; padding: 1px 5px; border-radius: 4px; white-space: nowrap; font-size: 11px; line-height: 1.4;
+  background: #111317; color: #f2f2f2;
+}
+.zd-bd-row { translate: -100% -50%; }
+.zd-bd-col { translate: 0 -100%; }

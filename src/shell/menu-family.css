@@ -1,0 +1,213 @@
+/* Canonical menu contract: measured Colour menu, 19 October 2026.
+   Values live in menu-tokens.css. This file owns shared presentation; feature
+   styles own specialised artwork and layout. Loaded after legacy feature CSS.
+   All menus use the normal width; Clay is the only wider editor. */
+html:root[data-layout='quiet'] body :is(.zd-panel, .zd-dialog, .zd-qguide, .zd-views, .zd-guide, .zd-colour-pop, .zd-qopacity-pop, .zd-reference, .zd-shots, .zd-tt-menu, .zd-pr-menu, .nv-menu, .zd-four-tools-menu, .jn-mode-menu, .jn-settings-menu, .zd-sheet-menu, .zd-keypad, .paperrocket-color-studio, .paperrocket-menu-surface) {
+  box-sizing: border-box;
+  background: var(--zd-m-surface) !important;
+  color: var(--zd-m-ink);
+  border: var(--zd-m-border) solid var(--zd-m-line) !important;
+  border-radius: var(--zd-m-radius) !important;
+  box-shadow: var(--zd-m-shadow) !important;
+  font-family: var(--zd-font-ui) !important;
+  font-size: var(--zd-m-sub-size) !important;
+  font-weight: var(--zd-m-sub-weight);
+  font-style: normal;
+  line-height: var(--zd-m-line-height) !important;
+  letter-spacing: normal;
+  backdrop-filter: none !important;
+  zoom: 1 !important;
+}
+/* Stop local Tailwind sizes and the old global 15px rule changing menu text.
+   A descendant inherits its semantic role; SVG artwork and canvases are exempt. */
+html:root[data-layout='quiet'] body :is(.zd-panel, .zd-dialog, .zd-qguide, .zd-views, .zd-guide, .zd-colour-pop, .zd-qopacity-pop, .zd-reference, .zd-shots, .zd-tt-menu, .zd-pr-menu, .nv-menu, .zd-four-tools-menu, .jn-mode-menu, .jn-settings-menu, .zd-sheet-menu, .zd-keypad, .paperrocket-color-studio, .paperrocket-menu-surface) :where(:not(svg):not(svg *):not(canvas)) {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: normal;
+}
+html:root[data-layout='quiet'] body :is(.zd-panel-head, .zd-dialog-header, .zd-qguide-head, .zd-guide-head, .zd-views-head, .zd-colour-pop-head, .zd-cs-head, .zd-keypad-head, .zd-menu-header) {
+  display: flex;
+  align-items: center;
+  gap: var(--zd-m-head-gap);
+  min-height: var(--zd-menu-head-h);
+  height: auto;
+  padding: var(--zd-m-head-padding);
+  border-bottom: 0 !important;
+  flex-shrink: 0;
+}
+html:root[data-layout='quiet'] body :is(.zd-panel-title, .zd-dialog-header h2, .zd-qguide-head > span, .zd-guide-title, .zd-views-title, .zd-colour-pop-title, .zd-cs-head h2, .zd-keypad-title, .zd-menu-header h3, .zd-sheet-menu-title) {
+  margin: 0;
+  font-size: var(--zd-m-title-size) !important;
+  font-weight: var(--zd-m-title-weight) !important;
+  line-height: var(--zd-m-title-line-height) !important;
+  color: var(--zd-m-ink);
+  text-align: left;
+}
+html:root[data-layout='quiet'] body :is(.zd-panel-close, .zd-panel-back, .zd-dialog-header .zd-dialog-icon, .zd-qguide-x, .zd-guide-close, .zd-views-head .zd-views-icon, .zd-cs-icon, .zd-menu-close, .zd-keypad-head button) {
+  display: grid;
+  place-items: center;
+  width: var(--zd-menu-close);
+  height: var(--zd-menu-close);
+  min-width: var(--zd-menu-close);
+  min-height: var(--zd-menu-close);
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--zd-m-control-radius) !important;
+  background: transparent;
+  color: var(--zd-m-ink);
+}
+html:root[data-layout='quiet'] body :is(.zd-panel-head, .zd-dialog-header, .zd-qguide-head, .zd-guide-head, .zd-views-head, .zd-colour-pop-head, .zd-cs-head, .zd-keypad-head, .zd-menu-header) > svg,
+html:root[data-layout='quiet'] body :is(.zd-panel-close, .zd-panel-back, .zd-dialog-header .zd-dialog-icon, .zd-qguide-x, .zd-guide-close, .zd-views-head .zd-views-icon, .zd-cs-icon, .zd-menu-close, .zd-keypad-head button) svg,
+html:root[data-layout='quiet'] body .zd-panel-icon svg {
+  width: var(--zd-m-icon-size) !important;
+  height: var(--zd-m-icon-size) !important;
+  flex-shrink: 0;
+  stroke-width: var(--zd-m-icon-stroke);
+}
+html:root[data-layout='quiet'] body :is(.zd-panel-body, .zd-dialog-body, .zd-cs-body) {
+  padding: var(--zd-m-body-padding);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* Clay retains its canvas-and-controls grid; only its outer width differs. */
+html:root[data-layout='quiet'] body #clay-editor > .zd-dialog-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--zd-menu-s);
+  gap: 16px;
+  overflow: hidden;
+}
+html:root[data-layout='quiet'] body :is(.zd-row, .zd-dialog-row, .zd-qguide-row, .zd-tt-list button, .zd-sheet-menu-btn, .zd-views-go, .zd-cs-row, .zd-link-row) {
+  min-height: var(--zd-m-row-h);
+  height: auto;
+  padding: var(--zd-m-row-pad-y) var(--zd-m-row-pad-x);
+  border: 0;
+  border-radius: var(--zd-m-control-radius);
+  font-weight: var(--zd-m-row-weight);
+  text-align: left;
+  white-space: normal;
+}
+html:root[data-layout='quiet'] body :is(.zd-row-title, .zd-dialog-row-copy > span, .zd-layer-name, .zd-brush-card-name, .zd-guide-name) {
+  font-weight: var(--zd-m-row-weight);
+  color: var(--zd-m-ink);
+}
+html:root[data-layout='quiet'] body :is(.zd-row-hint, .zd-panel-subtitle, .zd-brush-card-hint, .zd-dialog small, .zd-dialog-note, .zd-layer-count, .zd-guide-what, .zd-views-hint) {
+  font-size: var(--zd-m-sub-size) !important;
+  font-weight: var(--zd-m-sub-weight);
+  line-height: var(--zd-m-line-height) !important;
+  color: var(--zd-m-muted);
+}
+html:root[data-layout='quiet'] body :is(.zd-qtabs, .zd-shell-tabs, .zd-tabs, .zd-dialog-choices, .zd-scene-tabs, .zd-tt-tabs, .zd-guide-tabs, .zd-shots-speeds, .zd-cs-main-tabs, .paperrocket-menu-segments > div) {
+  gap: var(--zd-m-item-gap);
+  background: transparent;
+  border: 0 !important;
+  box-shadow: none;
+}
+html:root[data-layout='quiet'] body :is(.zd-qtabs, .zd-shell-tabs, .zd-tabs, .zd-dialog-choices, .zd-scene-tabs, .zd-tt-tabs, .zd-guide-tabs, .zd-shots-speeds, .zd-cs-main-tabs, .paperrocket-menu-segments > div) button {
+  min-height: var(--zd-m-row-h);
+  height: auto;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 0 !important;
+  border-radius: var(--zd-m-control-radius) !important;
+  background: transparent !important;
+  color: var(--zd-m-muted);
+  font-weight: var(--zd-m-row-weight);
+  box-shadow: none;
+  white-space: normal;
+}
+html:root[data-layout='quiet'] body .zd-scene-tabs button {
+  white-space: nowrap;
+  padding-inline: 4px;
+  font-size: min(var(--zd-m-row-size, 14px), 13px);
+}
+html:root[data-layout='quiet'] body :is(.zd-qtabs, .zd-shell-tabs, .zd-tabs, .zd-dialog-choices, .zd-scene-tabs, .zd-tt-tabs, .zd-guide-tabs, .zd-shots-speeds, .zd-cs-main-tabs, .paperrocket-menu-segments > div) button:is([aria-pressed='true'], [aria-selected='true'], [data-active='true'], [data-on='true'], .zd-tab-on),
+html:root[data-layout='quiet'] body :is(.zd-row, .zd-dialog-row, .zd-qguide-row, .zd-tt-list button, .zd-sheet-menu-btn, .zd-views-go, .zd-cs-row, .zd-link-row):is([aria-pressed='true'], [data-active='true'], [aria-checked='true']) {
+  background: var(--zd-m-accent-soft) !important;
+  color: var(--zd-m-ink) !important;
+  box-shadow: none;
+}
+html:root[data-layout='quiet'] body :is(.zd-qtabs, .zd-shell-tabs, .zd-tabs, .zd-dialog-choices, .zd-scene-tabs, .zd-tt-tabs, .zd-guide-tabs, .zd-shots-speeds, .zd-cs-main-tabs, .paperrocket-menu-segments > div) button::after { display: none !important; }
+html:root[data-layout='quiet'] body :is(.zd-panel, .zd-dialog, .paperrocket-color-studio) :is(input:not([type='range']):not([type='checkbox']):not([type='radio']), select) {
+  max-width: 100%;
+  min-width: 0;
+}
+html:root[data-layout='quiet'] body :is(.zd-panel, .zd-dialog) :is(select, input[type='text'], input[type='number']) {
+  min-height: var(--zd-m-row-h);
+  border-radius: var(--zd-m-control-radius);
+}
+html:root[data-layout='quiet'] body :is(.zd-dialog-actions button, .zd-cs-footer button, .zd-menu-close) {
+  min-height: var(--zd-m-row-h);
+  border-radius: var(--zd-m-control-radius);
+}
+html:root[data-layout='quiet'] body :is(.zd-panel, .zd-dialog, .zd-qguide, .zd-views, .zd-guide, .zd-colour-pop, .zd-qopacity-pop, .zd-reference, .zd-shots, .zd-tt-menu, .zd-pr-menu, .nv-menu, .zd-four-tools-menu, .jn-mode-menu, .jn-settings-menu, .zd-sheet-menu, .zd-keypad, .paperrocket-color-studio, .paperrocket-menu-surface) :is(button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--zd-m-ink);
+  outline-offset: -2px;
+}
+html:root[data-layout='quiet'] body :is(.zd-panel, .zd-dialog, .zd-qguide, .zd-views, .zd-guide, .zd-colour-pop, .zd-qopacity-pop, .zd-reference, .zd-shots, .zd-tt-menu, .zd-pr-menu, .nv-menu, .zd-four-tools-menu, .jn-mode-menu, .jn-settings-menu, .zd-sheet-menu, .zd-keypad, .paperrocket-color-studio, .paperrocket-menu-surface) button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+@media (hover: hover) {
+  html:root[data-layout='quiet'] body :is(.zd-row, .zd-dialog-row, .zd-qguide-row, .zd-tt-list button, .zd-sheet-menu-btn, .zd-views-go, .zd-cs-row, .zd-link-row, .zd-panel-close, .zd-panel-back, .zd-dialog-header .zd-dialog-icon, .zd-qguide-x, .zd-guide-close, .zd-views-head .zd-views-icon, .zd-cs-icon, .zd-menu-close, .zd-keypad-head button):not(:disabled):hover,
+html:root[data-layout='quiet'] body :is(.zd-qtabs, .zd-shell-tabs, .zd-tabs, .zd-dialog-choices, .zd-scene-tabs, .zd-tt-tabs, .zd-guide-tabs, .zd-shots-speeds, .zd-cs-main-tabs, .paperrocket-menu-segments > div) button:not(:disabled):hover {
+    background: var(--zd-m-accent-soft);
+  }
+}
+/* Simple menus share the same edge padding without adding nested panels. */
+html:root[data-layout='quiet'] body :is(.zd-qguide, .zd-guide, .zd-views) { padding: 0; overflow: hidden auto; }
+html:root[data-layout='quiet'] body :is(.zd-qguide-sheet, .zd-guide-list, .zd-views-list, .zd-views-hint, .zd-views-foot) { margin: 0; padding: var(--zd-m-body-padding); }
+html:root[data-layout='quiet'] body .zd-qguide > :is(.zd-shell-tabs, .zd-qguide-row) { margin-inline: 14px; }
+html:root[data-layout='quiet'] body .zd-qguide > .zd-qguide-row { width: calc(100% - 28px); }
+html:root[data-layout='quiet'] body .zd-qguide > :last-child { margin-bottom: 14px; }
+html:root[data-layout='quiet'] body .zd-qguide .zd-qguide-sheet .zd-plane-handle { width: 100%; }
+html:root[data-layout='quiet'] body .zd-tt-list { padding: var(--zd-m-body-padding); gap: var(--zd-m-item-gap); }
+html:root[data-layout='quiet'] body .zd-guide-tabs { padding: 0 10px 8px; }
+html:root[data-layout='quiet'] body .zd-guide-tab { flex: 1; }
+html:root[data-layout='quiet'] body .zd-dialog-position--library .zd-model-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html:root[data-layout='quiet'] body :is(.zd-panel, .zd-dialog, .zd-qguide, .zd-views, .zd-guide, .zd-colour-pop, .zd-qopacity-pop, .zd-reference, .zd-shots, .zd-tt-menu, .zd-pr-menu, .nv-menu, .zd-four-tools-menu, .jn-mode-menu, .jn-settings-menu, .zd-sheet-menu, .zd-keypad, .paperrocket-color-studio, .paperrocket-menu-surface),
+html:root[data-layout='quiet'] body :is(.zd-panel, .zd-dialog, .zd-qguide, .zd-views, .zd-guide, .zd-colour-pop, .zd-qopacity-pop, .zd-reference, .zd-shots, .zd-tt-menu, .zd-pr-menu, .nv-menu, .zd-four-tools-menu, .jn-mode-menu, .jn-settings-menu, .zd-sheet-menu, .zd-keypad, .paperrocket-color-studio, .paperrocket-menu-surface) * { scrollbar-width: none; scrollbar-gutter: auto; }
+html:root[data-layout='quiet'] body :is(.zd-panel, .zd-dialog, .zd-qguide, .zd-views, .zd-guide, .zd-colour-pop, .zd-qopacity-pop, .zd-reference, .zd-shots, .zd-tt-menu, .zd-pr-menu, .nv-menu, .zd-four-tools-menu, .jn-mode-menu, .jn-settings-menu, .zd-sheet-menu, .zd-keypad, .paperrocket-color-studio, .paperrocket-menu-surface)::-webkit-scrollbar,
+html:root[data-layout='quiet'] body :is(.zd-panel, .zd-dialog, .zd-qguide, .zd-views, .zd-guide, .zd-colour-pop, .zd-qopacity-pop, .zd-reference, .zd-shots, .zd-tt-menu, .zd-pr-menu, .nv-menu, .zd-four-tools-menu, .jn-mode-menu, .jn-settings-menu, .zd-sheet-menu, .zd-keypad, .paperrocket-color-studio, .paperrocket-menu-surface) *::-webkit-scrollbar { display: none; }
+html:root[data-layout='quiet'] body .zd-switch { background: var(--zd-m-switch-off) !important; }
+html:root[data-layout='quiet'] body .zd-switch::after { background: var(--zd-m-knob-off); }
+html:root[data-layout='quiet'] body .zd-switch[aria-checked='true'] { background: var(--zd-m-switch-on) !important; }
+html:root[data-layout='quiet'] body .zd-switch[aria-checked='true']::after { background: var(--zd-m-knob-on); }
+/* ── Where menus open: on the SAME side as the button that opened them ──
+   Left side: the Project menu and everything opened from it (View, More, More tools, Preferences, Shortcuts,
+   Projects, Export, the tool dialogs). Right side: the top-right buttons (Select, Mirror, Assist, Add, Layers, Guide).
+   The left strip (Brush, Colour, Size) keeps opening beside the strip. Phone: bottom sheets, unchanged. */
+:root[data-layout='quiet'] .zd-panel[data-anchor='right']:not([data-sheet-id='layers']) {
+    right: auto;
+    left: calc(var(--zd-safe-left) + var(--zd-gap));
+  }
+:root[data-layout='quiet'] .zd-panel:is([data-sheet-id='select'], [data-sheet-id='deform'], [data-sheet-id='shapes'], [data-sheet-id='create']) {
+    left: auto;
+    right: calc(var(--zd-safe-right) + var(--zd-gap));
+    top: calc(var(--zd-safe-top) + var(--zd-gap) + var(--zd-header-h) + 10px);
+  }
+/* Pop-up dialogs (Model Library, Export, Projects...) open on the side of the button that was tapped
+     (MenuDialog sets data-side), and Browse all keeps that side. */
+:root[data-layout='quiet'] .zd-dialog-position[data-side='left'] { inset: 64px auto 16px 12px; }
+:root[data-layout='quiet'] .zd-dialog-position[data-side='right'] { inset: 64px 12px 16px auto; }
+:root[data-layout='quiet'] .zd-views { left: calc(var(--zd-safe-left) + var(--zd-gap)); translate: none; }
+
+
+
+/* Panels hosted inside a kit frame take the frame's ink, not the dark-theme ink (Scene looked pale on light grey). */
+html:root[data-layout='quiet'] body .mk-frame .paperrocket-pro-content { color: inherit; }
+html:root[data-layout='quiet'] body .mk-frame .zd-qtabs .m-tabs button { color: var(--mk-ink, #303332); }
+html:root[data-layout='quiet'] body .mk-frame .zd-qtabs .m-tabs button[aria-pressed='true'] { color: #252723 !important; }
+/* One side space (LOOK.md): rows, tabs and labels start at the frame inset, no extra indent. */
+html:root[data-layout='quiet'] body .mk-frame .paperrocket-pro-content { padding-left: 0 !important; padding-right: 0 !important; }
+html:root[data-layout='quiet'] body .mk-frame .zd-qtabs { padding-left: 0; padding-right: 0; }
+/* Owner 2026-11-18 ("why clicking layer doesn't do anything"): tapping a layer made it the current layer, but the row
+   looked like the others. The current layer row now uses the peach chosen colour, like every other chosen button. */
+html:root[data-layout='quiet'] body .mk-frame .m-row[data-action='scene.layer.select'][aria-pressed='true'] {
+  background: var(--zd-ed-accent, #dbc3b3) !important;
+  color: var(--zd-ed-on-accent, #252525) !important;
+  font-weight: 600;
+}

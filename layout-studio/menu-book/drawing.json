@@ -1,0 +1,1693 @@
+{
+ "schema": 1,
+ "menus": [
+  {
+   "id": "line-help",
+   "title": "Draw",
+   "icon": "draw",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "brick:draw"
+   ],
+   "hides": [
+    "selection-actions",
+    "clipboard",
+    "guide-controls",
+    "guide-segments",
+    "gizmo"
+   ],
+   "items": [],
+   "pages": {
+    "main": {
+     "items": [
+      {
+       "id": "steady-level",
+       "kind": "pills",
+       "words": "Steady hand",
+       "action": "brush.steady_level",
+       "valueKey": "steadyLevel",
+       "value": 0,
+       "choices": [
+        {
+         "value": 0,
+         "words": "Off"
+        },
+        {
+         "value": 25,
+         "words": "Low"
+        },
+        {
+         "value": 60,
+         "words": "Medium"
+        },
+        {
+         "value": 181,
+         "words": "High"
+        }
+       ]
+      },
+      {
+       "id": "snap-shapes",
+       "kind": "switch",
+       "words": "Snap shapes",
+       "hint": "Rough lines, circles and rectangles snap clean",
+       "action": "brush.shape_recognition.toggle",
+       "valueKey": "snapShapes",
+       "value": false,
+       "icon": "shapes",
+       "short": "Snap"
+      },
+      {
+       "id": "ruler",
+       "kind": "switch",
+       "words": "Ruler",
+       "hint": "Every line comes out straight",
+       "action": "brush.straight_line.toggle",
+       "valueKey": "straightLine",
+       "value": false,
+       "icon": "ruler"
+      },
+      {
+       "id": "auto-align",
+       "kind": "switch",
+       "words": "Auto-Align",
+       "hint": "Snap to 90°, flat and 30° steps",
+       "action": "brush.angle_snapping.toggle",
+       "valueKey": "angleSnapping",
+       "value": true,
+       "icon": "align",
+       "short": "Align"
+      },
+      {
+       "id": "magnet-mode",
+       "kind": "pills",
+       "words": "Magnet Snapping",
+       "action": "brush.magnet_mode",
+       "valueKey": "magnetMode",
+       "value": "none",
+       "choices": [
+        {
+         "value": "none",
+         "words": "None",
+         "icon": "close"
+        },
+        {
+         "value": "vertex",
+         "words": "Points",
+         "icon": "target"
+        },
+        {
+         "value": "edge",
+         "words": "Edges",
+         "icon": "edge"
+        },
+        {
+         "value": "vertex_and_edge",
+         "words": "Points & edges",
+         "icon": "points-edges",
+         "short": "Both"
+        }
+       ],
+       "when": {
+        "field": "drawingMode",
+        "equals": "surface"
+       }
+      },
+      {
+       "id": "magnet-radius",
+       "kind": "slider",
+       "words": "Snapping radius",
+       "action": "brush.magnet_radius",
+       "valueKey": "magnetRadiusCm",
+       "value": 5,
+       "min": 1,
+       "max": 20,
+       "step": 0.5,
+       "unit": "cm",
+       "when": {
+        "field": "drawingMode",
+        "equals": "surface"
+       },
+       "icon": "radius"
+      }
+     ]
+    }
+   },
+   "states": [
+    {
+     "id": "line-help-basic",
+     "row": 1,
+     "page": "main",
+     "values": {
+      "drawingMode": "surface",
+      "magnetMode": "none",
+      "magnetRadiusCm": 5,
+      "steadyLevel": 0,
+      "cleanupLevel": 0,
+      "cleanup-active": false,
+      "shapeRecognition": false,
+      "straightLine": false,
+      "angleSnapping": true,
+      "smoothingAlgorithm": "streamline",
+      "smoothingStrength": 0.85
+     }
+    }
+   ]
+  },
+  {
+   "id": "erase",
+   "title": "Erase",
+   "icon": "erase",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "brick:erase"
+   ],
+   "items": [
+    {
+     "id": "mode",
+     "kind": "pills",
+     "words": "Erase",
+     "labelHidden": true,
+     "action": "erase.mode",
+     "valueKey": "mode",
+     "value": "partial",
+     "choices": [
+      {
+       "value": "whole",
+       "words": "Whole line",
+       "icon": "erase-whole",
+       "action": "erase.mode.set",
+       "short": "Whole"
+      },
+      {
+       "value": "partial",
+       "words": "Part of a line",
+       "icon": "erase",
+       "action": "erase.mode.set",
+       "short": "Part"
+      },
+      {
+       "value": "cutout",
+       "words": "Cutout brush",
+       "icon": "erase-cutout",
+       "action": "erase.mode.set",
+       "short": "Cutout"
+      }
+     ]
+    }
+   ],
+   "states": [
+    {
+     "id": "erase",
+     "row": 8,
+     "values": {
+      "mode": "partial"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brush",
+   "title": "Brush",
+   "icon": "paintbrush",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "brick:brush"
+   ],
+   "items": [
+    {
+     "id": "brush-group",
+     "kind": "pills",
+     "words": "Brush type",
+     "labelHidden": true,
+     "action": "brush.group",
+     "valueKey": "brushGroup",
+     "value": "sketch",
+     "choices": [
+      {
+       "words": "Sketch",
+       "ariaLabel": "Sketch brushes",
+       "value": "sketch"
+      },
+      {
+       "words": "Paint",
+       "ariaLabel": "Paint brushes",
+       "value": "paint"
+      },
+      {
+       "words": "3D",
+       "ariaLabel": "3D brushes",
+       "value": "3d"
+      },
+      {
+       "words": "My brushes",
+       "ariaLabel": "My brushes",
+       "value": "saved",
+       "short": "Saved"
+      }
+     ]
+    },
+    {
+     "id": "brushes",
+     "kind": "list",
+     "words": "Brushes",
+     "source": "brushes.curatedAndPaperRockets",
+     "action": "brush.select",
+     "valueKey": "selectedBrush",
+     "groupKey": "brushGroup",
+     "labelHidden": true,
+     "display": "tiles",
+     "columns": 1,
+     "preview": "brush",
+     "previewSize": "strip",
+     "scroll": true,
+     "when": {
+      "field": "brushGroup",
+      "notEquals": "saved"
+     }
+    },
+    {
+     "id": "saved-brushes",
+     "kind": "list",
+     "words": "My brushes",
+     "source": "brushes.saved",
+     "dataKey": "savedBrushes",
+     "action": "brush.saved.apply",
+     "rowActions": [
+      {
+       "id": "options",
+       "words": "Options for",
+       "icon": "more",
+       "action": "brush.saved.options.open"
+      }
+     ],
+     "emptyWords": "No saved brushes yet. Save one in Brush Studio.",
+     "labelHidden": true,
+     "when": {
+      "field": "brushGroup",
+      "equals": "saved"
+     }
+    },
+    {
+     "id": "edit-saved-brush",
+     "kind": "button",
+     "words": "Edit brush",
+     "action": "brush.saved.edit",
+     "when": {
+      "field": "renameAvailable",
+      "equals": true
+     }
+    },
+    {
+     "id": "rename-brush",
+     "kind": "button",
+     "words": "Rename",
+     "action": "brush.saved.rename.open",
+     "when": {
+      "field": "renameAvailable",
+      "equals": true
+     }
+    },
+    {
+     "id": "rename-brush-name",
+     "kind": "field",
+     "words": "Brush name",
+     "action": "brush.saved.rename.name",
+     "valueKey": "renameName",
+     "value": "Brush",
+     "input": "text",
+     "when": {
+      "field": "savedBrushRenameOpen",
+      "equals": true
+     }
+    },
+    {
+     "id": "save-brush-name",
+     "kind": "button",
+     "words": "Save name",
+     "action": "brush.saved.rename.save",
+     "when": {
+      "field": "savedBrushRenameOpen",
+      "equals": true
+     }
+    },
+    {
+     "id": "delete-brush",
+     "kind": "button",
+     "words": "Delete",
+     "action": "brush.saved.delete",
+     "when": {
+      "field": "savedBrushMenuOpen",
+      "equals": true
+     }
+    },
+    {
+     "id": "close-brush-options",
+     "kind": "button",
+     "words": "Close",
+     "action": "brush.saved.options.close",
+     "when": {
+      "field": "savedBrushMenuOpen",
+      "equals": true
+     }
+    },
+    {
+     "id": "preview-colour",
+     "kind": "switch",
+     "words": "Use current colour",
+     "action": "brush.preview.colour",
+     "valueKey": "previewUsesColour",
+     "value": true,
+     "when": {
+      "field": "brushGroup",
+      "notEquals": "saved"
+     }
+    },
+    {
+     "id": "settings",
+     "kind": "section",
+     "words": "Brush settings",
+     "collapsible": false,
+     "items": [
+      {
+       "id": "size",
+       "kind": "slider",
+       "words": "Size",
+       "action": "brush.size.display",
+       "valueKey": "size",
+       "value": 10,
+       "min": 1,
+       "max": 100,
+       "step": 1,
+       "when": [
+        {
+         "field": "rocketShape",
+         "equals": false
+        },
+        {
+         "field": "placed.brushsize",
+         "notEquals": true
+        },
+        {
+         "field": "placed.size",
+         "notEquals": true
+        }
+       ],
+       "icon": "size"
+      },
+      {
+       "id": "rocket-size",
+       "kind": "slider",
+       "words": "Size",
+       "action": "brush.size.mm",
+       "valueKey": "sizeMm",
+       "value": 10,
+       "min": 1,
+       "max": 300,
+       "step": 1,
+       "unit": "mm",
+       "when": [
+        {
+         "field": "rocketShape",
+         "equals": true
+        },
+        {
+         "field": "placed.brushsize",
+         "notEquals": true
+        },
+        {
+         "field": "placed.size",
+         "notEquals": true
+        }
+       ],
+       "icon": "size"
+      },
+      {
+       "id": "opacity",
+       "kind": "slider",
+       "words": "Opacity",
+       "action": "brush.opacity",
+       "valueKey": "opacity",
+       "value": 100,
+       "min": 5,
+       "max": 100,
+       "step": 1,
+       "unit": "%",
+       "icon": "opacity",
+       "when": [
+        {
+         "field": "placed.opacity",
+         "notEquals": true
+        }
+       ]
+      },
+      {
+       "id": "smoothing",
+       "kind": "slider",
+       "words": "Smoothing",
+       "action": "brush.smoothing",
+       "valueKey": "smoothing",
+       "value": 55,
+       "min": 0,
+       "max": 100,
+       "step": 1,
+       "unit": "%",
+       "when": {
+        "field": "canSmooth",
+        "equals": true
+       }
+      },
+      {
+       "id": "smoothing-note",
+       "kind": "note",
+       "words": "Smoothing is done by Steady hand (in the Draw menu) while it is on.",
+       "when": {
+        "field": "canSmooth",
+        "equals": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "edit-brush",
+     "kind": "row",
+     "words": "Advanced brush settings",
+     "icon": "sliders",
+     "go": "brush-editor",
+     "when": {
+      "field": "savedBrushMenuOpen",
+      "notEquals": true
+     }
+    }
+   ],
+   "states": [
+    {
+     "id": "brush",
+     "row": 9,
+     "values": {
+      "placed": {
+       "pressure": false,
+       "opacity": true,
+       "size": false,
+       "brushsize": true
+      },
+      "pressure": true,
+      "opacity": 100,
+      "previewColour": "#339cb5",
+      "size": 10,
+      "rocketShape": false,
+      "savedBrushes": [],
+      "savedBrushMenuOpen": false,
+      "savedBrushRenameOpen": false,
+      "savedCount": 0,
+      "brushGroup": "sketch",
+      "canSmooth": true,
+      "smoothing": 55
+     }
+    },
+    {
+     "id": "brush-saved-options",
+     "row": 9,
+     "values": {
+      "placed": {
+       "pressure": false,
+       "opacity": true,
+       "size": false,
+       "brushsize": true
+      },
+      "pressure": true,
+      "opacity": 100,
+      "size": 10,
+      "rocketShape": false,
+      "savedBrushes": [
+       {
+        "id": "saved-brush",
+        "words": "Brush"
+       }
+      ],
+      "selectedSavedBrush": "saved-brush",
+      "savedBrushMenuOpen": true,
+      "savedBrushRenameOpen": false,
+      "renameAvailable": true,
+      "savedCount": 1,
+      "brushGroup": "saved",
+      "canSmooth": true,
+      "smoothing": 55
+     }
+    },
+    {
+     "id": "brush-saved-rename",
+     "row": 9,
+     "values": {
+      "placed": {
+       "pressure": false,
+       "opacity": true,
+       "size": false,
+       "brushsize": true
+      },
+      "pressure": true,
+      "opacity": 100,
+      "size": 10,
+      "rocketShape": false,
+      "savedBrushes": [
+       {
+        "id": "saved-brush",
+        "words": "Brush"
+       }
+      ],
+      "selectedSavedBrush": "saved-brush",
+      "savedBrushMenuOpen": true,
+      "savedBrushRenameOpen": true,
+      "renameAvailable": false,
+      "renameName": "Brush",
+      "savedCount": 1,
+      "brushGroup": "saved",
+      "canSmooth": true,
+      "smoothing": 55
+     }
+    }
+   ]
+  },
+  {
+   "id": "brush-editor",
+   "title": "Brush Studio",
+   "icon": "paintbrush",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "brush:edit"
+   ],
+   "items": [
+    {
+     "id": "preview",
+     "kind": "field",
+     "words": "Brush preview",
+     "visibleLabel": false,
+     "widget": "brush-preview",
+     "valueKey": "editorSignature"
+    },
+    {
+     "id": "editor-tab",
+     "kind": "tiles",
+     "words": "Brush properties",
+     "labelHidden": true,
+     "action": "brush.edit.tab",
+     "valueKey": "editorTab",
+     "value": "stroke",
+     "columns": 1,
+     "choices": [
+      {
+       "value": "stroke",
+       "words": "Stroke",
+       "icon": "shape-wave"
+      },
+      {
+       "value": "shape",
+       "words": "Shape",
+       "icon": "shapes"
+      },
+      {
+       "value": "texture",
+       "words": "Texture",
+       "icon": "grain",
+       "when": {
+        "field": "hasTexture",
+        "equals": true
+       }
+      },
+      {
+       "value": "material",
+       "words": "Material",
+       "icon": "shiny-ball",
+       "when": {
+        "field": "hasMaterial",
+        "equals": true
+       }
+      },
+      {
+       "value": "dynamics",
+       "words": "Dynamics",
+       "icon": "vibrate",
+       "when": {
+        "field": "isLab",
+        "equals": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "panes",
+     "kind": "panes",
+     "words": "Brush settings",
+     "valueKey": "editorTab",
+     "items": [
+      {
+       "id": "stroke",
+       "kind": "section",
+       "words": "Stroke",
+       "collapsible": false,
+       "items": [
+        {
+         "id": "start-taper",
+         "kind": "slider",
+         "words": "Start taper",
+         "action": "brush.edit.start_taper",
+         "valueKey": "startTaper",
+         "value": 0,
+         "min": 0,
+         "max": 35,
+         "step": 1,
+         "unit": "%",
+         "display": "text"
+        },
+        {
+         "id": "end-taper",
+         "kind": "slider",
+         "words": "End taper",
+         "action": "brush.edit.end_taper",
+         "valueKey": "endTaper",
+         "value": 0,
+         "min": 0,
+         "max": 35,
+         "step": 1,
+         "unit": "%",
+         "display": "text"
+        },
+        {
+         "id": "lab-taper",
+         "kind": "slider",
+         "words": "Thin ends",
+         "action": "brush.edit.lab_taper",
+         "valueKey": "labTaper",
+         "value": 0,
+         "min": 0,
+         "max": 100,
+         "step": 1,
+         "unit": "%",
+         "display": "text",
+         "when": {
+          "field": "isLab",
+          "equals": true
+         }
+        },
+        {
+         "id": "pressure",
+         "kind": "switch",
+         "words": "Pen pressure",
+         "action": "brush.pressure.toggle",
+         "valueKey": "pressure",
+         "value": true,
+         "icon": "pressure",
+         "short": "Pressure"
+        }
+       ]
+      },
+      {
+       "id": "shape",
+       "kind": "section",
+       "words": "Shape",
+       "collapsible": false,
+       "items": [
+        {
+         "id": "tip-shape",
+         "kind": "tiles",
+         "words": "Tip shape",
+         "action": "brush.edit.profile",
+         "valueKey": "profile",
+         "value": "tube",
+         "columns": 4,
+         "when": [
+          {
+           "field": "rocketShape",
+           "equals": false
+          },
+          {
+           "field": "isLab",
+           "equals": false
+          }
+         ],
+         "choices": [
+          {
+           "value": "tube",
+           "words": "Round"
+          },
+          {
+           "value": "ribbon",
+           "words": "Flat"
+          },
+          {
+           "value": "marker",
+           "words": "Marker"
+          },
+          {
+           "value": "conformal",
+           "words": "Paint"
+          }
+         ],
+         "labelHidden": true
+        },
+        {
+         "id": "rocket-tip-shape",
+         "kind": "tiles",
+         "words": "Tip shape",
+         "action": "brush.edit.rocket_shape",
+         "valueKey": "rocketTip",
+         "value": "RECT",
+         "columns": 3,
+         "when": [
+          {
+           "field": "rocketShape",
+           "equals": true
+          },
+          {
+           "field": "isLab",
+           "equals": false
+          }
+         ],
+         "choices": [
+          {
+           "value": "POINTY",
+           "words": "Pointed"
+          },
+          {
+           "value": "RECT",
+           "words": "Diamond"
+          },
+          {
+           "value": "CUBE",
+           "words": "Square"
+          },
+          {
+           "value": "MARKER",
+           "words": "Marker"
+          },
+          {
+           "value": "WIDEBRUSH",
+           "words": "Wide"
+          },
+          {
+           "value": "RIBBON",
+           "words": "Ribbon"
+          }
+         ],
+         "labelHidden": true
+        },
+        {
+         "id": "tip-width",
+         "kind": "slider",
+         "words": "Flatness",
+         "action": "brush.edit.tip_width",
+         "valueKey": "tipWidth",
+         "value": 100,
+         "min": 25,
+         "max": 400,
+         "step": 1,
+         "unit": "%",
+         "display": "text",
+         "when": {
+          "field": "isLab",
+          "equals": false
+         }
+        },
+        {
+         "id": "tip-angle",
+         "kind": "slider",
+         "words": "Tip angle",
+         "action": "brush.edit.tip_angle",
+         "valueKey": "tipAngle",
+         "value": 45,
+         "min": 0,
+         "max": 180,
+         "step": 1,
+         "unit": "°",
+         "when": [
+          {
+           "field": "canTipAngle",
+           "equals": true
+          },
+          {
+           "field": "isLab",
+           "equals": false
+          }
+         ],
+         "display": "text"
+        },
+        {
+         "id": "lab-depth",
+         "kind": "slider",
+         "words": "Depth",
+         "action": "brush.edit.lab_depth",
+         "valueKey": "labDepth",
+         "value": 0,
+         "min": 3,
+         "max": 100,
+         "step": 1,
+         "unit": "%",
+         "display": "text",
+         "when": {
+          "field": "canLabDepth",
+          "equals": true
+         }
+        },
+        {
+         "id": "lab-twist",
+         "kind": "slider",
+         "words": "Twist",
+         "action": "brush.edit.lab_twist",
+         "valueKey": "labTwist",
+         "value": 0,
+         "min": -200,
+         "max": 200,
+         "step": 1,
+         "unit": "%",
+         "display": "text",
+         "when": {
+          "field": "canLabTwist",
+          "equals": true
+         }
+        },
+        {
+         "id": "lab-spacing",
+         "kind": "slider",
+         "words": "Spacing",
+         "action": "brush.edit.lab_spacing",
+         "valueKey": "labSpacing",
+         "value": 0,
+         "min": 0,
+         "max": 100,
+         "step": 1,
+         "unit": "%",
+         "display": "text",
+         "when": {
+          "field": "isLab",
+          "equals": true
+         }
+        },
+        {
+         "id": "lab-scatter",
+         "kind": "slider",
+         "words": "Scatter",
+         "action": "brush.edit.lab_scatter",
+         "valueKey": "labScatter",
+         "value": 0,
+         "min": 0,
+         "max": 100,
+         "step": 1,
+         "unit": "%",
+         "display": "text",
+         "when": {
+          "field": "canLabScatter",
+          "equals": true
+         }
+        }
+       ]
+      },
+      {
+       "id": "texture",
+       "kind": "section",
+       "words": "Texture",
+       "collapsible": false,
+       "when": {
+        "field": "hasTexture",
+        "equals": true
+       },
+       "items": [
+        {
+         "id": "pattern-amount",
+         "kind": "slider",
+         "words": "Pattern amount",
+         "action": "brush.edit.pattern_amount",
+         "valueKey": "patternAmount",
+         "value": 50,
+         "min": 0,
+         "max": 100,
+         "step": 1,
+         "unit": "%",
+         "when": {
+          "field": "hasPattern",
+          "equals": true
+         },
+         "display": "text"
+        },
+        {
+         "id": "pattern-angle",
+         "kind": "slider",
+         "words": "Pattern angle",
+         "action": "brush.edit.pattern_angle",
+         "valueKey": "patternAngle",
+         "value": 45,
+         "min": 0,
+         "max": 180,
+         "step": 1,
+         "unit": "°",
+         "when": {
+          "field": "hasPattern",
+          "equals": true
+         },
+         "display": "text"
+        },
+        {
+         "id": "pattern-contrast",
+         "kind": "slider",
+         "words": "Pattern contrast",
+         "action": "brush.edit.pattern_contrast",
+         "valueKey": "patternContrast",
+         "value": 100,
+         "min": -100,
+         "max": 100,
+         "step": 1,
+         "unit": "%",
+         "when": {
+          "field": "hasPattern",
+          "equals": true
+         },
+         "display": "text"
+        },
+        {
+         "id": "lab-grain",
+         "kind": "slider",
+         "words": "Grain",
+         "action": "brush.edit.lab_grain",
+         "valueKey": "labGrain",
+         "value": 0,
+         "min": 0,
+         "max": 100,
+         "step": 1,
+         "unit": "%",
+         "display": "text",
+         "when": {
+          "field": "canLabGrain",
+          "equals": true
+         }
+        }
+       ]
+      },
+      {
+       "id": "material",
+       "kind": "section",
+       "words": "Material",
+       "collapsible": false,
+       "when": {
+        "field": "hasMaterial",
+        "equals": true
+       },
+       "items": [
+        {
+         "id": "shine",
+         "kind": "slider",
+         "words": "Shine",
+         "action": "brush.edit.shine",
+         "valueKey": "shine",
+         "value": 65,
+         "min": 0,
+         "max": 100,
+         "step": 1,
+         "unit": "%",
+         "when": {
+          "field": "canShine",
+          "equals": true
+         },
+         "display": "text"
+        },
+        {
+         "id": "metal",
+         "kind": "slider",
+         "words": "Metal",
+         "action": "brush.edit.metal",
+         "valueKey": "metal",
+         "value": 15,
+         "min": 0,
+         "max": 100,
+         "step": 1,
+         "unit": "%",
+         "when": {
+          "field": "canShine",
+          "equals": true
+         },
+         "display": "text"
+        },
+        {
+         "id": "glow",
+         "kind": "slider",
+         "words": "Glow",
+         "action": "brush.edit.glow",
+         "valueKey": "glow",
+         "value": 50,
+         "min": 0,
+         "max": 100,
+         "step": 1,
+         "unit": "%",
+         "when": {
+          "field": "canGlow",
+          "equals": true
+         },
+         "display": "text"
+        },
+        {
+         "id": "lab-glow",
+         "kind": "slider",
+         "words": "Glow",
+         "action": "brush.edit.lab_glow",
+         "valueKey": "labGlow",
+         "value": 0,
+         "min": 0,
+         "max": 400,
+         "step": 1,
+         "unit": "%",
+         "display": "text",
+         "when": {
+          "field": "canLabGlow",
+          "equals": true
+         }
+        }
+       ]
+      },
+      {
+       "id": "dynamics",
+       "kind": "section",
+       "words": "Dynamics",
+       "collapsible": false,
+       "items": [
+        {
+         "id": "wobble",
+         "kind": "slider",
+         "words": "Wobble",
+         "action": "brush.edit.wobble",
+         "valueKey": "wobble",
+         "value": 0,
+         "min": 0,
+         "max": 100,
+         "step": 1,
+         "unit": "%",
+         "display": "text"
+        },
+        {
+         "id": "wobble-waves",
+         "kind": "slider",
+         "words": "Waves",
+         "action": "brush.edit.wobble_waves",
+         "valueKey": "wobbleWaves",
+         "value": 8,
+         "min": 1,
+         "max": 20,
+         "step": 1,
+         "when": {
+          "field": "hasWobble",
+          "equals": true
+         },
+         "display": "text"
+        },
+        {
+         "id": "wobble-direction",
+         "kind": "pills",
+         "words": "Wobble direction",
+         "action": "brush.edit.wobble_direction",
+         "valueKey": "wobbleDirection",
+         "value": "binormal",
+         "when": [
+          {
+           "field": "hasWobble",
+           "equals": true
+          },
+          {
+           "field": "canWobbleDirection",
+           "equals": true
+          }
+         ],
+         "choices": [
+          {
+           "value": "binormal",
+           "words": "Side"
+          },
+          {
+           "value": "normal",
+           "words": "Up"
+          },
+          {
+           "value": "omnidirectional",
+           "words": "Both"
+          }
+         ]
+        }
+       ],
+       "when": {
+        "field": "isLab",
+        "equals": false
+       }
+      }
+     ]
+    },
+    {
+     "id": "finish",
+     "kind": "row-group",
+     "words": "Finish",
+     "items": [
+      {
+       "id": "cancel",
+       "kind": "button",
+       "words": "Cancel",
+       "action": "brush.edit.cancel",
+       "icon": "close"
+      },
+      {
+       "id": "save",
+       "kind": "button",
+       "words": "{editorSaveLabel}",
+       "short": "Save",
+       "action": "brush.edit.save",
+       "icon": "save",
+       "primary": true,
+       "disabledWhen": {
+        "field": "editorSaveBlocked",
+        "equals": true
+       }
+      }
+     ]
+    }
+   ],
+   "states": [
+    {
+     "id": "brush-editor",
+     "row": 9,
+     "values": {
+      "editorSaveBlocked": false,
+      "canTipAngle": false,
+      "canWobbleDirection": true,
+      "hasWobble": true,
+      "canShine": true,
+      "canGlow": false,
+      "hasPattern": false,
+      "tipWidth": 100,
+      "startTaper": 0,
+      "endTaper": 0,
+      "wobble": 30,
+      "wobbleWaves": 8,
+      "wobbleDirection": "binormal",
+      "editorSaveLabel": "Save new",
+      "rocketShape": false,
+      "profile": "tube",
+      "shine": 65,
+      "metal": 15,
+      "pressure": true,
+      "hasMaterial": true,
+      "editorTab": "stroke",
+      "isLab": false,
+      "hasTexture": false,
+      "canLabDepth": false,
+      "canLabTwist": false,
+      "canLabScatter": false,
+      "canLabGrain": false,
+      "canLabGlow": false,
+      "labTaper": 20,
+      "labGlow": 0
+     }
+    },
+    {
+     "id": "brush-editor-pattern",
+     "row": 9,
+     "values": {
+      "editorSaveBlocked": false,
+      "canTipAngle": false,
+      "canWobbleDirection": false,
+      "hasWobble": false,
+      "canShine": false,
+      "canGlow": false,
+      "hasPattern": true,
+      "tipWidth": 100,
+      "startTaper": 10,
+      "endTaper": 10,
+      "wobble": 0,
+      "wobbleWaves": 8,
+      "wobbleDirection": "binormal",
+      "editorSaveLabel": "Save",
+      "rocketShape": true,
+      "rocketTip": "RECT",
+      "patternAmount": 50,
+      "patternAngle": 45,
+      "patternContrast": 100,
+      "pressure": true,
+      "hasMaterial": false,
+      "editorTab": "texture",
+      "isLab": false,
+      "hasTexture": true,
+      "canLabDepth": false,
+      "canLabTwist": false,
+      "canLabScatter": false,
+      "canLabGrain": false,
+      "canLabGlow": false,
+      "labTaper": 20,
+      "labGlow": 0
+     }
+    },
+    {
+     "id": "brush-editor-shape",
+     "row": 9,
+     "values": {
+      "editorSaveBlocked": false,
+      "canTipAngle": false,
+      "canWobbleDirection": true,
+      "hasWobble": true,
+      "canShine": true,
+      "canGlow": false,
+      "hasPattern": false,
+      "tipWidth": 100,
+      "startTaper": 0,
+      "endTaper": 0,
+      "wobble": 30,
+      "wobbleWaves": 8,
+      "wobbleDirection": "binormal",
+      "editorSaveLabel": "Save new",
+      "rocketShape": false,
+      "profile": "tube",
+      "shine": 65,
+      "metal": 15,
+      "pressure": true,
+      "hasMaterial": true,
+      "editorTab": "shape",
+      "isLab": false,
+      "hasTexture": false,
+      "canLabDepth": false,
+      "canLabTwist": false,
+      "canLabScatter": false,
+      "canLabGrain": false,
+      "canLabGlow": false,
+      "labTaper": 20,
+      "labGlow": 0
+     }
+    },
+    {
+     "id": "brush-editor-material",
+     "row": 9,
+     "values": {
+      "editorSaveBlocked": false,
+      "canTipAngle": false,
+      "canWobbleDirection": true,
+      "hasWobble": true,
+      "canShine": true,
+      "canGlow": false,
+      "hasPattern": false,
+      "tipWidth": 100,
+      "startTaper": 0,
+      "endTaper": 0,
+      "wobble": 30,
+      "wobbleWaves": 8,
+      "wobbleDirection": "binormal",
+      "editorSaveLabel": "Save new",
+      "rocketShape": false,
+      "profile": "tube",
+      "shine": 65,
+      "metal": 15,
+      "pressure": true,
+      "hasMaterial": true,
+      "editorTab": "material",
+      "isLab": false,
+      "hasTexture": false,
+      "canLabDepth": false,
+      "canLabTwist": false,
+      "canLabScatter": false,
+      "canLabGrain": false,
+      "canLabGlow": false,
+      "labTaper": 20,
+      "labGlow": 0
+     }
+    },
+    {
+     "id": "brush-editor-dynamics",
+     "row": 9,
+     "values": {
+      "editorSaveBlocked": false,
+      "canTipAngle": false,
+      "canWobbleDirection": true,
+      "hasWobble": true,
+      "canShine": true,
+      "canGlow": false,
+      "hasPattern": false,
+      "tipWidth": 100,
+      "startTaper": 0,
+      "endTaper": 0,
+      "wobble": 30,
+      "wobbleWaves": 8,
+      "wobbleDirection": "binormal",
+      "editorSaveLabel": "Save new",
+      "rocketShape": false,
+      "profile": "tube",
+      "shine": 65,
+      "metal": 15,
+      "pressure": true,
+      "hasMaterial": true,
+      "editorTab": "dynamics",
+      "isLab": false,
+      "hasTexture": false,
+      "canLabDepth": false,
+      "canLabTwist": false,
+      "canLabScatter": false,
+      "canLabGrain": false,
+      "canLabGlow": false,
+      "labTaper": 20,
+      "labGlow": 0
+     }
+    },
+    {
+     "id": "brush-editor-lab",
+     "row": 9,
+     "values": {
+      "editorSaveBlocked": false,
+      "canTipAngle": false,
+      "canWobbleDirection": true,
+      "hasWobble": true,
+      "canShine": true,
+      "canGlow": false,
+      "hasPattern": false,
+      "tipWidth": 100,
+      "startTaper": 0,
+      "endTaper": 0,
+      "wobble": 30,
+      "wobbleWaves": 8,
+      "wobbleDirection": "binormal",
+      "editorSaveLabel": "Save new",
+      "rocketShape": false,
+      "profile": "tube",
+      "shine": 65,
+      "metal": 15,
+      "pressure": true,
+      "hasMaterial": true,
+      "editorTab": "shape",
+      "isLab": true,
+      "hasTexture": true,
+      "canLabDepth": true,
+      "canLabTwist": true,
+      "canLabScatter": false,
+      "canLabGrain": true,
+      "labDepth": 100,
+      "labTwist": 0,
+      "labSpacing": 25,
+      "labScatter": 35,
+      "labGrain": 0,
+      "canLabGlow": false,
+      "labTaper": 20,
+      "labGlow": 0
+     }
+    }
+   ],
+   "back": "brush"
+  },
+  {
+   "id": "brush-size",
+   "title": "Brush size",
+   "icon": "brushsize",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "brush:size",
+    "brick:brushsize",
+    "pen:button-or-hold"
+   ],
+   "items": [
+    {
+     "id": "size",
+     "kind": "slider",
+     "words": "Brush size",
+     "action": "brush.size",
+     "valueKey": "size",
+     "value": 10,
+     "min": 2,
+     "max": 250,
+     "step": 1,
+     "unit": "mm",
+     "display": "text",
+     "labelHidden": true,
+     "when": {
+      "field": "rocketShape",
+      "equals": false
+     }
+    },
+    {
+     "id": "rocket-size",
+     "kind": "slider",
+     "words": "Brush size",
+     "action": "brush.size",
+     "valueKey": "size",
+     "value": 10,
+     "min": 1,
+     "max": 300,
+     "step": 1,
+     "unit": "mm",
+     "display": "text",
+     "labelHidden": true,
+     "when": {
+      "field": "rocketShape",
+      "equals": true
+     }
+    }
+   ],
+   "states": [
+    {
+     "id": "brush-size-popup",
+     "row": 10,
+     "placement": "brick",
+     "anchor": "brushsize",
+     "values": {
+      "size": 10,
+      "rocketShape": true,
+      "range": {
+       "min": 1,
+       "max": 300,
+       "step": 1
+      }
+     }
+    },
+    {
+     "id": "pen-quick-menu",
+     "row": 57,
+     "placement": "pointer",
+     "anchor": "pen",
+     "values": {
+      "size": 10,
+      "rocketShape": true,
+      "range": {
+       "min": 1,
+       "max": 300,
+       "step": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "brush-opacity",
+   "title": "Opacity",
+   "icon": "opacity",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "brick:opacity"
+   ],
+   "items": [
+    {
+     "id": "opacity",
+     "kind": "slider",
+     "words": "Opacity",
+     "action": "brush.opacity",
+     "valueKey": "opacity",
+     "value": 100,
+     "min": 5,
+     "max": 100,
+     "step": 1,
+     "unit": "%",
+     "display": "text",
+     "labelHidden": true
+    }
+   ],
+   "states": [
+    {
+     "id": "brush-opacity-popup",
+     "row": 10,
+     "placement": "brick",
+     "anchor": "opacity",
+     "values": {
+      "opacity": 95
+     }
+    }
+   ]
+  },
+  {
+   "id": "mirror",
+   "title": "Mirror",
+   "icon": "mirror",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "brick:mirror"
+   ],
+   "items": [
+    {
+     "id": "axis",
+     "kind": "tiles",
+     "columns": 5,
+     "words": "Mirror axis",
+     "action": "mirror.axis.toggle",
+     "valueKey": "axis",
+     "selectedValuesKey": "axes",
+     "value": "off",
+     "choices": [
+      {
+       "value": "off",
+       "words": "Off",
+       "action": "mirror.axis.clear"
+      },
+      {
+       "value": "x",
+       "words": "X",
+       "action": "mirror.axis.toggle"
+      },
+      {
+       "value": "y",
+       "words": "Y",
+       "action": "mirror.axis.toggle"
+      },
+      {
+       "value": "z",
+       "words": "Z",
+       "action": "mirror.axis.toggle"
+      },
+      {
+       "value": "view",
+       "words": "View",
+       "action": "mirror.match_view"
+      }
+     ]
+    }
+   ],
+   "states": [
+    {
+     "id": "mirror",
+     "row": 27,
+     "values": {
+      "axis": "off",
+      "axes": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "copy-brush-look",
+   "title": "Copy a Brush Look",
+   "icon": "pipette",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "brush:copy-look"
+   ],
+   "items": [
+    {
+     "id": "source",
+     "kind": "note",
+     "words": "{sourceType}"
+    },
+    {
+     "id": "colour",
+     "kind": "note",
+     "words": "Colour · {colour}"
+    },
+    {
+     "id": "size",
+     "kind": "note",
+     "words": "Size · {size}"
+    },
+    {
+     "id": "opacity",
+     "kind": "note",
+     "words": "Opacity · {opacity}"
+    },
+    {
+     "id": "material",
+     "kind": "note",
+     "words": "Material · {materialType}"
+    },
+    {
+     "id": "shine",
+     "kind": "note",
+     "words": "Shine · {shine}"
+    },
+    {
+     "id": "metal",
+     "kind": "note",
+     "words": "Metal · {metal}"
+    },
+    {
+     "id": "profile",
+     "kind": "note",
+     "words": "Profile · {profile}"
+    },
+    {
+     "id": "effect",
+     "kind": "note",
+     "words": "Effect · {shaderEffect}",
+     "when": {
+      "field": "shaderEffectPresent",
+      "equals": true
+     }
+    },
+    {
+     "id": "apply",
+     "kind": "button",
+     "words": "Apply to brush",
+     "action": "brush.look.apply"
+    }
+   ],
+   "states": [
+    {
+     "id": "copy-brush-look",
+     "row": 60,
+     "placement": "centre",
+     "values": {
+      "sourceType": "From a 3D line",
+      "colour": "#38bdf8",
+      "size": "50%",
+      "opacity": "100%",
+      "materialType": "shaded",
+      "shine": "65%",
+      "metal": "10%",
+      "profile": "round",
+      "shaderEffect": "none"
+     }
+    },
+    {
+     "id": "copy-brush-look-model",
+     "row": 60,
+     "placement": "centre",
+     "values": {
+      "sourceType": "From a model surface",
+      "colour": "#38bdf8",
+      "size": "50%",
+      "opacity": "100%",
+      "materialType": "shaded",
+      "shine": "65%",
+      "metal": "10%",
+      "profile": "round",
+      "shaderEffect": "none"
+     }
+    },
+    {
+     "id": "copy-brush-look-screen",
+     "row": 60,
+     "placement": "centre",
+     "values": {
+      "sourceType": "From the screen",
+      "colour": "#38bdf8",
+      "size": "50%",
+      "opacity": "100%",
+      "materialType": "shaded",
+      "shine": "65%",
+      "metal": "10%",
+      "profile": "round",
+      "shaderEffect": "none"
+     }
+    }
+   ]
+  }
+ ]
+}

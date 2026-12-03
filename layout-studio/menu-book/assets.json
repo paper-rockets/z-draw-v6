@@ -1,0 +1,908 @@
+{
+ "schema": 1,
+ "menus": [
+  {
+   "id": "model-library",
+   "title": "Model library",
+   "icon": "model",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "add:model-library"
+   ],
+   "items": [
+    {
+     "id": "collection-tabs",
+     "kind": "pills",
+     "words": "Model collection",
+     "valueKey": "libraryTab",
+     "value": "models",
+     "choices": [
+      {
+       "value": "models",
+       "words": "Models",
+       "go": "models",
+       "icon": "library"
+      },
+      {
+       "value": "saved",
+       "words": "Saved",
+       "go": "saved",
+       "icon": "save"
+      }
+     ]
+    },
+    {
+     "id": "search-models",
+     "kind": "field",
+     "words": "Search models",
+     "action": "models.search",
+     "input": "search",
+     "valueKey": "search",
+     "value": ""
+    },
+    {
+     "id": "import-bar",
+     "kind": "row-group",
+     "words": "Import a model",
+     "items": [
+      {
+       "id": "import-file",
+       "kind": "button",
+       "words": "Import a model",
+       "hint": "GLB, GLTF or OBJ",
+       "action": "models.import.file",
+       "icon": "import",
+       "short": "Import"
+      },
+      {
+       "id": "import-link",
+       "kind": "row",
+       "words": "Import from a link",
+       "go": "link",
+       "icon": "link",
+       "short": "Link"
+      }
+     ]
+    }
+   ],
+   "pages": {
+    "models": {
+     "items": [
+      {
+       "id": "preset-list",
+       "kind": "list",
+       "paged": true,
+       "words": "Models",
+       "source": "models.presets",
+       "dataKey": "presets",
+       "action": "models.select_preset",
+       "sample": [
+        {
+         "id": "pikachu",
+         "words": "Pikachu (HD)"
+        },
+        {
+         "id": "drawing-canvas",
+         "words": "Drawing Canvas"
+        }
+       ],
+       "emptyWords": "No models match your search.",
+       "rowActions": [
+        {
+         "id": "hide",
+         "words": "Hide model",
+         "action": "models.hide_preset"
+        }
+       ],
+       "display": "tiles",
+       "columns": 3
+      },
+      {
+       "id": "restore-hidden",
+       "kind": "button",
+       "words": "Bring back removed models",
+       "action": "models.restore_hidden",
+       "when": {
+        "field": "hasHiddenModels",
+        "equals": true
+       },
+       "icon": "undo"
+      },
+      {
+       "id": "more",
+       "kind": "section",
+       "words": "More",
+       "collapsible": true,
+       "items": [
+        {
+         "id": "load-choice",
+         "kind": "pills",
+         "words": "When loading",
+         "action": "models.load_mode",
+         "valueKey": "loadChoice",
+         "value": "add",
+         "choices": [
+          {
+           "value": "add",
+           "words": "Add to scene",
+           "action": "models.load_mode",
+           "icon": "add",
+           "short": "Add"
+          },
+          {
+           "value": "clear",
+           "words": "Replace scene",
+           "action": "models.load_mode",
+           "icon": "replace",
+           "short": "Replace"
+          }
+         ]
+        },
+        {
+         "id": "appearance",
+         "kind": "pills",
+         "words": "Appearance",
+         "action": "models.appearance",
+         "valueKey": "appearance",
+         "value": "texture",
+         "choices": [
+          {
+           "value": "texture",
+           "words": "Original colours",
+           "action": "models.appearance",
+           "icon": "palette",
+           "short": "Colour"
+          },
+          {
+           "value": "clay",
+           "words": "White clay",
+           "action": "models.appearance",
+           "icon": "gem",
+           "short": "Clay"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "saved": {
+     "items": [
+      {
+       "id": "saved-models",
+       "kind": "list",
+       "paged": true,
+       "words": "Saved models",
+       "source": "models.saved",
+       "dataKey": "savedModels",
+       "action": "models.select_saved",
+       "sample": [
+        {
+         "id": "saved-model",
+         "words": "My model",
+         "hint": "GLB"
+        }
+       ],
+       "emptyWords": "Imported models will appear here.",
+       "rowActions": [
+        {
+         "id": "delete",
+         "words": "Delete model",
+         "action": "models.delete_saved"
+        }
+       ],
+       "display": "tiles",
+       "columns": 3
+      },
+      {
+       "id": "more",
+       "kind": "section",
+       "words": "More",
+       "collapsible": true,
+       "items": [
+        {
+         "id": "load-choice",
+         "kind": "pills",
+         "words": "When loading",
+         "action": "models.load_mode",
+         "valueKey": "loadChoice",
+         "value": "add",
+         "choices": [
+          {
+           "value": "add",
+           "words": "Add to scene",
+           "action": "models.load_mode",
+           "icon": "add",
+           "short": "Add"
+          },
+          {
+           "value": "clear",
+           "words": "Replace scene",
+           "action": "models.load_mode",
+           "icon": "replace",
+           "short": "Replace"
+          }
+         ]
+        },
+        {
+         "id": "appearance",
+         "kind": "pills",
+         "words": "Appearance",
+         "action": "models.appearance",
+         "valueKey": "appearance",
+         "value": "texture",
+         "choices": [
+          {
+           "value": "texture",
+           "words": "Original colours",
+           "action": "models.appearance",
+           "icon": "palette",
+           "short": "Colour"
+          },
+          {
+           "value": "clay",
+           "words": "White clay",
+           "action": "models.appearance",
+           "icon": "gem",
+           "short": "Clay"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "link": {
+     "back": "models",
+     "items": [
+      {
+       "id": "model-url",
+       "kind": "field",
+       "words": "Model URL",
+       "action": "models.url.set",
+       "input": "url",
+       "valueKey": "modelUrl",
+       "value": ""
+      },
+      {
+       "id": "load-url",
+       "kind": "button",
+       "words": "Load",
+       "action": "models.import.url",
+       "disabledWhen": {
+        "field": "modelUrl",
+        "empty": true
+       },
+       "icon": "check"
+      }
+     ]
+    }
+   },
+   "states": [
+    {
+     "id": "model-library",
+     "row": 41,
+     "page": "models",
+     "values": {
+      "libraryTab": "models",
+      "loadChoice": "add",
+      "appearance": "texture",
+      "search": "",
+      "presets": [
+       "drawing_plane",
+       "kuromiv2_fixed_compressed",
+       "meshy_ai_cool_pusheen_0913045738_texture",
+       "meshy_ai_kiki_broomstick_low_p_0811060153_image_to_3d_texture",
+       "meshy_ai_nurse_pusheen_and_tin_0913064519_texture",
+       "meshy_ai_pusheen_baking_magic_0913065316_texture",
+       "meshy_ai_pusheen_cake_celebrat_0913065248_texture",
+       "cat_cuddly_toy_manga_anime_otaku_kawaii",
+       "cat_cuddly_toy_manga_anime_otaku_kawaii_draco_compressed",
+       "cinnamoroll",
+       "kuromi",
+       "kuromi_from_sanrio",
+       "kuromitoy",
+       "pusheen",
+       "pusheen_vs_noodle",
+       "sailormoon_casual_bun",
+       "son_goku_and_kintoun_nimbus",
+       "meshy_ai_bookish_cat_0913045659_texture",
+       "meshy_ai_bubblegum_dragon_0913050844_texture",
+       "meshy_ai_cozy_cat_family_0912215129_texture",
+       "meshy_ai_cozy_cat_reading_time_0912214543_texture",
+       "meshy_ai_cute_pink_axolotl_0913051211_texture",
+       "meshy_ai_love_cat_0913050415_texture",
+       "meshy_ai_low_poly_whale_prince_0811060243_texture",
+       "meshy_ai_nutella_cat_0913065234_texture",
+       "meshy_ai_prismatic_snail_0913050907_texture",
+       "meshy_ai_purrouette_0913065347_texture",
+       "meshy_ai_scooter_cat_0913065304_texture",
+       "meshy_ai_tiny_cat_magician_0913064508_texture",
+       "bulbasaur___pokemon",
+       "charizardpokemon",
+       "charmanderpokemon",
+       "lowpoly_pokemon_cherubi",
+       "ninetalespokemon",
+       "pikachuu",
+       "squirtle",
+       "two_happy_capybaras",
+       "akuro_fixed_compressed",
+       "meshy_ai_boltcloud_0913050911_texture",
+       "meshy_ai_neon_spiral_tail_cham_0913050914_texture",
+       "meshy_ai_rainbow_plush_monster_0913045931_texture",
+       "meshy_ai_starry_snuggle_0913051226_texture",
+       "meshy_ai_strawberry_samurai_bu_0913051202_texture",
+       "meshy_ai_whisker_artist_0913064530_texture",
+       "meshy_ai__0811060646_texture",
+       "meshy_ai_model_animation_walking_withskin",
+       "annie_the_witch",
+       "archaon_the_everchosen",
+       "black_mexican_skull_with_flower_pattern",
+       "foxy_lankybox",
+       "ghost_in_the_shell_geisha_mask",
+       "halloween",
+       "matilda",
+       "mexican_flower_skull",
+       "mexican_skull_with_flower_pattern",
+       "pom_pom_purin_1",
+       "this_model_is_cute_and_kawaii",
+       "meshy_ai_the_great_indoors_0913045820_texture",
+       "dutch_house",
+       "forest_house",
+       "house",
+       "house_09_cell_shading",
+       "house_cat",
+       "inubeko_ukiyo___kinkakuji_temple",
+       "korean_bakery",
+       "lowpoly_house",
+       "ountryside_house",
+       "pusheen_cafe",
+       "toon_houses_day_version",
+       "vianney_house_2",
+       "meshy_ai_orange_explorer_suv_0811060059_texture",
+       "meshy_ai_porco_rosso_savoia_s2_0811060710_image_to_3d_texture",
+       "meshy_ai_tachikoma_robot_0913051052_texture",
+       "meshy_ai_bluey_orange_car_0803173556_image_to_3d_texture",
+       "meshy_ai_fuchikoma_0913051043_texture",
+       "akira_motorcycle",
+       "car_house",
+       "ghost_in_the_shell_tachikoma",
+       "kanedas_bike_akira",
+       "stylized_ww1_plane"
+      ],
+      "savedModels": [],
+      "hasHiddenModels": false
+     }
+    },
+    {
+     "id": "model-library-saved-tab",
+     "row": 41,
+     "page": "saved",
+     "values": {
+      "libraryTab": "saved",
+      "loadChoice": "add",
+      "appearance": "texture",
+      "search": "",
+      "presets": [],
+      "savedModels": [],
+      "hasHiddenModels": false
+     }
+    },
+    {
+     "id": "model-library-import-link",
+     "row": 41,
+     "page": "link",
+     "values": {
+      "libraryTab": "models",
+      "loadChoice": "add",
+      "appearance": "texture",
+      "modelUrl": "https://example.com/model.glb",
+      "presets": [],
+      "savedModels": [],
+      "hasHiddenModels": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "model-import",
+   "title": "Import a 3D model",
+   "icon": "model",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "add:import-model",
+    "models.import.file"
+   ],
+   "items": [],
+   "pages": {
+    "choose": {
+     "items": [
+      {
+       "id": "choose-file",
+       "kind": "button",
+       "words": "Choose a file",
+       "hint": "GLB, GLTF, OBJ, FBX, STL, PLY, DAE or 3DS",
+       "action": "models.import.choose_file",
+       "icon": "import"
+      }
+     ]
+    },
+    "inspect": {
+     "back": "choose",
+     "items": [
+      {
+       "id": "preview",
+       "kind": "field",
+       "words": "Model preview",
+       "widget": "model-preview",
+       "valueKey": "previewModel"
+      },
+      {
+       "id": "preview-bar",
+       "kind": "row-group",
+       "words": "Preview controls",
+       "items": [
+        {
+         "id": "preview-spin",
+         "kind": "button",
+         "words": "Spin / Pause",
+         "action": "model_preview.toggle_spin",
+         "icon": "rotate",
+         "short": "Spin"
+        },
+        {
+         "id": "preview-wireframe",
+         "kind": "button",
+         "words": "Toggle wireframe",
+         "action": "model_preview.toggle_wireframe",
+         "icon": "edge",
+         "short": "Wires"
+        },
+        {
+         "id": "preview-camera",
+         "kind": "button",
+         "words": "Reset camera",
+         "action": "model_preview.reset_camera",
+         "icon": "camera",
+         "short": "Fit"
+        }
+       ]
+      },
+      {
+       "id": "load-choice",
+       "kind": "pills",
+       "words": "When loading",
+       "action": "models.load_mode",
+       "valueKey": "loadChoice",
+       "value": "add",
+       "choices": [
+        {
+         "value": "add",
+         "words": "Add to scene",
+         "action": "models.load_mode",
+         "icon": "add",
+         "short": "Add"
+        },
+        {
+         "value": "clear",
+         "words": "Replace scene",
+         "action": "models.load_mode",
+         "icon": "replace",
+         "short": "Replace"
+        },
+        {
+         "value": "guide",
+         "words": "Drawing guide",
+         "action": "models.load_mode",
+         "icon": "guide",
+         "short": "Guide"
+        }
+       ]
+      },
+      {
+       "id": "model-size",
+       "kind": "slider",
+       "words": "Model size",
+       "action": "models.size",
+       "valueKey": "size",
+       "value": 1,
+       "min": 0.25,
+       "max": 4,
+       "step": 0.05,
+       "unit": "×",
+       "input": "number",
+       "icon": "size"
+      },
+      {
+       "id": "surface-detail",
+       "kind": "row-group",
+       "words": "Surface and detail",
+       "items": [
+        {
+         "id": "surface",
+         "kind": "pills",
+         "words": "Surface",
+         "action": "models.appearance",
+         "valueKey": "appearance",
+         "value": "texture",
+         "choices": [
+          {
+           "value": "texture",
+           "words": "Original colours",
+           "action": "models.appearance",
+           "icon": "palette",
+           "short": "Colour"
+          },
+          {
+           "value": "clay",
+           "words": "White clay",
+           "action": "models.appearance",
+           "icon": "gem",
+           "short": "Clay"
+          }
+         ]
+        },
+        {
+         "id": "detail-choice",
+         "kind": "pills",
+         "words": "Detail",
+         "action": "models.detail_mode",
+         "valueKey": "detailChoice",
+         "value": "lighten",
+         "choices": [
+          {
+           "value": "lighten",
+           "words": "Reduce detail",
+           "action": "models.detail_mode",
+           "icon": "shrink",
+           "short": "Reduce"
+          },
+          {
+           "value": "keep",
+           "words": "Keep full detail",
+           "action": "models.detail_mode",
+           "icon": "arrows-out",
+           "short": "Full"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "triangle-share",
+       "kind": "slider",
+       "words": "Triangles to keep",
+       "action": "models.triangle_share",
+       "valueKey": "keepPct",
+       "value": 100,
+       "min": 10,
+       "max": 100,
+       "step": 5,
+       "unit": "%",
+       "input": "number",
+       "when": {
+        "field": "detailChoice",
+        "equals": "lighten"
+       },
+       "icon": "triangle"
+      },
+      {
+       "id": "estimate-lighten",
+       "kind": "note",
+       "words": "Estimate: about {estimateTriangles} triangles (now {nowTriangles}).",
+       "interactive": false,
+       "when": {
+        "field": "detailChoice",
+        "equals": "lighten"
+       }
+      },
+      {
+       "id": "estimate-full",
+       "kind": "note",
+       "words": "Full detail: {nowTriangles} triangles.",
+       "interactive": false,
+       "when": {
+        "field": "detailChoice",
+        "equals": "keep"
+       }
+      },
+      {
+       "id": "model-name",
+       "kind": "field",
+       "words": "Model name",
+       "action": "models.name.set",
+       "input": "text",
+       "valueKey": "name",
+       "value": "Pikachu",
+       "labelHidden": true
+      },
+      {
+       "id": "add-model",
+       "kind": "button",
+       "words": "Add to scene",
+       "action": "models.import.commit",
+       "icon": "check",
+       "short": "Add"
+      }
+     ]
+    }
+   },
+   "states": [
+    {
+     "id": "import-model",
+     "row": 42,
+     "page": "choose",
+     "values": {
+      "loadChoice": "add"
+     }
+    },
+    {
+     "id": "inspect-model-file",
+     "row": 42,
+     "page": "inspect",
+     "values": {
+      "loadChoice": "add",
+      "name": "Pikachu",
+      "previewModel": "public/models/pikachu.glb",
+      "size": 1,
+      "appearance": "texture",
+      "detailChoice": "lighten",
+      "keepPct": 100
+     }
+    },
+    {
+     "id": "import-model-detail",
+     "row": 42,
+     "page": "inspect",
+     "values": {
+      "loadChoice": "add",
+      "name": "Pikachu",
+      "previewModel": "public/models/pikachu.glb",
+      "size": 1,
+      "appearance": "texture",
+      "detailChoice": "lighten",
+      "keepPct": 70
+     }
+    },
+    {
+     "id": "import-model-orientation-flip",
+     "row": 42,
+     "page": "inspect",
+     "values": {
+      "loadChoice": "add",
+      "name": "Pikachu",
+      "previewModel": "public/models/pikachu.glb",
+      "size": 1,
+      "appearance": "texture",
+      "detailChoice": "lighten",
+      "keepPct": 100
+     }
+    }
+   ]
+  },
+  {
+   "id": "reference-board",
+   "title": "Reference board",
+   "icon": "image",
+   "surface": "board",
+   "width": "normal",
+   "opensFrom": [
+    "add:reference"
+   ],
+   "items": [
+    {
+     "id": "upload-bar",
+     "kind": "row-group",
+     "words": "Add a picture",
+     "items": [
+      {
+       "id": "add-picture",
+       "kind": "button",
+       "words": "Upload image",
+       "action": "reference.upload",
+       "icon": "import",
+       "short": "Upload"
+      },
+      {
+       "id": "paste-picture",
+       "kind": "button",
+       "words": "Paste image",
+       "hint": "Ctrl+V",
+       "action": "reference.paste",
+       "icon": "paste",
+       "short": "Paste"
+      }
+     ]
+    },
+    {
+     "id": "pictures",
+     "kind": "list",
+     "words": "Reference pictures",
+     "source": "reference.pictures",
+     "dataKey": "pictures",
+     "action": "reference.select",
+     "sample": [
+      {
+       "id": "reference-picture",
+       "words": "Reference picture"
+      }
+     ],
+     "emptyWords": "Upload an image or press Ctrl+V to paste one.",
+     "display": "tiles",
+     "columns": 3
+    },
+    {
+     "id": "opacity",
+     "kind": "slider",
+     "words": "Opacity",
+     "action": "reference.opacity",
+     "valueKey": "opacityPct",
+     "value": 100,
+     "min": 5,
+     "max": 100,
+     "step": 5,
+     "unit": "%",
+     "input": "number",
+     "when": {
+      "field": "hasSelection",
+      "equals": true
+     },
+     "icon": "opacity"
+    },
+    {
+     "id": "picture-size",
+     "kind": "slider",
+     "words": "Size",
+     "action": "reference.size",
+     "valueKey": "scale",
+     "value": 1,
+     "min": 0.2,
+     "max": 3,
+     "step": 0.1,
+     "unit": "×",
+     "input": "number",
+     "when": {
+      "field": "hasSelection",
+      "equals": true
+     },
+     "icon": "size"
+    },
+    {
+     "id": "trace-sheet",
+     "kind": "button",
+     "words": "Trace in 3D",
+     "action": "reference.to_sheet",
+     "when": {
+      "field": "hasSelection",
+      "equals": true
+     },
+     "icon": "sheet"
+    },
+    {
+     "id": "turn-bar",
+     "kind": "row-group",
+     "words": "Turn and reset",
+     "when": {
+      "field": "hasSelection",
+      "equals": true
+     },
+     "items": [
+      {
+       "id": "turn-picture",
+       "kind": "button",
+       "words": "Turn 90°",
+       "action": "reference.rotate_90",
+       "icon": "rotate",
+       "short": "Turn 90"
+      },
+      {
+       "id": "reset-picture",
+       "kind": "button",
+       "words": "Reset size and turn",
+       "action": "reference.reset",
+       "icon": "undo",
+       "short": "Reset"
+      }
+     ]
+    },
+    {
+     "id": "grayscale",
+     "kind": "switch",
+     "words": "Grayscale",
+     "action": "reference.grayscale",
+     "valueKey": "grayscale",
+     "value": false,
+     "when": {
+      "field": "hasSelection",
+      "equals": true
+     },
+     "icon": "contrast"
+    },
+    {
+     "id": "invert",
+     "kind": "switch",
+     "words": "Invert",
+     "action": "reference.invert",
+     "valueKey": "invert",
+     "value": false,
+     "when": {
+      "field": "hasSelection",
+      "equals": true
+     },
+     "icon": "invert"
+    },
+    {
+     "id": "pin-picture",
+     "kind": "switch",
+     "words": "Pin picture",
+     "action": "reference.pin",
+     "valueKey": "pinned",
+     "value": false,
+     "when": {
+      "field": "hasSelection",
+      "equals": true
+     },
+     "icon": "pin"
+    },
+    {
+     "id": "remove-picture",
+     "kind": "button",
+     "words": "Remove image",
+     "action": "reference.remove",
+     "when": {
+      "field": "hasSelection",
+      "equals": true
+     },
+     "icon": "trash"
+    }
+   ],
+   "states": [
+    {
+     "id": "reference-pictures-board",
+     "row": 70,
+     "values": {
+      "pictures": [],
+      "hasSelection": false,
+      "opacityPct": 100,
+      "scale": 1,
+      "grayscale": false,
+      "invert": false,
+      "pinned": false
+     }
+    },
+    {
+     "id": "reference-picture-loaded",
+     "row": 70,
+     "values": {
+      "pictures": [
+       "reference-picture"
+      ],
+      "hasSelection": true,
+      "opacityPct": 80,
+      "scale": 1,
+      "grayscale": false,
+      "invert": false,
+      "pinned": false
+     }
+    },
+    {
+     "id": "reference-picture-options",
+     "row": 70,
+     "values": {
+      "pictures": [
+       "reference-picture"
+      ],
+      "hasSelection": true,
+      "opacityPct": 65,
+      "scale": 1.4,
+      "grayscale": true,
+      "invert": false,
+      "pinned": true
+     }
+    }
+   ]
+  }
+ ]
+}

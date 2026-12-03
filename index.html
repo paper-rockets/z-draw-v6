@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+      // Owner 2026-10-21: no phone layout. A phone shows the desktop layout at 120% of Chrome's desktop view
+      // (S25 Ultra desktop view = 1089 px wide, so the page is laid out 908 px wide). Tablets and PCs are untouched.
+      // Owner 2026-10-23: the whole app 20% bigger on phones, so 908 / 1.2 = 757 px wide (MainActivity also turns off
+      // the system text zoom, which grew text without its boxes).
+      (function () {
+        // Owner 2026-10-25: Settings > Look > App size (80 / 90 / 100 / 110 / 120 %, src/shell/appSize.ts; 80 and 90 added 2026-10-26).
+        // 100 % is the 757 width above; 110 % lays the page out 757 / 1.1 = 688 wide, 120 % = 631 wide.
+        // Owner 2026-11-13 (look issue 3, "Bigger default"): on a phone the app showed at about half size, so menus were
+        // small for a finger. Phones now start from 631 wide (what 120 % gave before), about 20% bigger; App size still
+        // scales from there. PCs and tablets keep the 757 base, so they do not change.
+        var PHONE_BASE = 631;
+        var appSize = function () {
+          var size = 100;
+          try { size = Number(localStorage.getItem('zd_app_size')) || 100; } catch (e) {}
+          if (size !== 80 && size !== 90 && size !== 110 && size !== 120) size = 100;
+          return size;
+        };
+        var phoneLayoutWidth = function () {
+          return Math.round(PHONE_BASE * 100 / appSize());
+        };
+        var shortSide = Math.min(screen.width, screen.height);
+        var touch = navigator.maxTouchPoints > 0;
+        if (!touch || shortSide > 600) {
+          // Owner 2026-10-26: no differences between phone and PC, so App size works here too. A PC or tablet
+          // ignores the page width, so the whole page is zoomed instead (100 / 110 / 120 %).
+          var applyZoom = function () {
+            var z = appSize() / 100;
+            var root = document.documentElement.style;
+            root.zoom = z === 1 ? '' : String(z);
+            // The zoom also grows the page's own window-sized height and width; shrink them back so it still fits.
+            root.height = z === 1 ? '' : 'calc(100dvh / ' + z + ')';
+            root.width = z === 1 ? '' : 'calc(100vw / ' + z + ')';
+            window.dispatchEvent(new Event('resize'));
+          };
+          window.zdApplyPageWidth = applyZoom;
+          applyZoom();
+          return;
+        }
+        var upright = screen.height >= screen.width;
+        var width = upright ? phoneLayoutWidth() : Math.round(phoneLayoutWidth() * Math.max(screen.width, screen.height) / shortSide);
+        var meta = document.querySelector('meta[name="viewport"]');
+        var set = function (w) { meta.setAttribute('content', 'width=' + w + ', viewport-fit=cover'); };
+        // Owner 2026-10-22: tapping Full screen blew the page up (Chrome dropped the 908 width) and left the
+        // camera strip black. So the width is set again from scratch every time full screen or the screen turns,
+        // and each time the phone tells the dev server log what it got (line starts with [viewport]).
+        var report = function (when) {
+          try {
+            var probe = document.createElement('div');
+            probe.style.cssText = 'position:fixed;top:0;height:env(safe-area-inset-top,0px);visibility:hidden';
+            document.documentElement.appendChild(probe);
+            var safeTop = probe.getBoundingClientRect().height;
+            probe.remove();
+            fetch('/__dev-log', { method: 'POST', keepalive: true, body: JSON.stringify({ kind: 'viewport', message: when +
+              ' inner ' + innerWidth + 'x' + innerHeight + ' screen ' + screen.width + 'x' + screen.height +
+              ' dpr ' + devicePixelRatio + ' fs ' + !!document.fullscreenElement + ' safeTop ' + safeTop +
+              ' meta "' + meta.getAttribute('content') + '"' }) }).catch(function () {});
+          } catch (e) {}
+        };
+        var targetWidth = function () {
+          var up = screen.height >= screen.width;
+          return up ? phoneLayoutWidth() : Math.round(phoneLayoutWidth() * Math.max(screen.width, screen.height) / Math.min(screen.width, screen.height));
+        };
+        // Owner 2026-10-25, measured on an emulated S25 Ultra (scripts/check-s25-fs-viewport.mjs): in browser full
+        // screen Chrome ignores this width completely (the page stays 412 wide), so phones get no full screen
+        // button (src/shell/phoneScreen.ts). The APK has no browser full screen.
+        var apply = function (when) {
+          var target = targetWidth();
+          set(target);
+          // Chrome's own page zoom (phone settings) makes the page narrower than asked: measure and ask for more.
+          setTimeout(function () {
+            var got = window.innerWidth;
+            if (got > 0 && Math.abs(got - target) > 8) set(Math.round(target * target / got));
+            setTimeout(function () { report(when); }, 300);
+          }, 120);
+        };
+        set(width);
+        // Settings calls this after the App size choice changes, so the new size shows at once.
+        window.zdApplyPageWidth = function () { apply('app-size'); };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { apply('load'); }); else apply('load');
+        // Owner 2026-10-25: full screen still dropped the page to the narrow phone width. Chrome resizes a moment
+        // after the full screen event, so the width is set again right away and twice more after it settles.
+        ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) {
+          document.addEventListener(ev, function () {
+            var when = document.fullscreenElement ? 'fullscreen-on' : 'fullscreen-off';
+            apply(when);
+            setTimeout(function () { apply(when + '-later'); }, 400);
+            setTimeout(function () { apply(when + '-settled'); }, 1000);
+          });
+        });
+        window.addEventListener('orientationchange', function () { setTimeout(function () { apply('turned'); }, 300); });
+        // The app has no phone layout (owner 2026-10-25) and is laid out for this width, so whenever the page width
+        // drifts from it (full screen, back from another app, a resize) it is set again, at most twice a second.
+        var lastGuard = 0;
+        var guard = function (when) {
+          var now = Date.now();
+          if (now - lastGuard < 500 || !(window.innerWidth > 0) || Math.abs(window.innerWidth - targetWidth()) <= 8) return;
+          lastGuard = now;
+          apply(when);
+        };
+        window.addEventListener('resize', function () { guard('resized-narrow'); });
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) guard('shown-narrow'); });
+      })();
+    </script>
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Taekta Draw" />
+    <meta name="application-name" content="Taekta Draw" />
+    <meta name="theme-color" content="#0c0e14" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="alternate icon" type="image/png" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="./icons/icon-512.png" />
+    <title>Taekta Draw — 3D Sketching</title>
+    <meta name="description" content="Draw in 3D space or paint directly on models. Taekta Draw is a touch-first studio for stylus, tablet, desktop, local projects, and export." />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <link rel="canonical" href="https://paper-rockets.github.io/V20/" />
+    <meta property="og:title" content="Taekta Draw — 3D Sketching" />
+    <meta property="og:description" content="A touch-first 3D drawing and surface-painting studio for stylus, tablet, and desktop." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://paper-rockets.github.io/V20/" />
+    <meta property="og:site_name" content="Taekta Draw" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Taekta Draw — 3D Sketching" />
+    <meta name="twitter:description" content="A touch-first 3D drawing and surface-painting studio for stylus, tablet, and desktop." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Taekta Draw",
+        "applicationCategory": "GraphicsApplication",
+        "operatingSystem": "Web",
+        "url": "https://paper-rockets.github.io/V20/",
+        "description": "A touch-first studio for drawing in 3D space and painting directly on 3D models.",
+        "featureList": [
+          "3D spatial drawing",
+          "Surface painting on imported 3D models",
+          "Stylus and touch input",
+          "Local project storage",
+          "GLB and image export"
+        ]
+      }
+    </script>
+    <!-- Self-hosted Fonts & Draco Runtime -->
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <script src="/draco/draco_encoder.js"></script>
+    <script src="/draco/draco_decoder.js"></script>
+  </head>
+  <body class="bg-[#0c0e14] text-neutral-200 overflow-hidden select-none">
+    <div id="root" class="w-full h-full"></div>
+    <noscript>
+      <main>
+        <h1>Taekta Draw</h1>
+        <p>Draw in 3D space or paint directly on 3D models with a touch-first creative studio for stylus, tablet, and desktop.</p>
+        <p>Enable JavaScript to launch the studio.</p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

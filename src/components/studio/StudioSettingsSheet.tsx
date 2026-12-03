@@ -1,0 +1,61 @@
+import React from 'react';
+import {type AppSize} from '../../shell/appSize';
+import {type LayoutSlot} from '../../shell/savedLayouts';
+import {type RecoveryCopyInfo, type StorageEstimateInfo, type AutoSaveMetaInfo} from '../../utils/storagePermission';
+import {SettingsBook} from './SettingsBook';
+import type {PathTracingProgressInfo, PostProcessSettings} from '../../types';
+
+export interface StudioSettingsSheetProps {
+  theme: 'light' | 'dark';
+  uiTheme?: 'light' | 'grey' | 'mid' | 'dark';
+  onSetTheme: (theme: 'light' | 'grey' | 'mid' | 'dark') => void;
+  isStylusDetected?: boolean;
+  uiScale?: number;
+  onUiScaleChange?: (scale: number | null) => void;
+  uiScaleIsAuto?: boolean;
+  fingerDraw: boolean;
+  onToggleFingerDraw: (on: boolean) => void;
+  disableContextMenu?: boolean;
+  onToggleDisableContextMenu?: () => void;
+  soundEnabled?: boolean;
+  onToggleSound?: () => void;
+  showGrid?: boolean;
+  onToggleGrid?: () => void;
+  showPlane?: boolean;
+  onTogglePlane?: () => void;
+  canvasFormat?: 'portrait' | 'square' | 'landscape' | 'custom';
+  onCanvasFormatChange?: (format: 'portrait' | 'square' | 'landscape') => void;
+  canvasWidth?: number;
+  canvasHeight?: number;
+  onCanvasSizeChange?: (width: number, height: number) => void;
+  canvasTransparency?: number;
+  onCanvasTransparencyChange?: (transparency: number) => void;
+  canvasColor?: string;
+  onCanvasColorChange?: (color: string) => void;
+  onClearCanvas?: () => void;
+  modelDisplayMode: 'texture' | 'clay';
+  onSetModelDisplayMode: (mode: 'texture' | 'clay') => void;
+  onOpenExport?: () => void;
+  onOpenClipboard?: () => void;
+  isStoragePersistent?: boolean;
+  onRequestStoragePermission?: () => Promise<boolean>;
+  storageEstimate?: StorageEstimateInfo | null;
+  autoSaveMeta?: AutoSaveMetaInfo;
+  onRestoreAutoSave?: () => void;
+  recoveryCopies?: RecoveryCopyInfo[];
+  onRecoverCopy?: (key: string) => void;
+  showStats?: boolean;
+  onToggleStats?: (show: boolean) => void;
+  onOpenTour?: () => void;
+  keepModelsOnGround?: boolean;
+  onSetKeepModelsOnGround?: (keep: boolean) => void;
+  skyCoversTheme?: boolean;
+  onOpenProjects?: () => void;
+  /** Picture tab (was the Picture quality menu): the post-process settings and what changes them. */
+  postSettings?: PostProcessSettings;
+  setPostSettings?: React.Dispatch<React.SetStateAction<PostProcessSettings>>;
+  onRecalculateNormals?: () => number | void;
+  pathTracingProgress?: PathTracingProgressInfo | null;
+}
+
+export const StudioSettingsSheet: React.FC<StudioSettingsSheetProps> = props => <SettingsBook {...props} />;

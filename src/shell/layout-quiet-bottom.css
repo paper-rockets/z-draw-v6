@@ -1,0 +1,164 @@
+/* Step 4: bottom middle = one strip for the current job. Draw: Sheet + Surface / In the air (+ Add, Assist).
+   Select: the selection bar takes the same place. Only when <html data-layout="quiet">. */
+html[data-layout='quiet'] {
+  --zd-dock-space: calc(var(--zd-safe-bottom) + 16px + 52px + 12px);
+}
+html[data-layout='quiet'] .paperrocket-bottom-dock .zd-dock {
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  background: var(--zd-surface);
+  border-radius: var(--zd-bar-radius);
+  box-shadow: var(--zd-shadow);
+}
+html[data-layout='quiet'] .zd-dock .zd-plane.paperrocket-plane-widget {
+  position: static;
+  width: auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+html[data-layout='quiet'] .zd-dock .zd-btn.zd-plane-handle,
+html[data-layout='quiet'] .zd-dock .zd-btn.zd-plane-off {
+  flex-direction: row;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  white-space: nowrap;
+  font-size: var(--text-menu-body);
+  border-radius: 12px;
+}
+html[data-layout='quiet'] .zd-dock .zd-plane-off br { display: none; }
+html[data-layout='quiet'] .zd-dock .zd-dock-bar {
+  height: auto;
+  padding: 0;
+  gap: 6px;
+  align-items: center;
+  display: flex;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+html[data-layout='quiet'] .zd-dock .zd-dock-bar::before {
+  content: '';
+  width: 1px;
+  height: 26px;
+  background: var(--zd-divider);
+}
+html[data-layout='quiet'] .zd-dock .zd-dock-cell {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  gap: 0;
+  border-radius: 12px;
+}
+html[data-layout='quiet'] .zd-dock .zd-dock-cell::before,
+html[data-layout='quiet'] .zd-dock .zd-dock-cell::after { display: none; }
+html[data-layout='quiet'] .zd-dock .zd-dock-cell .zd-label,
+html[data-layout='quiet'] .zd-dock .zd-dock-sub { display: none; }
+html[data-layout='quiet'] .zd-dock .zd-dock-cell svg { width: 22px; height: 22px; }
+html[data-layout='quiet'] .zd-dock .zd-dock-cell[data-active='true'] { background: var(--zd-selected); }
+
+/* Surface / In the air choice */
+html[data-layout='quiet'] .zd-qseg {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--zd-inset);
+}
+html[data-layout='quiet'] .zd-qseg button {
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-size: var(--text-menu-body);
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--zd-text-2);
+}
+html[data-layout='quiet'] .zd-qseg button[aria-pressed='true'] {
+  background: var(--zd-surface);
+  color: var(--zd-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Select job: the selection bar sits in the strip's place and the draw strip steps aside. */
+html[data-layout='quiet']:has([data-selection-action-bar]) .paperrocket-bottom-dock .zd-dock,
+html[data-layout='quiet']:has([data-quiet-guide]) .paperrocket-bottom-dock .zd-dock { display: none; }
+html[data-layout='quiet'] .zd-selection-bar {
+  bottom: calc(var(--zd-safe-bottom) + 16px);
+  top: auto;
+}
+html[data-layout='quiet']:has(.zd-applayout-bar) .zd-selection-bar { bottom: calc(var(--zd-safe-bottom) + 16px + 64px); }
+
+
+/* Tablet portrait: the gizmo menus open leftwards from the puck over the bottom centre, so the selection bar sits left of that area (still clear of the left toolbar when its menu opens). */
+@media (min-width: 700px) and (orientation: portrait) {
+  html[data-layout='quiet'] .zd-selection-bar { left: 190px; transform: none; max-width: calc(100vw - 190px - 2 * var(--zd-gap)); }
+}
+
+/* Phone (as the mock): the strip sits at the bottom edge; Undo/Redo and Reset view ride one row above it. */
+@media (max-width: 699px) {
+  html[data-layout='quiet'] { --zd-dock-space: calc(var(--zd-safe-bottom) + 8px + 52px + 12px + 52px + 8px); }
+  html[data-layout='quiet'] .paperrocket-bottom-dock .zd-dock,
+  html[data-layout='quiet'] .zd-selection-bar { bottom: calc(var(--zd-safe-bottom) + var(--zd-gap)); }
+  :root[data-layout='quiet'] .zd-qhistory,
+  :root[data-layout='quiet'] .zd-btn.zd-reset-view { bottom: calc(var(--zd-safe-bottom) + var(--zd-gap) + 64px); }
+  html[data-layout='quiet'] .jn-wrap { bottom: calc(var(--zd-safe-bottom) + var(--zd-gap) + 120px); }
+  /* Owner 2026-10-26: nothing hides on narrow screens (the Where button and the sheet name used to). */
+}
+
+
+/* Guide strip (the Guide HUD): same place and look as the other strips; Done = draw on the guide, Cancel = let go. */
+html[data-layout='quiet'] #paperrocket-guide-control-bar {
+  bottom: calc(var(--zd-safe-bottom) + 16px) !important;
+  background: var(--zd-surface) !important;
+  border: 0 !important;
+  border-radius: var(--zd-bar-radius) !important;
+  box-shadow: var(--zd-shadow) !important;
+  backdrop-filter: none !important;
+  color: var(--zd-text) !important;
+  padding: 4px !important;
+  gap: 6px !important;
+}
+/* Owner 2026-10-31: with the toolbar placed from the studio, the In air / Sheet / On model bar sits at the bottom and covered
+   Move handles / Done / Cancel on the phone. The guide strip rides above it, like the "drawing on the guide" pill. */
+html[data-layout='quiet']:has(.zd-applayout-bar) #paperrocket-guide-control-bar:not([data-guide-drawing='true']) {
+  bottom: calc(var(--zd-safe-bottom) + 16px + 64px) !important;
+}
+/* Phone width: the name badge goes (the Select menu and the 3D guide label already say what is picked) and the strip leans right,
+   so it fits and leaves the left column (Undo / Redo) free. */
+@media (max-width: 480px) {
+  html[data-layout='quiet']:has(.zd-applayout-bar) #paperrocket-guide-control-bar:not([data-guide-drawing='true']) {
+    left: calc(50% + 34px) !important; max-width: calc(100vw - 92px) !important;
+  }
+  html[data-layout='quiet']:has(.zd-applayout-bar) #paperrocket-guide-control-bar:not([data-guide-drawing='true']) > div:first-child { display: none; }
+  html[data-layout='quiet']:has(.zd-applayout-bar) #paperrocket-guide-control-bar:not([data-guide-drawing='true']) button[data-guide-action='dismiss-guide'] { padding: 0 8px; }
+  html[data-layout='quiet']:has(.zd-applayout-bar) #paperrocket-guide-control-bar:not([data-guide-drawing='true']) button[data-guide-action='draw-on-guide'] { padding: 0 12px; }
+}
+html[data-layout='quiet'] #paperrocket-guide-control-bar > div:first-child { background: transparent; border: 0; color: var(--zd-text-2); }
+html[data-layout='quiet'] #paperrocket-guide-control-bar button {
+  min-height: 44px; border-radius: 12px; border: 0 !important; box-shadow: none !important;
+  background: transparent !important; color: var(--zd-text) !important; opacity: 1 !important;
+}
+html[data-layout='quiet'] #paperrocket-guide-control-bar button[data-guide-action='draw-on-guide'] {
+  background: var(--zd-text) !important; color: var(--zd-surface) !important; padding: 0 18px;
+}
+html[data-layout='quiet'] #paperrocket-guide-control-bar button[data-guide-action='dismiss-guide'] { padding: 0 14px; }
+/* "Drawing on the guide" pill: the mode strip (Air / Sheet / Surface) stays at the bottom, so this pill sits just above it
+   instead of on top of it. */
+html[data-layout='quiet'] #paperrocket-guide-control-bar[data-guide-drawing='true'] {
+  bottom: calc(var(--zd-safe-bottom) + 16px + 64px) !important;
+}
+
+/* Quiet look: the Sheet button reads like the mock (squares icon, bold name, small caret). */
+html[data-layout='quiet'] .zd-dock .zd-btn.zd-plane-handle { color: var(--zd-text); font-size: var(--text-menu-body); }
+html[data-layout='quiet'] .zd-dock .zd-plane-handle .zd-label { font-size: var(--text-menu-body); font-weight: 600; letter-spacing: -0.01em; }
+html[data-layout='quiet'] .zd-dock .zd-plane-handle .zd-qsheet-caret { color: var(--zd-text-2); width: 14px; height: 14px; }
+html[data-layout='quiet'] .zd-dock .zd-plane-handle .zd-qsheet-icon { width: 22px; height: 22px; }
+html[data-layout='quiet'] .zd-dock .zd-btn.zd-plane-handle:not([data-active='true']) { background: transparent; }
+
+
+/* The View menu stays open with the navigator showing (to preview a choice), so menus must sit above the navigator or they hide its pills. The gizmo gear (45) and puck options (46) stay above. */
+html[data-layout='quiet'] .app-menu.m-surface-menu { z-index: 49; }

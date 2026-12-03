@@ -1,0 +1,158 @@
+/* The one on-screen selection highlight. Cyan is the product's selection colour (DESIGN.md). */
+.selection-frame {
+  --selection-accent: #0891b2;
+  --selection-accent-strong: #0e7490;
+  --selection-handle-fill: #ffffff;
+  --selection-label-bg: #faf9f5;
+  --selection-label-ink: #292723;
+  --selection-label-muted: #5d5953;
+  --selection-label-line: rgb(35 28 20 / 14%);
+  position: absolute;
+  inset: 0;
+  z-index: 22;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.selection-frame[data-theme='dark'] {
+  --selection-accent: #22d3ee;
+  --selection-accent-strong: #67e8f9;
+  --selection-handle-fill: #0f1417;
+  --selection-label-bg: #131518;
+  --selection-label-ink: #f1efeb;
+  --selection-label-muted: #b4b1ac;
+  --selection-label-line: rgb(255 255 255 / 14%);
+}
+
+.selection-frame[hidden],
+.selection-frame-label[hidden] {
+  display: none;
+}
+
+/* The reminder line fades out once the selection has settled, and stays away
+   while the label has to squeeze past the on-screen controls. */
+.selection-frame-label[data-compact='true'] span,
+.selection-frame[data-hint='false'] .selection-frame-label span {
+  display: none;
+}
+
+/* When nothing is selected and the temporary hint has expired, hide the container completely so no black box stays */
+.selection-frame[data-hint='false'] .selection-frame-label[data-empty='true'],
+.selection-frame-label[data-empty='true']:empty {
+  display: none !important;
+}
+
+.selection-frame-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  animation: selection-frame-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The outline traces the selection where it really sits, so it lies on a
+   tilted canvas instead of boxing it in. The pale under-stroke keeps it
+   readable over dark lines and the white canvas alike. */
+.selection-frame-shape polygon {
+  fill: var(--selection-accent);
+  fill-opacity: 0.06;
+  stroke: var(--selection-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 0 2px rgb(0 0 0 / 35%));
+}
+
+/* Owner 2026-11-18 (drew it on the sheet): a faint, thick mark on the side each move handle pushes toward,
+   in that handle's colour: green on the side Y moves to, red on the X side, blue on the Z side. */
+.selection-frame-axes line {
+  stroke-width: 7;
+  stroke-opacity: 0.45;
+  stroke-linecap: round;
+}
+
+.selection-frame[data-scope='guide'] .selection-frame-axes line {
+  stroke-width: 4;
+}
+
+/* A picked 3D guide: a thin dashed frame in the selection colour, so it does not box the guide in (owner 2026-10-30). */
+
+/* Owner 2026-11-18: no box round a picked model (the label and the gizmo stay). */
+.selection-frame[data-scope='model'] .selection-frame-shape { display: none; }
+/* Owner 2026-11-20: no box round picked lines either; the line itself lights up (refreshSelectionHighlight). */
+/* Owner 2026-11-30: no box for a layer or all lines either; each item has its own line (pickedOutline.ts). */
+.selection-frame:is([data-scope='selected_strokes'], [data-scope='active_layer'], [data-scope='strokes']) .selection-frame-shape { display: none; }
+
+.selection-frame[data-scope='guide'] .selection-frame-shape polygon {
+  fill-opacity: 0;
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+@keyframes selection-frame-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.selection-frame-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: min(320px, calc(100% - 24px));
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 10px 7px;
+  border-radius: 10px;
+  background: var(--selection-label-bg);
+  border: 1px solid var(--selection-label-line);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 16%);
+  color: var(--selection-label-ink);
+  font-size: var(--text-menu-body);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.selection-frame-label strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.selection-frame-label strong::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--selection-accent);
+}
+
+.selection-frame-label em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--selection-label-muted);
+}
+
+.selection-frame-label span {
+  color: var(--selection-label-muted);
+  font-size: var(--text-menu-label);
+}
+
+.selection-frame-label[data-empty='true'] span {
+  color: var(--selection-label-ink);
+  font-size: var(--text-menu-body);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selection-frame-shape {
+    animation: none;
+  }
+}

@@ -1,0 +1,152 @@
+/* ONE frame file for every menu (MENU_STYLE_PLAN.md Step 4, owner's numbers from Step 1, 2026-10-26).
+   Every number comes from menu-tokens.css: change it there and every menu follows.
+   Covers the five frames together: ShellPanel (.zd-panel), MenuDialog (.zd-dialog), ProPanel (Select, Mirror,
+   Add, Layers: .zd-panel with .paperrocket-pro-content.zd-legacy inside), Colour (.paperrocket-color-studio)
+   and Saved views (.zd-views). The small slider pop-ups, the stylus quick menu, the Camera shots bar and the
+   dropdown list are not menus with a title bar and are left alone.
+   Loaded last by QuietShell. body:not(#zd-f1):not(#zd-f2) makes these rules win whatever order the older
+   menu files load in (the built app has loaded them in a different order before); the older rules are taken
+   out in Step 5. Each menu's own insides (brush tiles, colour wheel, tabs) stay in their own files. */
+
+/* ---------- Outer box ---------- */
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel, .zd-dialog, .paperrocket-color-studio, .zd-views) {
+  border-width: var(--zd-m-border);
+  border-radius: var(--zd-m-radius);
+  /* menu-sizes.css still sets this to 52; the title bar height lives in menu-tokens.css. */
+  --zd-menu-head-h: var(--zd-m-head-h);
+}
+
+/* ---------- Title bar: 44 tall, 10 in from each side ---------- */
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel-head, .zd-dialog-header, .zd-cs-head, .zd-views-head) {
+  box-sizing: border-box;
+  min-height: var(--zd-m-head-h);
+  padding: 0 var(--zd-m-head-pad-x);
+}
+/* index.css forces the Colour title bar to 52 with !important. */
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) .paperrocket-color-studio > .zd-cs-head {
+  min-height: var(--zd-m-head-h) !important;
+}
+/* A title with a second line (Project / project name): the bar grows, 10 above and below. */
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) .zd-panel-head:has(.zd-panel-subtitle) {
+  padding-block: var(--zd-m-head-pad-x);
+}
+
+/* ---------- Close and back buttons: 44 square ---------- */
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel-close, .zd-panel-back, .zd-dialog-header .zd-dialog-icon, .zd-cs-head .zd-cs-icon, .zd-views-head .zd-views-icon) {
+  width: var(--zd-menu-close);
+  height: var(--zd-menu-close);
+  min-width: var(--zd-menu-close);
+  min-height: var(--zd-menu-close);
+}
+
+/* ---------- Body: 12 under the title bar, rows 15 from the menu edge (padding + 1 px border) ---------- */
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel-body, .zd-dialog-body, .zd-cs-body) {
+  padding-top: var(--zd-m-head-to-first);
+  padding-inline: calc(var(--zd-m-row-side) - var(--zd-m-border));
+}
+/* The first thing in the body starts right at that 12, with no extra space of its own. */
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel-body, .zd-dialog-body) > :first-child,
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel-body, .zd-dialog-body) > :first-child > :first-child {
+  margin-top: 0;
+}
+/* ProPanel (Select, Mirror, Add, Layers) had an extra 10 px box inside the body, so its rows sat 25 in.
+   !important because index.css forces that 10 px with !important. */
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) .zd-panel-body > .paperrocket-pro-content.zd-legacy {
+  padding: 0 !important;
+}
+
+/* ---------- Rows: 44 tall (rows with a second small line may grow), 4 apart ---------- */
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel, .zd-dialog) :is(.zd-row, .zd-dialog-row, .zd-link-row) {
+  min-height: var(--zd-m-row-h);
+}
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel, .zd-dialog) :is(.zd-row, .zd-dialog-row, .zd-link-row) + :is(.zd-row, .zd-dialog-row, .zd-link-row) {
+  margin-top: var(--zd-m-item-gap);
+}
+
+/* Mirror (owner 2026-11-01, R6, "same gaps as the other menus"): the axis tabs sat flush on the first row; every item in the
+   Mirror panel is now 4 apart like the other menus. */
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) .zd-panel .zd-deform-flat > * + * {
+  margin-top: var(--zd-m-item-gap);
+}
+
+/* ---------- Section labels ("Shapes"): 12 above, 4 below ---------- */
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel, .zd-dialog) :is(.zd-group-label, .zd-section-title, .zd-dialog-section-title) {
+  margin-top: var(--zd-m-section-top);
+  margin-bottom: var(--zd-m-section-bottom);
+}
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) :is(.zd-panel, .zd-dialog) :is(.zd-group-label, .zd-section-title, .zd-dialog-section-title):first-child {
+  margin-top: 0;
+}
+
+/* ---------- Layers menu lists follow the same 15 px side space ---------- */
+/* Layer cards and Look rows sat inside a list with its own 6 px padding (cards 39 in, Look rows 31 in). */
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) .zd-panel :is(.zd-qlayers-list, .zd-scene-list) {
+  padding-inline: 0;
+  padding-top: 0;
+}
+/* The "+ Layer / Group" buttons under the list had 10 px of their own on each side. */
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) .zd-panel .zd-layers-add {
+  padding-inline: 0;
+}
+/* Pictures tab, no pictures yet: the block had 20 px of its own on each side (owner note 2026-10-26). */
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) .zd-panel .zd-empty-state {
+  padding-inline: 0;
+}
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) .zd-panel .zd-empty-state > div:has(> .zd-pill-btn) {
+  width: 100%;
+}
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) .zd-panel .zd-empty-state .zd-pill-btn {
+  flex: 1 1 0;
+  justify-content: center;
+}
+
+/* ================= Approved exceptions (owner, Step 1, 2026-10-26) ================= */
+
+/* Scene (owner 2026-10-31, replaces "tabs in the title bar"): a normal title bar with the X, like every other
+   menu; the Layers / Pictures / Look tabs sit in their own row under it and do not scroll. */
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) .zd-panel .zd-panel-tabs {
+  flex: none;
+  padding: 0 var(--zd-m-head-pad-x) 8px;
+}
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) .zd-panel .zd-panel-tabs .zd-qtabs {
+  height: 36px;
+  min-height: 0;
+  margin: 0;
+}
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) .zd-panel .zd-panel-tabs .zd-qtabs button {
+  flex: 1 1 0;
+  height: 32px;
+  min-height: 0;
+}
+
+/* Studio Lights stays 248 wide (set in menu-notes-1021.css, which reads the same number). */
+
+/* Size and Opacity pop-ups stay small slider boxes, 168 wide, no title bar (not styled here). */
+
+/* Brush and Colour keep their own insides (brush picture grid, colour wheel, tabs); their frame, title bar
+   and side space follow the rules above. */
+
+/* Rows with a second small line (Erase, Export) may be taller than 44: rows above use min-height only. */
+
+/* Camera shots bar stays 480 wide (a bar, not a menu; not asked). */
+
+/* Settings > Look > Theme > Custom (owner 2026-10-26): the background colour picker under the theme tabs. */
+/* Owner 2026-11-01: Theme has five choices (Light / Grey / Mid / Dark / Custom); they sit on their own line under
+   the word Theme so none is cut off at the menu edge. */
+html [data-testid='pref-theme'] .zd-tabs-row { flex-wrap: wrap; padding-bottom: 6px; }
+html [data-testid='pref-theme'] .zd-tabs-row .zd-tabs { flex: 1 1 100%; margin-left: 0; }
+html [data-testid='pref-theme'] .zd-tabs-row .zd-btn.zd-tab { flex: 1 1 0; padding: 0 2px; font-size: 13px !important; min-width: 0; padding: 0 2px !important; }
+/* Owner 2026-11-01 (R4): the App size row uses the full menu width under its label, like Theme. */
+.zd-custom-bg-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; margin-top: 4px; }
+.zd-custom-bg-row input[type='color'] { width: 64px; height: 36px; padding: 2px; border: 1px solid var(--zd-m-line); border-radius: 10px; background: var(--zd-m-surface); cursor: pointer; }
+
+/* View (owner 2026-10-31, "make all the gaps the same"): the navigator choices row had 12 px under it; every
+   row in View now has the same 4 px gap. */
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) .zd-panel[data-sheet-id='view'] [data-testid='view-navigator-choice'] > .zd-dialog-choices {
+  margin: var(--zd-m-item-gap, 4px) 0 0;
+}
+html:root[data-layout='quiet'] body:not(#zd-f1):not(#zd-f2) .zd-panel[data-sheet-id='view'] [data-testid='view-navigator-choice'] + * {
+  margin-top: var(--zd-m-item-gap, 4px);
+}
+
+/* Owner 2026-11-01 (R18): Line help sliders run the full width of the menu and every block keeps the same 4 px gaps. */

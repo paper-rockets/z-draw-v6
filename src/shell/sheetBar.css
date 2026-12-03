@@ -1,0 +1,117 @@
+/* Sheet bar (REDO_PLAN.md section 3): a second row above Air | Sheet | Surface while drawing on a sheet.
+   Solid surface, clear edge, same look as the mode pill under it. Colours come from menu-tokens.css. */
+.zd-sheetbar {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  white-space: nowrap;
+  background: var(--zd-q-surface);
+  border: 1px solid var(--zd-q-line);
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 14%);
+}
+.zd-sheetbar-btn {
+  min-width: 44px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: var(--zd-q-ink);
+  background: transparent;
+  font-family: var(--zd-font-ui);
+  font-size: var(--text-menu-label, 13px);
+  font-weight: 500;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.zd-sheetbar-btn:hover { background: var(--zd-q-accent-soft); }
+.zd-sheetbar-btn:active { transform: scale(0.97); }
+.zd-sheetbar-btn:focus-visible { outline: 2px solid var(--zd-q-accent); outline-offset: -2px; }
+.zd-sheetbar-btn[aria-pressed='true'] { background: var(--zd-q-accent-soft); color: var(--zd-q-accent); }
+.zd-sheetbar-icon { display: grid; place-items: center; padding: 0; }
+.zd-sheetbar-icon svg { width: 20px; height: 20px; }
+.zd-sheetbar-count { color: var(--zd-q-muted); font-variant-numeric: tabular-nums; }
+.zd-sheetbar-close { cursor: grab; }
+.zd-sheetbar-done { background: var(--zd-q-accent); color: var(--zd-q-surface); font-weight: 600; }
+.zd-sheetbar-done:hover { background: var(--zd-q-accent); }
+.zd-sheetbar-danger { color: var(--zd-m-danger); }
+.zd-sheetbar-gap { width: 1px; height: 24px; margin: 0 4px; background: var(--zd-q-line); }
+
+/* Long-press card (shape / delete) and the slide tip sit just above the bar, on its right. */
+.zd-sheetbar-pop,
+.zd-sheetbar-tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  background: var(--zd-q-surface);
+  border: 1px solid var(--zd-q-line);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 14%);
+}
+.zd-sheetbar-tip {
+  padding: 8px 12px;
+  color: var(--zd-q-ink);
+  font-family: var(--zd-font-ui);
+  font-size: var(--text-menu-label, 13px);
+  pointer-events: none;
+}
+
+/* Sheet look box (owner 2026-10-30): a second tap on the Sheet button. Look, width, height, see-through, hide. */
+.zd-sheetlook {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 8px;
+  width: min(300px, calc(100vw - 32px));
+  white-space: normal;
+}
+.zd-sheetlook-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: var(--zd-q-ink);
+  font-family: var(--zd-font-ui);
+  font-size: var(--text-menu-label, 13px);
+}
+.zd-sheetlook-name { flex: 0 0 88px; font-weight: 500; white-space: nowrap; }
+.zd-sheetlook-row input[type='range'] { flex: 1; min-width: 0; accent-color: var(--zd-q-accent); }
+.zd-sheetlook-value { min-width: 34px; text-align: right; color: var(--zd-q-muted); font-variant-numeric: tabular-nums; }
+.zd-sheetlook-row .zd-sheetbar-btn { flex: 1; }
+.zd-sheetlook-hide { border-top: 1px solid var(--zd-q-line); border-radius: 0 0 8px 8px; margin-top: 2px; }
+
+/* Turn: the ring drawn around the middle of the sheet (drag the ring = spin, drag inside = move). */
+.zd-sheet-ring {
+  position: fixed;
+  z-index: 40;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: move;
+  background: color-mix(in srgb, var(--zd-q-accent) 6%, transparent);
+}
+.zd-sheet-ring-band {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid color-mix(in srgb, var(--zd-q-accent) 55%, transparent);
+  box-shadow: inset 0 0 0 20px color-mix(in srgb, var(--zd-q-accent) 10%, transparent);
+  cursor: grab;
+}
+.zd-sheet-ring-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--zd-q-accent);
+}

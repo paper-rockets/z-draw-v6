@@ -1,0 +1,55 @@
+/* "Copy a brush look" hint (Injector): a dark box like the menus, under the top bars, not over them. */
+.zd-copy-hint {
+  position: fixed;
+  z-index: 50;
+  top: calc(var(--zd-safe-top, 0px) + 76px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 12px;
+  background: var(--zd-q-surface, #262624);
+  color: var(--zd-q-ink, #f2efe8);
+  border: 1px solid var(--zd-q-line, rgb(255 255 255 / 12%));
+  border-radius: 14px;
+  box-shadow: var(--zd-q-shadow, 0 4px 16px rgb(0 0 0 / 25%));
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  user-select: none;
+}
+.zd-copy-hint button {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--zd-q-surface-2, rgb(255 255 255 / 8%));
+  color: inherit;
+  font-weight: 600;
+}
+
+/* Add panel (owner 2026-10-30): Model | Guide switch, then one row of shape tiles. */
+html:root[data-layout='quiet'] .zd-add-shape-as { padding: 0 12px 8px; }
+html:root[data-layout='quiet'] .zd-shape-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  padding: 0 6px 8px;
+}
+html:root[data-layout='quiet'] .zd-shape-tiles[data-count='4'] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+html:root[data-layout='quiet'] .zd-shape-tiles .zd-shape-tile {
+  min-height: 64px;
+  min-width: 0;
+  padding: 6px 0;
+  font-size: 10.5px;
+  letter-spacing: -0.25px;
+}
+html:root[data-layout='quiet'] .zd-shape-tiles .zd-shape-tile span {
+  font-size: 11px !important; /* a general button rule sets 15px with !important */
+  line-height: 14px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html:root[data-layout='quiet'] .zd-shape-tiles .zd-row-icon { width: 24px; height: 24px; }

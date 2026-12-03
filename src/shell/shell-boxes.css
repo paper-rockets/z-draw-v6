@@ -1,0 +1,91 @@
+/*
+ * Owner 2026-10-25: a solid box around every group of menu items, so the icons stay
+ * readable over the drawing and the background colour. Undoes the "no container" rule in
+ * layout-quiet-v17.css. Same solid colours as the menus (--zd-q-surface), thin edge, no blur.
+ * The extra `html` in the selector makes these win whatever the load order.
+ */
+html:root[data-layout='quiet'] .zd-header-left,
+html:root[data-layout='quiet'] .zd-qgroup,
+html:root[data-layout='quiet'] .zd-qhistory,
+html:root[data-layout='quiet'] .zd-qpaint,
+html:root[data-layout='quiet'] .zd-qpen,
+html:root[data-layout='quiet'] .zd-qmodes {
+  background: var(--zd-q-surface);
+  border: 1px solid var(--zd-q-line);
+  border-radius: 14px;
+  box-shadow: var(--zd-q-shadow);
+}
+
+/* Gizmo: always fully solid (no fading when nothing is picked). */
+html .zd-dot-box,
+html .zd-dot-box[data-picked='no'],
+html .zd-dot-box[data-picked='no']:hover,
+html .zd-dot-box[data-picked='no']:active,
+html .zd-dot-box[data-multi='yes'] .zd-multi-fade,
+html .zd-dot-box[data-multi='yes'][data-picked='no'] .zd-multi-fade,
+html .zd-dot-box[data-multi='yes'][data-picked='no']:hover .zd-multi-fade,
+html .zd-dot-box[data-multi='yes'][data-picked='no']:active .zd-multi-fade { opacity: 1; }
+
+/* Top-right box: the labels are hidden but still took up room under the icons, so the icons sat high. Give the room back and centre them. */
+html:root[data-layout='quiet'] .zd-qtools .zd-qgroup .zd-label { display: none; }
+html:root[data-layout='quiet'] .zd-qtools .zd-qgroup .zd-rail-btn { justify-content: center; align-items: center; }
+
+/* Owner 2026-10-25: every box uses the thin spacing of the bottom (brush mode) box: same small gap all round, box hugs its buttons. */
+html:root[data-layout='quiet'] body .zd-header-left,
+html:root[data-layout='quiet'] body .zd-qgroup,
+html:root[data-layout='quiet'] body .zd-qhistory,
+html:root[data-layout='quiet'] body .zd-qpaint,
+html:root[data-layout='quiet'] body .zd-qpen,
+html:root[data-layout='quiet'] body .zd-qmodes {
+  box-sizing: border-box;
+  padding: 2px;
+  width: auto;
+  min-width: 0;
+  gap: 6px;
+}
+html:root[data-layout='quiet'] body .zd-header-left { padding-right: 8px; gap: 2px; }
+html:root[data-layout='quiet'] body .zd-qtools .zd-qgroup .zd-rail-btn { padding: 0; }
+/* The left column sits inside .zd-qcluster, whose own rule is stronger: match it. */
+html:root[data-layout='quiet'] body .zd-qcluster .zd-qpen,
+html:root[data-layout='quiet'] body .zd-qcluster .zd-qpaint,
+html:root[data-layout='quiet'] body .zd-qcluster .zd-qhistory {
+  box-sizing: border-box;
+  padding: 2px;
+  width: auto;
+  min-width: 0;
+  gap: 6px;
+}
+
+/* Owner 2026-10-25 ("how are they all still different"): the bottom brush-mode box is the target and stays exactly as it was
+   (72 x 52 buttons, 6 px gap, 2 px edge). Every other box copies it: 52 x 52 buttons, 6 px gap, 2 px edge, 24 px icons, 12 px button corners. */
+html:root[data-layout='quiet'] body .zd-header-left,
+html:root[data-layout='quiet'] body .zd-qtools .zd-qgroup,
+html:root[data-layout='quiet'] body .zd-qcluster .zd-qpen,
+html:root[data-layout='quiet'] body .zd-qcluster .zd-qpaint,
+html:root[data-layout='quiet'] body .zd-qcluster .zd-qhistory { gap: 6px; padding: 2px; }
+html:root[data-layout='quiet'] body .zd-header-left { padding-right: 10px; }
+html:root[data-layout='quiet'] body .zd-header-left .zd-btn,
+html:root[data-layout='quiet'] body .zd-qtools .zd-qgroup .zd-btn,
+html:root[data-layout='quiet'] body .zd-qcluster :is(.zd-qpen, .zd-qpaint, .zd-qhistory) .zd-btn {
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 12px;
+}
+html:root[data-layout='quiet'] body .zd-header-left .zd-btn:not(.zd-project),
+html:root[data-layout='quiet'] body .zd-qtools .zd-qgroup .zd-btn,
+html:root[data-layout='quiet'] body .zd-qcluster :is(.zd-qpen, .zd-qpaint, .zd-qhistory) .zd-btn { width: 44px; min-width: 44px; }
+html:root[data-layout='quiet'] body .zd-header-left .zd-btn > svg,
+html:root[data-layout='quiet'] body .zd-qtools .zd-qgroup .zd-btn svg,
+html:root[data-layout='quiet'] body .zd-qcluster :is(.zd-qpen, .zd-qpaint, .zd-qhistory) .zd-btn svg { width: 24px; height: 24px; }
+/* Left column buttons were being squeezed to 40 px by the column's height: keep them full size. */
+html:root[data-layout='quiet'] body .zd-qcluster :is(.zd-qpen, .zd-qpaint, .zd-qhistory) .zd-btn { flex: 0 0 auto; }
+/* The "button size" setting (--remix-ui-scale) shrank every box except the bottom one: scale the bottom one the same way. */
+html:root[data-layout='quiet'] .zd-qmodes-dock { zoom: var(--remix-ui-scale, 1); }
+/* An older rule forces every left-column item to 44 px with !important: use 44 px like the other boxes. */
+html:root[data-layout='quiet'] body .zd-qcluster :is(.zd-rail-btn, .zd-dock-cell, .zd-qvs, .zd-qopacity-wrap) {
+  width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; max-width: 44px !important; max-height: 44px !important;
+}
+/* Owner 2026-10-26 (picked from pictures): the 52 px buttons looked roomy round the 24 px icons, so the top boxes and the
+   left column use 44 px buttons. The bottom brush-mode box keeps its 72 x 52 buttons. */

@@ -1,0 +1,870 @@
+{
+ "schema": 1,
+ "menus": [
+  {
+   "id": "select",
+   "title": "Select",
+   "icon": "select",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "brick:tool-select"
+   ],
+   "hides": [
+    "selection-actions",
+    "clipboard",
+    "gizmo",
+    "guide-controls",
+    "guide-segments"
+   ],
+   "items": [
+    {
+     "id": "selection-mode",
+     "kind": "pills",
+     "words": "Selection mode",
+     "action": "selection.mode",
+     "value": "tap",
+     "choices": [
+      {
+       "value": "tap",
+       "words": "Tap",
+       "icon": "select",
+       "action": "selection.mode"
+      },
+      {
+       "value": "lasso",
+       "words": "Lasso",
+       "icon": "lasso",
+       "action": "selection.mode"
+      },
+      {
+       "value": "unpick",
+       "words": "Deselect",
+       "icon": "close",
+       "action": "selection.mode"
+      }
+     ]
+    },
+    {
+     "id": "miss-feedback",
+     "kind": "note",
+     "words": "Nothing here to pick",
+     "when": {
+      "field": "miss-feedback",
+      "equals": true
+     }
+    }
+   ],
+   "states": [
+    {
+     "id": "select-more-closed",
+     "row": 17,
+     "placement": "brick",
+     "anchor": "tool-select",
+     "values": {
+      "selection-mode": "tap",
+      "miss-feedback": false
+     }
+    },
+    {
+     "id": "select-picked-line",
+     "row": 17,
+     "placement": "brick",
+     "anchor": "tool-select",
+     "values": {
+      "selection-mode": "tap"
+     }
+    },
+    {
+     "id": "select-miss-feedback",
+     "row": 17,
+     "placement": "brick",
+     "anchor": "tool-select",
+     "values": {
+      "selection-mode": "tap",
+      "miss-feedback": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "selection-strip",
+   "title": "Select",
+   "icon": "select",
+   "surface": "strip",
+   "width": "normal",
+   "opensFrom": [
+    "tool-select",
+    "selection:picked"
+   ],
+   "hides": [],
+   "items": [
+    {
+     "id": "selection-summary",
+     "kind": "note",
+     "words": "Selection",
+     "valueKey": "selection.summary"
+    },
+    {
+     "id": "selection-kind",
+     "kind": "note",
+     "words": "Selected item type",
+     "valueKey": "selection.kind"
+    },
+    {
+     "id": "selection-ready",
+     "kind": "note",
+     "words": "Selection available",
+     "valueKey": "selection.hasSelection"
+    },
+    {
+     "id": "guide-available",
+     "kind": "note",
+     "words": "Guide filter available",
+     "valueKey": "selection.hasGuide"
+    },
+    {
+     "id": "clipboard-state",
+     "kind": "note",
+     "words": "Clipboard empty",
+     "valueKey": "selection.clipboardState"
+    },
+    {
+     "id": "selection-filter",
+     "kind": "pills",
+     "words": "Pick whatever I tap",
+     "action": "selection.filter",
+     "value": "auto",
+     "choices": [
+      {
+       "value": "auto",
+       "words": "Auto",
+       "action": "selection.filter",
+       "icon": "wand"
+      },
+      {
+       "value": "active_layer",
+       "words": "Current layer",
+       "action": "selection.filter",
+       "icon": "layers",
+       "short": "Layer"
+      },
+      {
+       "value": "selected_strokes",
+       "words": "Lines",
+       "action": "selection.filter",
+       "icon": "draw"
+      },
+      {
+       "value": "model",
+       "words": "3D models",
+       "action": "selection.filter",
+       "icon": "model"
+      },
+      {
+       "value": "all",
+       "words": "All",
+       "action": "selection.filter",
+       "icon": "select"
+      }
+     ]
+    },
+    {
+     "id": "selection-guide-filter",
+     "kind": "button",
+     "words": "3D guide",
+     "action": "selection.filter",
+     "value": "guide",
+     "when": {
+      "field": "guide-available",
+      "equals": true
+     },
+     "icon": "guide"
+    },
+    {
+     "id": "selection-edit-actions",
+     "kind": "section",
+     "words": "Selection actions",
+     "items": [
+      {
+       "id": "sel-pair-a",
+       "kind": "row-group",
+       "items": [
+        {
+         "id": "select-all",
+         "kind": "button",
+         "words": "Select all",
+         "action": "selection.selectAll",
+         "icon": "select-all",
+         "short": "All"
+        },
+        {
+         "id": "invert-selection",
+         "kind": "button",
+         "words": "Invert selection",
+         "action": "selection.invert",
+         "when": {
+          "field": "selection-kind",
+          "equals": "lines"
+         },
+         "icon": "invert",
+         "short": "Invert"
+        }
+       ],
+       "words": "Pick"
+      },
+      {
+       "id": "sel-pair-b",
+       "kind": "row-group",
+       "items": [
+        {
+         "id": "copy-selection",
+         "kind": "button",
+         "words": "Copy",
+         "action": "selection.copy",
+         "when": {
+          "field": "selection-kind",
+          "equals": "lines"
+         },
+         "icon": "copy"
+        },
+        {
+         "id": "paste-selection",
+         "kind": "button",
+         "words": "Paste",
+         "action": "selection.paste",
+         "when": {
+          "field": "clipboard-state",
+          "equals": "ready"
+         },
+         "icon": "paste"
+        }
+       ],
+       "words": "Clipboard"
+      },
+      {
+       "id": "sel-pair-c",
+       "kind": "row-group",
+       "items": [
+        {
+         "id": "duplicate-selection",
+         "kind": "button",
+         "words": "Duplicate",
+         "action": "selection.duplicate",
+         "when": {
+          "field": "selection-ready",
+          "equals": true
+         },
+         "icon": "duplicate"
+        },
+        {
+         "id": "stamp-selection",
+         "kind": "button",
+         "words": "Stamp",
+         "action": "selection.stamp",
+         "hint": "Tap the drawing to place copies.",
+         "when": {
+          "field": "selection-kind",
+          "equals": "lines"
+         },
+         "icon": "stamp"
+        }
+       ],
+       "words": "Copies"
+      },
+      {
+       "id": "mirror-copy",
+       "kind": "pills",
+       "words": "Duplicate mirrored",
+       "action": "selection.mirrorCopy",
+       "value": "x",
+       "choices": [
+        {
+         "value": "x",
+         "words": "X",
+         "action": "selection.mirrorCopy"
+        },
+        {
+         "value": "y",
+         "words": "Y",
+         "action": "selection.mirrorCopy"
+        },
+        {
+         "value": "z",
+         "words": "Z",
+         "action": "selection.mirrorCopy"
+        }
+       ],
+       "when": {
+        "field": "selection-kind",
+        "equals": "lines"
+       }
+      },
+      {
+       "id": "sel-pair-d",
+       "kind": "row-group",
+       "items": [
+        {
+         "id": "delete-selection",
+         "kind": "button",
+         "words": "Delete",
+         "action": "selection.delete",
+         "when": {
+          "field": "selection-ready",
+          "equals": true
+         },
+         "icon": "trash"
+        },
+        {
+         "id": "deselect-all",
+         "kind": "button",
+         "words": "Deselect all",
+         "action": "selection.deselectAll",
+         "when": {
+          "field": "selection-ready",
+          "equals": true
+         },
+         "icon": "close",
+         "short": "None"
+        }
+       ],
+       "words": "Remove"
+      }
+     ]
+    },
+    {
+     "id": "line-edits",
+     "kind": "section",
+     "words": "Edit lines",
+     "when": {
+      "field": "selection-kind",
+      "equals": "lines"
+     },
+     "items": [
+      {
+       "id": "push-pull",
+       "kind": "row",
+       "words": "Push and pull",
+       "go": "edit-push-pull",
+       "icon": "push"
+      },
+      {
+       "id": "bend-line",
+       "kind": "row",
+       "words": "Bend along a line",
+       "go": "edit-bend-path",
+       "icon": "bend-path"
+      }
+     ]
+    }
+   ],
+   "states": [
+    {
+     "id": "selection-workspace-empty",
+     "row": 18,
+     "placement": "bottom",
+     "anchor": "tool-select",
+     "values": {
+      "selection-summary": "Nothing selected",
+      "selection-kind": "none",
+      "guide-available": false,
+      "selection-filter": "auto",
+      "clipboard-state": "empty",
+      "selection-ready": false
+     }
+    },
+    {
+     "id": "selection-workspace-lines",
+     "row": 18,
+     "placement": "selection",
+     "anchor": "picked-line",
+     "values": {
+      "selection-summary": "1 line",
+      "selection-kind": "lines",
+      "guide-available": false,
+      "selection-filter": "selected_strokes",
+      "clipboard-state": "empty",
+      "selection-ready": true
+     }
+    },
+    {
+     "id": "selection-workspace-model",
+     "row": 18,
+     "placement": "selection",
+     "anchor": "picked-model",
+     "values": {
+      "selection-summary": "1 model",
+      "selection-kind": "model",
+      "guide-available": false,
+      "selection-filter": "model",
+      "clipboard-state": "empty",
+      "selection-ready": true
+     }
+    },
+    {
+     "id": "selection-workspace-picture",
+     "row": 18,
+     "placement": "selection",
+     "anchor": "picked-picture",
+     "values": {
+      "selection-summary": "1 picture",
+      "selection-kind": "picture",
+      "guide-available": false,
+      "selection-filter": "all",
+      "clipboard-state": "empty",
+      "selection-ready": true
+     }
+    },
+    {
+     "id": "selection-workspace-guide",
+     "row": 18,
+     "placement": "selection",
+     "anchor": "picked-guide",
+     "values": {
+      "selection-summary": "1 guide",
+      "selection-kind": "guide",
+      "guide-available": true,
+      "selection-filter": "guide",
+      "clipboard-state": "empty",
+      "selection-ready": true
+     }
+    },
+    {
+     "id": "picked-line-strip",
+     "row": 18,
+     "placement": "selection",
+     "anchor": "picked-line",
+     "values": {
+      "selection-summary": "1 line",
+      "selection-kind": "lines",
+      "guide-available": false,
+      "selection-filter": "selected_strokes",
+      "clipboard-state": "empty",
+      "selection-ready": true
+     }
+    },
+    {
+     "id": "picked-model-strip",
+     "row": 18,
+     "placement": "selection",
+     "anchor": "picked-model",
+     "values": {
+      "selection-summary": "1 model",
+      "selection-kind": "model",
+      "guide-available": false,
+      "selection-filter": "model",
+      "clipboard-state": "empty",
+      "selection-ready": true
+     }
+    }
+   ],
+   "flow": "wrap"
+  },
+  {
+   "id": "edit-push-pull",
+   "title": "Push and pull",
+   "icon": "push",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "selection-strip:push-pull"
+   ],
+   "hides": [
+    "selection-actions",
+    "clipboard",
+    "gizmo",
+    "guide-controls"
+   ],
+   "items": [
+    {
+     "id": "push-pull-mode",
+     "kind": "pills",
+     "words": "Push and pull mode",
+     "action": "lines.pushPull.mode",
+     "value": "push",
+     "choices": [
+      {
+       "value": "push",
+       "words": "Push",
+       "action": "lines.pushPull.mode",
+       "icon": "push"
+      },
+      {
+       "value": "pinch",
+       "words": "Pinch",
+       "action": "lines.pushPull.mode",
+       "icon": "pinch"
+      },
+      {
+       "value": "inflate",
+       "words": "Inflate",
+       "action": "lines.pushPull.mode",
+       "icon": "inflate"
+      },
+      {
+       "value": "comb",
+       "words": "Comb",
+       "action": "lines.pushPull.mode",
+       "icon": "rows"
+      }
+     ]
+    },
+    {
+     "id": "brush-radius",
+     "kind": "slider",
+     "words": "Brush radius",
+     "action": "lines.pushPull.radius",
+     "value": 30,
+     "min": 2,
+     "max": 150,
+     "step": 2,
+     "input": "number",
+     "icon": "radius"
+    },
+    {
+     "id": "influence-strength",
+     "kind": "slider",
+     "words": "Strength",
+     "action": "lines.pushPull.strength",
+     "value": 55,
+     "min": 5,
+     "max": 200,
+     "step": 5,
+     "input": "number",
+     "icon": "strength"
+    },
+    {
+     "id": "push-pull-actions",
+     "kind": "row-group",
+     "items": [
+      {
+       "id": "compare-lines",
+       "kind": "button",
+       "words": "Hold to compare",
+       "hold": true,
+       "action": "lines.pushPull.compare",
+       "icon": "compare",
+       "short": "Compare"
+      },
+      {
+       "id": "discard-push-pull",
+       "kind": "button",
+       "words": "Discard",
+       "action": "lines.pushPull.discard",
+       "icon": "close"
+      },
+      {
+       "id": "apply-push-pull",
+       "kind": "button",
+       "words": "Apply",
+       "action": "lines.pushPull.apply",
+       "icon": "check"
+      }
+     ],
+     "words": "Actions"
+    }
+   ],
+   "states": [
+    {
+     "id": "edit-push-pull",
+     "row": 20,
+     "placement": "selection",
+     "anchor": "selection-strip",
+     "values": {
+      "push-pull-mode": "push",
+      "brush-radius": 30,
+      "influence-strength": 55
+     }
+    }
+   ]
+  },
+  {
+   "id": "edit-bend-path",
+   "title": "Bend along a line",
+   "icon": "bend-path",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "selection-strip:bend-line"
+   ],
+   "hides": [
+    "selection-actions",
+    "clipboard",
+    "gizmo",
+    "guide-controls"
+   ],
+   "items": [
+    {
+     "id": "bend-tightness",
+     "kind": "slider",
+     "words": "Tightness",
+     "action": "lines.bend.tightness",
+     "value": 50,
+     "min": 0,
+     "max": 100,
+     "step": 5,
+     "unit": "%",
+     "input": "number",
+     "icon": "tightness"
+    },
+    {
+     "id": "bend-create",
+     "kind": "row-group",
+     "items": [
+      {
+       "id": "bend-last-line",
+       "kind": "button",
+       "words": "Last line to guide",
+       "action": "lines.bend.fromLastLine",
+       "icon": "draw",
+       "short": "Last line"
+      }
+     ],
+     "words": "Create"
+    },
+    {
+     "id": "active-bent-guides",
+     "kind": "list",
+     "words": "Active guides",
+     "source": "guides.bent",
+     "dataKey": "bentGuides",
+     "action": "lines.bend.selectGuide",
+     "sample": [
+      {
+       "name": "Curved Ribbon Guide",
+       "selected": true
+      }
+     ],
+     "short": "Active"
+    },
+    {
+     "id": "bend-guide-actions",
+     "kind": "row-group",
+     "items": [
+      {
+       "id": "toggle-bent-guide-visibility",
+       "kind": "button",
+       "words": "Show or hide guide",
+       "disabledWhen": {
+        "field": "selectedGuide",
+        "empty": true
+       },
+       "action": "lines.bend.toggleGuideVisibility",
+       "icon": "eye",
+       "short": "Show"
+      },
+      {
+       "id": "delete-bent-guide",
+       "kind": "button",
+       "words": "Delete guide",
+       "disabledWhen": {
+        "field": "selectedGuide",
+        "empty": true
+       },
+       "action": "lines.bend.deleteGuide",
+       "icon": "trash",
+       "short": "Delete"
+      }
+     ],
+     "words": "Guide actions"
+    }
+   ],
+   "states": [
+    {
+     "id": "edit-bend-path-map",
+     "row": 20,
+     "placement": "selection",
+     "anchor": "selection-strip",
+     "values": {
+      "path-shape": "wave",
+      "cross-section": "ribbon",
+      "bend-tightness": 50,
+      "bend-width": 35,
+      "bend-density": 64,
+      "bend-twist": 0
+     }
+    },
+    {
+     "id": "edit-bend-path",
+     "row": 22,
+     "placement": "selection",
+     "anchor": "selection-strip",
+     "values": {
+      "path-shape": "wave",
+      "cross-section": "ribbon",
+      "bend-tightness": 50,
+      "bend-width": 35,
+      "bend-density": 64,
+      "bend-twist": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "copy-paste-delete-bar",
+   "title": "Picked: copy, to ground",
+   "icon": "select",
+   "surface": "strip",
+   "width": "normal",
+   "opensFrom": [
+    "selection:picked"
+   ],
+   "hides": [],
+   "items": [
+    {
+     "id": "copy-selection",
+     "kind": "button",
+     "words": "{copy-label}",
+     "action": "selection.copy",
+     "icon": "copy"
+    },
+    {
+     "id": "paste-selection",
+     "kind": "button",
+     "words": "{paste-label}",
+     "action": "selection.paste",
+     "when": {
+      "field": "clipboard-state",
+      "equals": "ready"
+     },
+     "icon": "paste"
+    },
+    {
+     "id": "to-ground",
+     "kind": "button",
+     "words": "Snap to ground",
+     "action": "selection.to-ground",
+     "icon": "down"
+    },
+    {
+     "id": "sheet-done",
+     "kind": "button",
+     "words": "Done",
+     "action": "selection.sheet-done",
+     "when": {
+      "field": "sheet-changing",
+      "equals": true
+     },
+     "icon": "check"
+    }
+   ],
+   "states": [
+    {
+     "id": "copy-paste-delete-bar",
+     "row": 19,
+     "placement": "selection",
+     "anchor": "picked-line",
+     "values": {
+      "selection-kind": "lines",
+      "selection-ready": true,
+      "clipboard-state": "empty",
+      "copy-label": "Copy",
+      "paste-label": "Paste"
+     }
+    },
+    {
+     "id": "clipboard-after-copy",
+     "row": 19,
+     "placement": "selection",
+     "anchor": "picked-line",
+     "values": {
+      "selection-kind": "lines",
+      "selection-ready": true,
+      "clipboard-state": "ready",
+      "copy-label": "Copied",
+      "paste-label": "Paste"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pick-turn-row",
+   "title": "Picked: turn and size",
+   "icon": "rotate",
+   "surface": "strip",
+   "width": "normal",
+   "opensFrom": [
+    "selection:picked"
+   ],
+   "hides": [],
+   "items": [
+    {
+     "id": "turn-90",
+     "kind": "button",
+     "words": "Turn 90",
+     "action": "selection.turn-90",
+     "icon": "opt-turn90",
+     "help": "Turns what is picked a quarter turn: side on, then flat, then back."
+    },
+    {
+     "id": "tip",
+     "kind": "button",
+     "words": "Tip",
+     "action": "selection.turn-tip",
+     "icon": "opt-tip",
+     "help": "Turn 90 turns round the end of your last line."
+    },
+    {
+     "id": "align",
+     "kind": "button",
+     "words": "Align",
+     "action": "selection.align-view",
+     "icon": "opt-align",
+     "help": "Turns the view to look square at what is picked."
+    },
+    {
+     "id": "turn",
+     "kind": "button",
+     "words": "Turn",
+     "action": "selection.turn-drag",
+     "icon": "opt-turn",
+     "help": "Drag round what is picked to turn it."
+    },
+    {
+     "id": "turn-snap",
+     "kind": "button",
+     "words": "{snap-label}",
+     "action": "selection.turn-snap",
+     "icon": "opt-snap",
+     "help": "Turn snap: 45, 90 or Free."
+    },
+    {
+     "id": "size",
+     "kind": "button",
+     "words": "Size",
+     "action": "selection.size-drag",
+     "icon": "opt-size",
+     "help": "Drag away from the middle to make it bigger, or towards it to make it smaller."
+    },
+    {
+     "id": "clone",
+     "kind": "button",
+     "words": "Clone",
+     "action": "selection.duplicate",
+     "icon": "duplicate",
+     "help": "Makes a copy of what is picked. A sheet is copied without the lines drawn on it."
+    },
+    {
+     "id": "delete-selection",
+     "kind": "button",
+     "words": "Delete",
+     "action": "selection.delete",
+     "icon": "trash",
+     "help": "Removes what is picked. The last sheet stays."
+    }
+   ],
+   "states": [
+    {
+     "id": "pick-turn-row",
+     "row": 20,
+     "placement": "selection",
+     "anchor": "picked-line",
+     "values": {
+      "selection-ready": true,
+      "snap-label": "45°"
+     }
+    }
+   ]
+  }
+ ]
+}

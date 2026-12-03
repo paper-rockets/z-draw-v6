@@ -1,0 +1,14 @@
+[
+ {"id":"save","words":"Ctrl + S","hint":"Save in the app"},
+ {"id":"undo","words":"Ctrl + Z","hint":"Undo"},
+ {"id":"redo","words":"Ctrl + Y  or  Ctrl + Shift + Z","hint":"Redo"},
+ {"id":"copy-paste","words":"Ctrl + C / Ctrl + V","hint":"Copy and paste selected lines"},
+ {"id":"brush","words":"B","hint":"Brush"},
+ {"id":"brush-3d","words":"U","hint":"3D brush"},
+ {"id":"colour-picker","words":"I","hint":"Colour picker"},
+ {"id":"brush-picker","words":"J","hint":"Brush picker"},
+ {"id":"brush-size","words":"[  and  ]","hint":"Smaller / bigger brush"},
+ {"id":"pen-button","words":"S Pen button or hold","hint":"Open Brush size"},
+ {"id":"drop-model","words":"Drop a 3D file on the window","hint":"Import a model"},
+ {"id":"view-turn","words":"Right button drag","hint":"Turn the view"}
+]

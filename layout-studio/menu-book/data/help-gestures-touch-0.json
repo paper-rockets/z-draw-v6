@@ -1,0 +1,12 @@
+[
+ {"id":"pen","words":"Pen","hint":"Draw"},
+ {"id":"one-finger","words":"One finger drag","hint":"Turn the view; draw when Draw with finger is on."},
+ {"id":"hold-one","words":"Hold one finger still","hint":"Turn around that spot"},
+ {"id":"pinch","words":"Pinch two fingers","hint":"Zoom in and out"},
+ {"id":"two-finger-drag","words":"Drag two fingers","hint":"Slide the view sideways and up or down"},
+ {"id":"tap-two","words":"Tap two fingers","hint":"Undo"},
+ {"id":"double-one","words":"Double tap one finger","hint":"Face the nearest front, side or top view."},
+ {"id":"double-two","words":"Double tap two fingers","hint":"Face the nearest straight-on view while drawing."},
+ {"id":"three-finger-drag","words":"Drag three fingers up or down","hint":"Change the lens angle (10–110°)."},
+ {"id":"three-finger-tap","words":"Double tap three fingers","hint":"Switch between depth and flat view."}
+]

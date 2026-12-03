@@ -1,0 +1,572 @@
+@font-face{font-family:'Geist Variable';font-style:normal;font-weight:100 900;font-display:swap;src:url('fonts/geist-latin-wght-normal.woff2') format('woff2')}
+/* LOOK.md / D21: shared by React and the editor. No legacy selector dependencies. */
+.mk-frame{
+ --mk-bg:var(--zd-ed-bg,var(--app-bg));--mk-surface:var(--zd-ed-surface,var(--app-surface));
+ --mk-ink:var(--zd-ed-fg,var(--app-fg));--mk-muted:var(--zd-ed-muted,var(--app-muted));
+ --mk-line:var(--zd-ed-line,var(--app-border));--mk-accent:var(--zd-ed-accent,var(--accent));
+ --mk-on-accent:var(--zd-ed-on-accent,#252723);
+ --mk-radius:var(--zd-m-radius,var(--m-radius,16px));--mk-row-radius:var(--zd-ed-row-r,var(--m-rowRadius,12px));
+ --mk-row-h:var(--zd-m-row-h,var(--m-rowH,44px));--mk-side:var(--zd-menu-side-space,var(--m-sideSpace,12px));
+ --mk-edge:var(--zd-m-border,var(--m-edge,1px));--mk-font:var(--zd-ui-font-size,var(--m-font,15px));
+ position:absolute;z-index:30;display:flex;flex-direction:column;min-width:0;pointer-events:auto;
+ width:var(--zd-menu-m,var(--m-width,320px));max-width:calc(100% - 16px);max-height:calc(100% - 16px);
+ overflow:hidden;isolation:isolate;box-sizing:border-box;
+ background:var(--mk-bg);color:var(--mk-ink);border:var(--mk-edge) solid var(--mk-line);border-radius:var(--mk-radius);
+ box-shadow:0 1px 2px color-mix(in srgb,var(--mk-ink) 8%,transparent),0 10px 24px -14px color-mix(in srgb,var(--mk-ink) 28%,transparent);
+ font:500 var(--mk-font)/1.3 var(--zd-font-ui,'Geist Variable',system-ui,sans-serif);text-align:start;
+}
+.mk-frame *{box-sizing:border-box;min-width:0}
+.mk-frame.m-wide{width:var(--zd-menu-wide,var(--m-wideWidth,440px))}
+@media (max-width: 900px) and (orientation: portrait) {
+  .mk-frame.m-wide { width: min(calc(100vw - 32px), 400px); }
+}
+.mk-frame[data-menu-placed]{position:fixed;left:var(--zd-menu-left);top:var(--zd-menu-top);max-height:var(--zd-menu-max-height, calc(100vh - 16px));max-width:var(--zd-menu-max-width, 440px);margin:0}
+.mk-frame[data-sheet-id=view]{transition:opacity .25s ease}
+.mk-frame[data-sheet-id=view][data-peek=true]{opacity:.08;pointer-events:none;transition:opacity .12s ease}
+.mk-frame :where(button,input,select,textarea,output){font:inherit;color:inherit;letter-spacing:inherit;box-shadow:none}
+.mk-frame button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mk-frame :where(button,input,select,textarea):focus-visible{outline:2px solid var(--mk-accent);outline-offset:-2px}
+.mk-frame :where(button,input):disabled{opacity:.5;cursor:default}
+.mk-frame svg{width:20px;height:20px;flex:none;stroke-width:1.65}
+.mk-frame .m-head{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;flex:none;height:var(--zd-m-head-h,40px);min-height:var(--zd-m-head-h,40px);margin:0;padding:0 var(--mk-side);border:0;background:var(--mk-bg)}
+.mk-frame .m-head strong{flex:1;font:600 var(--mk-font)/1.7 var(--zd-font-ui,'Geist Variable',system-ui,sans-serif);overflow-wrap:anywhere}
+.mk-frame .m-head button{display:grid;place-items:center;width:var(--zd-m-head-h,40px);min-height:var(--zd-m-head-h,40px);padding:0;background:transparent;border:0;border-radius:var(--mk-row-radius)}
+.mk-frame .m-body{display:flex;flex:1 1 auto;flex-direction:column;gap:var(--zd-m-item-gap,8px);min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--mk-muted) transparent;padding:0 var(--mk-side) var(--mk-side);scroll-padding:0 0 var(--mk-side)}
+.mk-frame .m-body>*{flex-shrink:0}
+/* Owner 2026-11-21 ("need equal spacing in all menus"): the same gap above the title, under it, at both sides and at the bottom (about 13 px). */
+.mk-frame .m-head{height:36px;min-height:36px}
+.mk-frame .m-head button{min-height:36px;height:36px}
+.mk-frame.mk-colour .m-body{flex:0 1 auto;height:var(--zd-menu-colour-height,560px)}
+/* Owner 2026-11-03: compact Colour page: arrows + page count on one line, star + favourites on one line, empty-state text hidden. */
+.mk-frame.mk-colour .m-content{display:flex;flex-direction:row;flex-wrap:wrap;align-content:flex-start;align-items:center;gap:4px}
+.mk-frame.mk-colour .m-content>*{flex:1 1 100%;min-width:0}
+.mk-frame.mk-colour .m-content>[data-book-id$="palette-back"],.mk-frame.mk-colour .m-content>[data-book-id$="palette-next"],.mk-frame.mk-colour .m-content>[data-book-id$="favourite-toggle"],.mk-frame.mk-colour .m-content>[data-book-id$="sample-screen"]{flex:0 0 36px;width:36px;min-height:32px;padding:0;justify-content:center}
+.mk-frame.mk-colour .m-content>[data-book-id$="palette-back"]>:not(svg),.mk-frame.mk-colour .m-content>[data-book-id$="palette-next"]>:not(svg),.mk-frame.mk-colour .m-content>[data-book-id$="favourite-toggle"]>:not(svg),.mk-frame.mk-colour .m-content>[data-book-id$="sample-screen"]>:not(svg){display:none}
+.mk-frame.mk-colour .m-content>[data-book-id$="palette-page"]{flex:1 1 0;text-align:center}
+.mk-frame.mk-colour .m-content>[data-book-id$="last-used"]{flex:1 1 0}
+.mk-frame.mk-colour .m-content>[data-book-id$="last-used"]>.m-note{display:none}
+.mk-frame .m-colour-current{display:block;flex:none;width:28px;height:28px;border-radius:var(--mk-row-radius)}
+.mk-frame .m-colour-mixer{display:flex;align-items:center;justify-content:center}
+.mk-frame .m-colour-preview{height:72px;flex:none;border-radius:var(--mk-row-radius);box-shadow:inset 0 0 0 1px var(--mk-line)}
+.mk-frame .zd-colour-wheel{--zd-colour-wheel-size:200px;--zd-colour-wheel-hole:75px;--zd-colour-wheel-hole-edge:76px;--zd-colour-wheel-square:104px;--zd-colour-wheel-square-half:52px;position:relative;width:var(--zd-colour-wheel-size);height:var(--zd-colour-wheel-size);flex:none;margin:6px auto 10px}
+.mk-frame.mk-colour .zd-colour-wheel{--zd-colour-wheel-size:168px;--zd-colour-wheel-hole:63px;--zd-colour-wheel-hole-edge:64px;--zd-colour-wheel-square:87px;--zd-colour-wheel-square-half:43.5px;margin:0 auto}
+.mk-frame .zd-colour-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#f00,#ff0 17%,#0f0 33%,#0ff 50%,#00f 67%,#f0f 83%,#f00);mask:radial-gradient(circle,transparent 0 var(--zd-colour-wheel-hole,75px),#000 var(--zd-colour-wheel-hole-edge,76px));touch-action:none;cursor:pointer}
+.mk-frame .zd-colour-wheel .zd-colour-sv{position:absolute;left:50%;top:50%;width:var(--zd-colour-wheel-square,104px);height:var(--zd-colour-wheel-square,104px);margin:calc(0px - var(--zd-colour-wheel-square-half,52px)) 0 0 calc(0px - var(--zd-colour-wheel-square-half,52px));border-radius:8px;background-image:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent);touch-action:none;cursor:crosshair;z-index:1}
+.mk-frame .zd-colour-knob{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 1px rgb(0 0 0 / 30%),0 1px 3px rgb(0 0 0 / 30%);pointer-events:none}
+.mk-frame .zd-colour-ring .zd-colour-knob{width:18px;height:18px;margin:-9px 0 0 -9px}
+.mk-frame .m-content{display:flex;flex-direction:column;gap:var(--zd-m-item-gap,8px);min-width:0}
+.mk-frame .m-content>*{flex-shrink:0}
+.mk-frame .m-row-group{display:flex;flex-direction:row;align-items:center;gap:6px;width:100%;min-width:0}
+.mk-frame .m-row-group>*{flex:1 1 0;min-width:0}
+.mk-frame[data-scrollable=true][data-at-end=false]::after{content:'';pointer-events:none;position:absolute;inset-inline:0;bottom:0;height:16px;background:linear-gradient(transparent,var(--mk-bg))}
+.mk-frame .m-row,.mk-frame .m-primary{display:flex;align-items:center;gap:8px;width:100%;min-height:var(--mk-row-h);margin:0;padding:8px 12px;border:var(--mk-edge) solid var(--mk-line);border-radius:var(--mk-row-radius);background:var(--mk-surface);text-align:start;font-weight:500;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+.mk-frame .m-row>span:first-of-type:not(.m-row-check){flex:1}
+.mk-frame small{display:block;font:400 var(--mk-font)/1.3 var(--zd-font-ui,'Geist Variable',system-ui,sans-serif);color:var(--mk-muted)}
+.mk-frame .m-primary{justify-content:center;background:var(--mk-accent);color:var(--mk-on-accent);font-weight:600}
+.mk-frame .m-switchrow{justify-content:space-between}
+.mk-frame .m-switch{position:relative;flex:none;width:40px;height:24px;min-height:24px;padding:0;border:2px solid var(--mk-muted);border-radius:12px;background:var(--mk-surface)}
+.mk-frame .m-switch::after{content:'';position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--mk-muted)}
+.mk-frame .m-switch[aria-checked=true]{background:var(--mk-accent);border-color:var(--mk-accent)}
+.mk-frame .m-switch[aria-checked=true]::after{left:18px;background:var(--mk-on-accent)}
+.mk-frame .m-slider{display:grid;gap:4px;min-height:var(--mk-row-h);padding:0;margin:0}
+.mk-frame .m-slider>span,.mk-frame .m-slider-label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mk-frame .m-slider output,.mk-frame .m-number{font-variant-numeric:tabular-nums}
+.mk-frame .m-slider input[type=range]{width:100%;min-height:24px;margin:0;accent-color:var(--mk-accent);padding:0}
+.mk-frame .m-number{width:88px;min-height:32px;border:var(--mk-edge) solid var(--mk-line);border-radius:var(--mk-row-radius);padding:2px 6px;background:var(--mk-surface);text-align:end}
+.mk-frame .m-slider-value{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:4px}
+.mk-frame .m-reset{min-height:var(--mk-row-h);padding:4px 8px;border:var(--mk-edge) solid var(--mk-line);border-radius:var(--mk-row-radius);background:var(--mk-surface);font:inherit}
+.mk-frame .m-choice-block{display:grid;gap:4px;margin:0;padding:0}
+.mk-frame .m-tabs{display:flex;align-items:stretch;gap:0;min-height:var(--mk-row-h);padding:0;margin:0;border:var(--mk-edge) solid var(--mk-line);border-radius:var(--mk-row-radius);background:var(--mk-surface);overflow:hidden}
+.mk-frame .m-tabs button{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:4px;min-height:calc(var(--mk-row-h) - 2px);padding:4px 2px;border:0;border-radius:0;background:transparent;font:inherit;text-align:center;white-space:normal;overflow-wrap:normal}
+.mk-frame .m-tabs button[aria-pressed=true]{background:var(--mk-accent);color:var(--mk-on-accent)}
+.mk-frame .m-tabs:has(> button:nth-child(6)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--mk-line)}
+.mk-frame .m-tabs:has(> button:nth-child(6)) > button{background:var(--mk-surface);white-space:nowrap}
+.mk-frame .m-tabs:has(> button:nth-child(6)) > button[aria-pressed=true]{background:var(--mk-accent)}
+.mk-frame .m-tiles,.mk-frame .m-list-grid{display:grid;grid-template-columns:repeat(var(--columns,3),minmax(0,1fr));gap:4px}
+.mk-frame .m-tile,.mk-frame .m-swatch-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:var(--mk-row-h);padding:4px;border:var(--mk-edge) solid var(--mk-line);border-radius:var(--mk-row-radius);background:var(--mk-surface);text-align:center;font:inherit;white-space:normal;overflow-wrap:anywhere}
+.mk-frame :where(.m-tile,.m-swatch-button)[aria-pressed=true]{border-color:var(--mk-accent);outline:2px solid var(--mk-accent);outline-offset:-2px}
+.mk-frame .m-swatch{display:block;width:30px;height:30px;border-radius:50%;flex:none}
+.mk-frame .m-group{display:flex;flex-direction:column;gap:var(--zd-m-item-gap,8px);padding:0;margin:0}
+.mk-frame .m-section{display:block;padding:0;margin:12px 0 4px;color:color-mix(in srgb,var(--mk-ink) 78%,var(--mk-muted));font:600 var(--mk-font)/1.3 var(--zd-font-ui,'Geist Variable',system-ui,sans-serif)}
+.mk-frame .m-choice-block>.m-section{margin:0}
+.mk-frame .m-note{padding:0;margin:0;color:var(--mk-muted);font:400 var(--mk-font)/1.3 var(--zd-font-ui,'Geist Variable',system-ui,sans-serif);overflow-wrap:anywhere}
+.mk-frame .m-field-row{display:grid;gap:4px;margin:0;padding:0}
+.mk-frame .m-field{width:100%;min-height:var(--mk-row-h);padding:8px 12px;border:var(--mk-edge) solid var(--mk-line);border-radius:var(--mk-row-radius);background:var(--mk-surface);font:inherit}
+.mk-frame .m-list-row{display:flex;gap:4px}
+.mk-frame .m-list-row>.m-row:first-child{flex:1}
+.mk-frame .m-list-grid .m-row{flex-direction:column;justify-content:center;text-align:center}
+.mk-frame .m-list-row{align-items:stretch;min-width:0;width:100%}
+.mk-frame .m-list-row>.m-row:first-child{flex:1 1 0;width:auto;min-width:0}
+.mk-frame .m-list-row>.m-row:not(:first-child){flex:0 0 auto;width:auto;min-width:44px;white-space:nowrap}
+.mk-frame .m-row-copy{display:flex;flex:1 1 0;flex-direction:column;min-width:0;overflow:hidden}
+.mk-frame .m-row-copy>span,.mk-frame .m-row-copy>small{min-width:0;overflow:hidden;white-space:normal;overflow-wrap:normal}
+.mk-frame .m-row-check{display:grid;place-items:center;box-sizing:border-box;width:20px;height:20px;flex:0 0 20px;border:1px solid var(--mk-line);border-radius:4px;background:var(--mk-surface)}
+.mk-frame .m-row-check[data-checked='true']{border-color:var(--mk-accent);background:var(--mk-accent)}
+.mk-frame .m-row-check>span{width:9px;height:5px;border:solid var(--mk-on-accent);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.mk-frame .m-row>.m-row-check{flex:0 0 20px;width:20px}
+.mk-frame [data-brush-preview]{display:block;flex:none;width:100%;height:36px;color:currentColor}
+.mk-frame .m-thumb{width:44px;height:44px;object-fit:contain;flex:none}
+/* Owner 2026-11-20 (3D tab picture): two tiles across get big pictures (the real plant, full tile width). */
+.mk-frame .m-list-grid[data-columns="2"] .m-tile{min-height:120px;gap:4px;padding:6px 6px 8px}
+.mk-frame .m-list-grid[data-columns="2"] .m-thumb{width:100%;height:92px;object-fit:contain}
+.mk-frame .m-preview{max-width:100%;max-height:180px;object-fit:contain}
+.mk-frame :where(.m-steady-pad,.m-widget,.m-colour-wheel){width:100%;border:var(--mk-edge) solid var(--mk-line);border-radius:var(--mk-row-radius);background:var(--mk-surface)}
+.mk-frame .m-steady-pad{display:block;height:88px;touch-action:none;cursor:crosshair}
+/* Brush editor preview (owner 2026-11-21): the sample line picture at the top of Edit brush. */
+.mk-frame .m-brush-preview{display:block;width:100%;height:140px;border:var(--mk-edge) solid var(--mk-line);border-radius:var(--mk-row-radius);background:var(--mk-surface)}
+.mk-frame .m-widget,.mk-frame .m-colour-wheel{min-height:120px}
+.mk-frame.m-surface-strip .m-body{flex-direction:row;flex-wrap:wrap;align-items:center}
+.mk-frame.m-surface-strip .m-body>.m-row{width:auto;flex:1 1 auto}
+.mk-frame .m-error{margin:0;font:inherit;color:var(--mk-ink);border-inline-start:2px solid var(--mk-accent);padding-inline-start:8px}
+@media(hover:hover){.mk-frame button:not(:disabled):hover{filter:brightness(1.06)}}
+
+/* Owner 2026-11-03: the Copy / Paste / Delete bar is a small pill, no wasted space. */
+.mk-frame.m-surface-strip[data-book-menu="copy-paste-delete-bar"]{padding:4px;border-radius:16px}
+.mk-frame.m-surface-strip[data-book-menu="copy-paste-delete-bar"] .m-body{gap:4px;padding:0}
+.mk-frame.m-surface-strip[data-book-menu="copy-paste-delete-bar"] .m-body>.m-row{flex:0 0 auto;min-height:32px;padding:4px 12px;line-height:1.1}
+
+/* Owner 2026-11-03: colour swatches are plain dots, no box around each one. */
+.mk-frame .m-swatch-button{background:transparent;border-color:transparent;min-width:0;padding:2px}
+.mk-frame .m-swatch-button[aria-pressed=true]{border-color:transparent;outline:2px solid var(--mk-accent);outline-offset:-1px;border-radius:50%}
+/* Owner 2026-11-03: Brush size is a tiny bar: menu icon + one slider + the value as plain text. */
+.mk-frame[data-book-menu="brush-size"],.mk-frame[data-book-menu="brush-opacity"]{display:flex;flex-direction:row;align-items:center;width:auto;min-width:0;padding:0 12px 0 0;border-radius:16px}
+.mk-frame[data-book-menu="brush-size"] .m-head,.mk-frame[data-book-menu="brush-opacity"] .m-head{height:44px;min-height:44px;padding:0;background:transparent}
+.mk-frame[data-book-menu="brush-size"] .m-head strong,.mk-frame[data-book-menu="brush-size"] .m-head button,.mk-frame[data-book-menu="brush-opacity"] .m-head strong,.mk-frame[data-book-menu="brush-opacity"] .m-head button{display:none}
+.mk-frame[data-book-menu="brush-size"] .m-head svg,.mk-frame[data-book-menu="brush-opacity"] .m-head svg{width:24px;height:24px}
+.mk-frame[data-book-menu="brush-size"] .m-body,.mk-frame[data-book-menu="brush-opacity"] .m-body{flex:0 0 auto;padding:0;gap:0;overflow:visible}
+.mk-frame .m-slider-compact{display:flex;flex-direction:row;align-items:center;gap:10px;min-height:0}
+.mk-frame .m-slider-compact input[type=range]{width:min(40vw,200px)}
+.mk-frame .m-slider-compact .m-slider-text{min-width:3ch;font:500 var(--mk-font)/1 var(--zd-font-ui,'Geist Variable',system-ui,sans-serif);font-variant-numeric:tabular-nums}
+.mk-frame.mk-colour .m-content>[data-book-id$="ready-colours"]>h3.m-section,.mk-frame.mk-colour .m-content>[data-book-id$="last-used"]>h3.m-section{display:none}
+/* Owner 2026-11-03: the wheel is the hero. Bigger wheel, arrows are small corner buttons over it, no page count, no empty tail. */
+.mk-frame.mk-colour .m-body{height:auto}
+.mk-frame.mk-colour .m-content{position:relative}
+.mk-frame.mk-colour .zd-colour-wheel{--zd-colour-wheel-size:248px;--zd-colour-wheel-hole:94px;--zd-colour-wheel-hole-edge:95px;--zd-colour-wheel-square:128px;--zd-colour-wheel-square-half:64px}
+.mk-frame.mk-colour .m-content>[data-book-id$="palette-back"],.mk-frame.mk-colour .m-content>[data-book-id$="palette-next"]{position:absolute;top:216px;flex:none;width:30px;min-height:30px;height:30px;background:transparent;border-color:transparent;z-index:2}
+.mk-frame.mk-colour .m-content>[data-book-id$="palette-back"]{left:0}
+.mk-frame.mk-colour .m-content>[data-book-id$="palette-next"]{right:0}
+.mk-frame.mk-colour .m-content>[data-book-id$="palette-page"]{display:none}
+/* Owner 2026-11-03 (reference picture): wheel fills the panel width; ready colours are one joined strip of squares. */
+.mk-frame.mk-colour .zd-colour-wheel{--zd-colour-wheel-size:284px;--zd-colour-wheel-hole:108px;--zd-colour-wheel-hole-edge:109px;--zd-colour-wheel-square:146px;--zd-colour-wheel-square-half:73px}
+.mk-frame.mk-colour .m-content>[data-book-id$="palette-back"],.mk-frame.mk-colour .m-content>[data-book-id$="palette-next"]{top:292px}
+/* Owner 2026-11-03: colours are circles again; eyedropper top-right of the wheel, star top-left, both easy to reach. */
+.mk-frame.mk-colour .m-content>[data-book-id$="sample-screen"],.mk-frame.mk-colour .m-content>[data-book-id$=".colour.favourite-toggle"]{position:absolute;top:52px;flex:none;z-index:2}
+.mk-frame.mk-colour .m-content>[data-book-id$="sample-screen"]{right:0}
+.mk-frame.mk-colour [data-book-id="colour.colour.favourite-toggle"].m-primary svg{fill:currentColor}
+.mk-frame.mk-colour .m-content>[data-book-id$=".colour.favourite-toggle"]{left:0}
+/* Owner 2026-11-03: ready colours are two tight rows of bigger circles. */
+.mk-frame.mk-colour .m-content>[data-book-id$="ready-colours"] .m-list-grid{gap:0}
+.mk-frame.mk-colour .m-content>[data-book-id$="ready-colours"] .m-swatch-button{padding:1px;min-height:0}
+.mk-frame.mk-colour .m-content>[data-book-id$="ready-colours"] .m-swatch{width:44px;height:44px}
+/* Owner 2026-11-03: Precise sliders are one line each: name, slider, value as plain text. Brush size keeps no name. */
+.mk-frame .m-slider-name{flex:0 0 5.5em;font:500 var(--mk-font)/1 var(--zd-font-ui,'Geist Variable',system-ui,sans-serif)}
+.mk-frame[data-book-menu="brush-size"] .m-slider-name,.mk-frame[data-book-menu="brush-opacity"] .m-slider-name{display:none}
+.mk-frame .m-slider-compact input[type=range]{flex:1 1 auto;width:auto}
+.mk-frame[data-book-menu="brush-size"] .m-slider-compact input[type=range],.mk-frame[data-book-menu="brush-opacity"] .m-slider-compact input[type=range]{flex:none;width:min(40vw,200px)}
+/* Owner 2026-11-03: Precise sliders show the colour they pick (hue = rainbow, others run toward the chosen colour). */
+.mk-frame .m-slider-compact input[type=range]:is([aria-label^="Hue"],[aria-label^="Lightness"],[aria-label^="Brightness"],[aria-label^="Chroma"],[aria-label^="Saturation"])::-webkit-slider-runnable-track{height:14px!important;border-radius:7px!important}
+.mk-frame .m-slider-compact input[type=range][aria-label^="Hue"]::-webkit-slider-runnable-track{background:linear-gradient(to right,hsl(0 100% 50%),hsl(60 100% 50%),hsl(120 100% 50%),hsl(180 100% 50%),hsl(240 100% 50%),hsl(300 100% 50%),hsl(360 100% 50%))!important}
+.mk-frame .m-slider-compact input[type=range][aria-label^="Lightness"]::-webkit-slider-runnable-track{background:linear-gradient(to right,#000,hsl(var(--zd-picked-hue,0) 70% 55%),#fff)!important}
+.mk-frame .m-slider-compact input[type=range][aria-label^="Brightness"]::-webkit-slider-runnable-track{background:linear-gradient(to right,#000,hsl(var(--zd-picked-hue,0) 100% 50%))!important}
+.mk-frame .m-slider-compact input[type=range]:is([aria-label^="Chroma"],[aria-label^="Saturation"])::-webkit-slider-runnable-track{background:linear-gradient(to right,#9a9a9a,hsl(var(--zd-picked-hue,0) 100% 50%))!important}
+/* Owner 2026-11-03 (Precise page): big preview with a start-colour chip; name above each slider, value as text on the right; back / hex / copy in one row. */
+.mk-frame .m-colour-preview{position:relative;height:110px;border-radius:14px}
+.mk-frame .m-colour-preview .m-colour-start{position:absolute;left:8px;top:8px;width:26px;height:26px;border-radius:7px;box-shadow:0 0 0 2px #fff,0 0 0 3px rgb(0 0 0 / 30%)}
+.mk-frame.mk-colour .m-slider-compact{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px;row-gap:6px}
+.mk-frame.mk-colour .m-slider-compact .m-slider-name{grid-column:1;grid-row:1;flex:none}
+.mk-frame.mk-colour .m-slider-compact .m-slider-text{grid-column:2;grid-row:1;text-align:right;min-width:0;font-size:calc(var(--mk-font) - 1px);opacity:.75}
+.mk-frame.mk-colour .m-slider-compact input[type=range]{grid-column:1 / -1;grid-row:2;width:100%;-webkit-appearance:none;appearance:none;background:transparent;min-height:26px}
+.mk-frame.mk-colour .m-slider-compact input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-6px;border-radius:50%;background:var(--zd-picked,#38bdf8);border:3px solid #fff;box-shadow:0 0 0 1px rgb(0 0 0 / 35%),0 1px 4px rgb(0 0 0 / 35%)}
+.mk-frame.mk-colour .m-slider-compact input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--zd-picked,#38bdf8);border:3px solid #fff;box-shadow:0 0 0 1px rgb(0 0 0 / 35%)}
+.mk-frame.mk-colour .m-content>[data-book-id$="revert"],.mk-frame.mk-colour .m-content>[data-book-id$="copy-hex"]{flex:0 0 44px;width:44px;min-height:44px;height:44px;padding:0;justify-content:center}
+.mk-frame.mk-colour .m-content>[data-book-id$="revert"]>:not(svg),.mk-frame.mk-colour .m-content>[data-book-id$="copy-hex"]>:not(svg){display:none}
+.mk-frame.mk-colour .m-content>[data-book-id$="precise.hex"]{flex:1 1 0;min-width:0}
+.mk-frame.mk-colour .m-content>[data-book-id$="precise.hex"] .m-field{min-height:44px;text-align:center;font-weight:600;letter-spacing:.04em;background:var(--mk-surface);color:inherit;border-radius:22px}
+.mk-frame .m-colour-preview{overflow:hidden}
+.mk-frame .m-colour-preview .m-colour-fill{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mk-frame .m-colour-preview .m-colour-start{z-index:1}
+
+.mk-frame .m-light-field{justify-content:center}.mk-frame .m-light-dome{position:relative;width:104px;height:104px;border-radius:50%;border:var(--mk-edge) solid var(--mk-line);background:var(--mk-surface);display:flex;align-items:center;justify-content:center}.mk-frame .m-light-ring{position:absolute;inset:26%;border-radius:50%;border:1px solid var(--mk-line)}.mk-frame .m-light-puck{width:18px;height:18px;border-radius:50%;background:#ffd678}
+
+/* Job B: picture grid tiles with discreet action button & compact switch rows */
+.mk-frame .m-tile-wrap{position:relative;display:flex;flex-direction:column;min-width:0;width:100%;border:var(--mk-edge) solid var(--mk-line);border-radius:var(--mk-row-radius);background:var(--mk-surface);overflow:hidden}
+.mk-frame .m-tile-wrap>.m-tile-bar{display:flex;justify-content:flex-end;align-items:center;padding:2px 4px;min-height:22px;background:transparent}
+.mk-frame .m-tile-wrap>.m-tile{width:100%;border:0;border-radius:0;background:transparent;padding:2px 4px 6px}
+.mk-frame .m-tile-action{width:20px;height:20px;min-width:20px;min-height:20px;max-width:20px;max-height:20px;flex:none;aspect-ratio:1;padding:0;border:1px solid var(--mk-line);border-radius:50%;background:var(--mk-surface);color:var(--mk-muted);display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1;opacity:0.8;cursor:pointer}
+.mk-frame .m-tile-action:hover,.mk-frame .m-tile-action:focus-visible{opacity:1;color:var(--mk-text);background:var(--mk-base)}
+.mk-frame .m-tile span{display:block;width:100%;max-width:100%;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;font-size:calc(var(--mk-font) - 2px);line-height:1.2}
+
+/* Job E: Movable menus header drag & size cap */
+.mk-frame > .m-head { cursor: grab; user-select: none; touch-action: none; }
+.mk-frame > .m-head:active { cursor: grabbing; }
+.mk-frame > .m-head button { cursor: pointer; }
+/* No scroll (owner 2026-11-12): a menu may use all the free room on screen; the old 60% / 560px caps made menus scroll. */
+.mk-frame { max-width: min(90vw, 440px); max-height: calc(100vh - 16px); }
+.mk-frame[data-menu-placed] { max-height: var(--zd-menu-max-height, calc(100vh - 16px)); max-width: var(--zd-menu-max-width, 440px); }
+@media (orientation: landscape), (min-width: 1024px) {
+  .mk-frame { max-width: min(40vw, 440px); }
+}
+
+/* Job F: Radio buttons */
+.mk-frame .m-radios { display: grid; grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr)); gap: 6px; }
+.mk-frame .m-radio { display: flex; align-items: center; gap: 8px; min-height: var(--mk-row-h); padding: 6px 10px; border: var(--mk-edge) solid var(--mk-line); border-radius: var(--mk-row-radius); background: var(--mk-surface); cursor: pointer; font: inherit; text-align: left; }
+.mk-frame .m-radio[aria-checked="true"] { border-color: var(--mk-accent); }
+.mk-frame .m-radio-dot { display: grid; place-items: center; width: 18px; height: 18px; flex: 0 0 18px; border: 2px solid var(--mk-muted); border-radius: 50%; background: var(--mk-surface); box-sizing: border-box; }
+.mk-frame .m-radio[aria-checked="true"] .m-radio-dot { border-color: var(--mk-accent); }
+.mk-frame .m-radio[aria-checked="true"] .m-radio-dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--mk-accent); }
+
+/* Less text (owner 2026-11-05): grey sub-lines under row, button, switch and list names are hidden everywhere.
+   Notes (m-note) keep their text. The words stay in the page for screen readers via the row's aria label. */
+.mk-frame .m-row small,.mk-frame .m-switchrow small,.mk-frame .m-tile small,.mk-frame .m-list small{display:none}
+.mk-frame .m-hints .m-row small{display:block;font-size:12px;line-height:1.25}
+
+/* Compact sliders (owner 2026-11-05): name, track and number on ONE line instead of three. */
+.mk-frame .m-slider:not(.m-slider-compact){display:grid;grid-template-columns:minmax(0,34%) minmax(60px,1fr) auto;align-items:center;column-gap:10px;row-gap:2px;min-height:0}
+.mk-frame .m-slider:not(.m-slider-compact)>.m-slider-label{display:contents}
+.mk-frame .m-slider:not(.m-slider-compact)>.m-slider-label>label{grid-column:1;grid-row:1;line-height:1.15}
+.mk-frame .m-slider:not(.m-slider-compact)>input[type=range]{grid-column:2;grid-row:1}
+.mk-frame .m-slider:not(.m-slider-compact) .m-slider-value{grid-column:3;grid-row:1;flex-wrap:nowrap}
+.mk-frame .m-slider:not(.m-slider-compact) .m-number{width:5.2em;min-height:30px}
+.mk-frame .m-slider:not(.m-slider-compact)>.m-error,.mk-frame .m-slider:not(.m-slider-compact)>small{grid-column:1 / -1}
+
+/* Brush menu only (owner 2026-11-05): small brush tiles, and the saved-brush buttons share one line. */
+.mk-frame[data-book-menu="brush"] .m-tile{min-height:0;padding:3px 2px 4px;gap:1px;font-size:calc(var(--mk-font) - 3px);line-height:1.1;overflow-wrap:normal;word-break:normal;hyphens:none}
+.mk-frame[data-book-menu="brush"] .m-tile :is(img,svg,canvas,.m-preview){max-height:26px;width:auto;max-width:100%}
+.mk-frame[data-book-menu="brush"] .m-body{flex-direction:row;flex-wrap:wrap;align-content:flex-start;column-gap:6px}
+.mk-frame[data-book-menu="brush"] .m-body>*{flex:0 0 100%}
+.mk-frame[data-book-menu="brush"] .m-body>:is([data-book-id$="rename-brush"],[data-book-id$="delete-brush"],[data-book-id$="close-brush-options"],[data-book-id$="save-brush-name"]){flex:1 1 0;min-width:0}
+/* Owner 2026-11-13 (look issue 1): the gap after My brushes sat only on Rename, so Rename hung 8px lower than Delete and Close. The gap now sits under the list, so the whole button row lines up. */
+.mk-frame[data-book-menu="brush"] .m-body>[data-book-id$="saved-brushes"]{margin-bottom:8px}
+.mk-frame[data-book-menu="brush"] .m-body>[data-book-id$="saved-brushes"]+*{margin-top:0}
+/* Match the shared body inset, with one extra gap between brush categories. */
+.mk-frame[data-book-menu="brush"] .m-group>.m-section{margin-block:0}
+.mk-frame[data-book-menu="brush"] .m-group>.m-list-grid+.m-section,
+.mk-frame[data-book-menu="brush"] [data-book-id$=".brushes"]+[data-book-id$=".saved-brushes"]{margin-block-start:var(--zd-m-item-gap,8px)}
+.mk-frame[data-book-menu="brush"][data-book-id="brush"] [data-book-id$=".saved-brushes"]{margin-block-end:0}
+.mk-frame[data-book-menu="brush"][data-book-id="brush"] [data-book-id$=".saved-brushes"]+*{margin-block-start:0}
+.mk-frame[data-book-menu="brush"] .m-tile{font-size:calc(var(--mk-font) - 4px)}
+.mk-frame[data-book-menu="brush"] .m-tile *{text-overflow:clip!important;white-space:normal!important;overflow:visible!important;overflow-wrap:normal!important;word-break:normal!important}
+
+.mk-frame .m-switchrow.m-switchicon{flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+.mk-frame .m-switchrow.m-switchicon :is(svg,.m-icon){width:24px;height:24px;flex:none}
+/* Taps land on the button, never on the picture inside it (2026-11-11 scan): when a tap redraws the icon, the browser dropped the click (Guide options on a bent guide needed two taps). */
+.mk-frame button :is(svg,.m-icon,img){pointer-events:none}
+/* Pages with arrows (owner 2026-11-12): long lists show what fits, then back / page / next in one joined bar. */
+.mk-frame .m-list-rows{display:flex;flex-direction:column;gap:var(--zd-m-item-gap,8px)}
+.mk-frame .m-pager{display:grid;grid-template-columns:1fr 1fr 1fr}
+.mk-frame .m-pager>.m-page-count{display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;white-space:nowrap;cursor:default}
+.mk-frame .m-pager>.m-row:disabled{opacity:.35}
+
+/* Scene pages: the wrapper must be full width so the 40% icon bar is not squashed (2026-11-13) */
+.zd-qtabs.seg[aria-label="Scene tabs"]{display:block;width:100%;padding:0;background:transparent;border:0}
+.zd-qtabs.seg[aria-label="Scene tabs"] .m-tabs button[aria-pressed=true]{background:var(--mk-accent) !important;color:var(--mk-on-accent) !important}
+/* Number box: the unit (mm, %, x, degrees) sits INSIDE the pill, and no up/down arrows (owner mark 2026-11-13). */
+.mk-frame .m-slider-value:has(> .m-number){gap:2px;padding:0 10px 0 4px;min-height:30px;border:var(--mk-edge) solid var(--mk-line);border-radius:var(--mk-row-radius);background:var(--mk-surface);flex-wrap:nowrap}
+.mk-frame .m-slider-value > .m-number{border:0;background:transparent;min-height:28px;padding:2px 2px;flex:1 1 auto}
+.mk-frame .m-slider-value > .m-number:focus{outline:none}
+.mk-frame .m-slider-value:has(> .m-number:focus-visible){outline:2px solid var(--mk-accent);outline-offset:1px}
+.mk-frame .m-slider-value:has(> .m-unit) > .m-number{width:3.4em}
+.mk-frame .m-unit{color:var(--mk-muted, inherit);opacity:.75}
+.mk-frame .m-number::-webkit-outer-spin-button,.mk-frame .m-number::-webkit-inner-spin-button{-webkit-appearance:none;appearance:none;margin:0}
+.mk-frame .m-number[type=number]{-moz-appearance:textfield;appearance:textfield}
+
+
+/* ===== Simple menus (plan 2026-11-13): every control shows its name; four shapes: row, switch row, bar, slider row. ===== */
+/* BAR: joined cells across the FULL menu width, equal cells, icon over one short word. */
+.mk-frame .m-row-group:not(:has(> :not(button.m-row))),.mk-frame .m-pager{gap:0;align-items:stretch;padding:0;border:var(--mk-edge) solid var(--mk-line);border-radius:var(--mk-row-radius);background:var(--mk-surface);overflow:hidden}
+.mk-frame .m-pager{display:grid;grid-template-columns:1fr 1fr 1fr}
+.mk-frame :is(.m-tabs,.m-row-group:not(:has(> :not(button.m-row))),.m-pager)>:is(button,.m-page-count){flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:44px;margin:0;padding:4px 2px;border:0;border-radius:0;outline:0;background:transparent;color:inherit;text-align:center;font:inherit;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none}
+.mk-frame :is(.m-tabs,.m-row-group:not(:has(> :not(button.m-row))),.m-pager)>:is(button,.m-page-count):has(> :is(svg,.m-icon)){min-height:52px}
+.mk-frame :is(.m-tabs,.m-row-group:not(:has(> :not(button.m-row))),.m-pager)>*+*{border-left:var(--mk-edge) solid var(--mk-line)}
+.mk-frame :is(.m-tabs,.m-row-group:not(:has(> :not(button.m-row))),.m-pager)>:is(button,.m-page-count)>span{flex:none;max-width:100%;font-size:12px;line-height:1.15;text-align:center;overflow-wrap:normal;word-break:normal;hyphens:none}
+.mk-frame :is(.m-tabs,.m-row-group:not(:has(> :not(button.m-row))),.m-pager)>button>span[aria-hidden=true]:not(.m-short){display:none}
+.mk-frame :is(.m-tabs,.m-row-group:not(:has(> :not(button.m-row))),.m-pager)>button :is(svg,.m-icon){width:20px;height:20px;flex:none}
+.mk-frame :is(.m-tabs,.m-row-group:not(:has(> :not(button.m-row))))>:is(button[aria-pressed=true],.m-primary){background:var(--mk-accent);color:var(--mk-on-accent)}
+.mk-frame .m-pager>.m-row:disabled{opacity:.35}
+/* A word that has a short form: the short one only inside a bar cell. */
+.mk-frame .m-row .m-short{display:none}
+.mk-frame :is(.m-tabs,.m-row-group:not(:has(> :not(button.m-row))))>button .m-full{display:none}
+.mk-frame :is(.m-tabs,.m-row-group:not(:has(> :not(button.m-row))))>button .m-short{display:inline}
+/* Safety net for hand-built groups that hold a switch: stack them, never squeeze a toggle into a bar. */
+.mk-frame .m-row-group:has(> .m-switchrow){flex-direction:column;align-items:stretch}
+/* Lists: 12px between a list and the control after it; chosen name at the right end of the heading. */
+.mk-frame [data-book-kind="list"]+*{margin-top:8px}
+.mk-frame .m-section:has(.m-selname){display:flex;justify-content:space-between;gap:8px}
+.mk-frame .m-selname{color:var(--mk-text);font-weight:500}
+
+/* Simple menus: tile words in a 5-across row must not clip (Cylinder, Pyramid) */
+.mk-frame .m-tiles>.m-tile{padding:4px 2px}
+.mk-frame .m-tiles>.m-tile span{font-size:10px;letter-spacing:-0.02em}
+.mk-frame .m-tiles>.m-tile{padding:4px 1px}
+/* Owner 2026-11-13 (look issue 2): Colour|Precise|Material words almost touched because every tab got the same width and the short "3D" kept room it did not need. Each colour tab now starts from its own word width and the spare room is shared out evenly. */
+/* Only the top tab bar (colour.tabs); other splits in Colour, like Apply to, keep equal halves (owner 2026-11-13: "centre that split"). */
+.mk-frame.mk-colour.mk-colour [data-book-id="colour.tabs"] .m-tabs.m-tabs>button{flex:1 1 auto;padding-inline:4px}
+
+/* Owner 2026-11-13: tiles whose book item says tileWords:false (Add > Shapes) show the icon only; the word stays as the button name for screen readers. */
+.mk-frame .m-tiles-iconsonly .m-tile>span{display:none}.mk-frame .m-tiles-iconsonly .m-tile>svg{width:24px;height:24px}
+/* Owner 2026-11-13: Scene > Layers and Pictures put their rows in .zd-tab-body (a plain block), so the rows touched; same row gap as every other menu. */
+.mk-frame .zd-tab-body{display:flex;flex-direction:column;gap:var(--zd-m-item-gap,8px)}
+/* Colour previews sit directly on the menu. The label highlights the selection. */
+.mk-frame [data-book-id$=".looks"] .m-list-grid{row-gap:8px}
+.mk-frame [data-book-id$=".looks"] .m-tile{justify-content:flex-start;min-width:0;min-height:96px;gap:2px;padding:4px 2px}
+.mk-frame :is([data-book-id$=".looks"],[data-book-id="colour.brushes.object-brushes"]) .m-tile{border:0;background:transparent}
+.mk-frame :is([data-book-id$=".looks"],[data-book-id="colour.brushes.object-brushes"]) .m-tile>span{max-width:100%;padding:1px 4px;border-radius:6px}
+.mk-frame [data-book-id$=".looks"] .m-thumb{width:min(68px,100%);height:68px}
+/* Owner 2026-11-20 ("some have the black thing, fix all"): some matcap pictures are square photos with black corners;
+   every look is a ball, so every look picture is shown round (also covers the old toon_classic_2tone case). */
+.mk-frame [data-book-id$=".looks"] .m-thumb{border-radius:50%;overflow:hidden}
+/* Lit tiles: picture only, bigger, no name (owner 2026-11-20 "remove text"). */
+.mk-frame [data-book-id$=".looks"] .m-tile[data-words-hidden=true]{min-height:76px;justify-content:center}
+.mk-frame [data-book-id$=".looks"] .m-tile[data-words-hidden=true] .m-thumb{width:min(76px,100%);height:76px}
+.mk-frame [data-book-id$=".looks"] .m-tile[data-words-hidden=true][aria-pressed=true] .m-thumb{outline:3px solid var(--mk-accent);outline-offset:2px}
+.mk-frame :is([data-book-id$=".looks"],[data-book-id="colour.brushes.object-brushes"]) .m-tile[aria-pressed=true]:not(:focus-visible){outline:none}
+.mk-frame :is([data-book-id$=".looks"],[data-book-id="colour.brushes.object-brushes"]) .m-tile[aria-pressed=true]>span{background:var(--mk-accent);color:var(--mk-on-accent)}
+/* Owner 2026-11-28 ('doesnt tell me what selected'): the picked 3D plant is easy to see: a soft accent box behind its
+   picture and the name in bold. No line round it (owner 2026-11-18: no line round the chosen one). */
+.mk-frame [data-book-id="colour.brushes.object-brushes"] .m-tile[aria-pressed=true]{background:color-mix(in srgb,var(--mk-accent) 45%,transparent);border-radius:10px}
+.mk-frame [data-book-id="colour.brushes.object-brushes"] .m-tile[aria-pressed=true]>span{font-weight:700}
+/* Owner 2026-11-20: long picture lists (book 'scroll': true) scroll in their own box with no scrollbar; a fade and a small arrow
+   show there is more below (or above). MenuList sets data-more-below / data-more-above while scrolling. */
+.mk-frame .m-scroll-wrap{position:relative}
+.mk-frame .m-list-grid[data-scroll]{max-height:min(340px,44vh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none}
+.mk-frame .m-list-grid[data-scroll]::-webkit-scrollbar{display:none}
+.mk-frame .m-list-grid[data-scroll][data-more-below="true"]{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 44px),transparent)}
+.mk-frame .m-list-grid[data-scroll][data-more-above="true"][data-more-below="true"]{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 28px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 28px,#000 calc(100% - 44px),transparent)}
+.mk-frame .m-list-grid[data-scroll][data-more-above="true"]:not([data-more-below="true"]){-webkit-mask-image:linear-gradient(to bottom,transparent,#000 28px);mask-image:linear-gradient(to bottom,transparent,#000 28px)}
+.mk-frame .m-scroll-more{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:36px;height:22px;border-radius:11px;border:1px solid var(--mk-line,rgba(0,0,0,.12));background:var(--mk-surface,#d8d9da);color:var(--mk-text);display:none;align-items:center;justify-content:center;pointer-events:none}
+.mk-frame .m-scroll-wrap[data-more-below="true"] .m-scroll-more{display:flex}
+.mk-frame .m-scroll-more svg{width:16px;height:16px}
+/* Match the expanded Colour tab height. Only the scroll list uses the remaining space. */
+.mk-frame.mk-colour:has(.m-list-grid[data-scroll]){height:min(var(--zd-colour-menu-h,576px),calc(100dvh - 16px))}
+/* Owner 2026-11-20 ('it keeps changing size'): every tab after More (Precise, Pattern too) is as tall as the Colour tab; taller content scrolls. The Colour tab itself (it has the wheel) sets that height, and the small first view is left alone. */
+.mk-frame.mk-colour:has([data-book-id="colour.tabs"]):not(:has([data-book-id="colour.colour.wheel"])){height:min(var(--zd-colour-menu-h,576px),calc(100dvh - 16px))}
+.mk-frame.mk-colour:has([data-book-id="colour.tabs"]):not(:has([data-book-id="colour.colour.wheel"])):not(:has(.m-list-grid[data-scroll])) .m-body{flex:1 1 auto;min-height:0;overflow-y:auto}
+.mk-frame.mk-colour:has(.m-list-grid[data-scroll]) .m-body{flex:1 1 auto;min-height:0;overflow:hidden}
+.mk-frame.mk-colour:has(.m-list-grid[data-scroll]) .m-content{flex:1 1 auto;min-height:0;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:6px}
+.mk-frame.mk-colour:has(.m-list-grid[data-scroll]) .m-content>*{flex:0 0 auto}
+.mk-frame.mk-colour:has(.m-list-grid[data-scroll]) .m-content>.m-group{flex:1 1 auto;min-height:0}
+.mk-frame.mk-colour:has(.m-list-grid[data-scroll]) .m-content>[data-book-id$="picked-lines-note"]{flex:0 0 auto}
+.mk-frame.mk-colour .m-row-group:has(>[data-book-id$=".look-kind"]){gap:8px}
+.mk-frame.mk-colour :is([data-book-id$=".look-kind"],[data-book-id$=".apply-target"],[data-book-id="colour.brushes.plant-group"]) .m-tabs>button{padding-inline:4px}
+.mk-frame.mk-colour .m-scroll-wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding-block-end:24px}
+.mk-frame.mk-colour .m-scroll-more{bottom:0}
+.mk-frame.mk-colour .m-list-grid[data-scroll]{flex:1 1 auto;min-height:0;max-height:none;align-content:start}
+.mk-frame.mk-colour .m-list-grid[data-scroll]{--scroll-fade-top:0px;--scroll-fade-bottom:0px}
+.mk-frame.mk-colour .m-list-grid[data-scroll][data-more-above="true"]{--scroll-fade-top:12px}
+.mk-frame.mk-colour .m-list-grid[data-scroll][data-more-below="true"]{--scroll-fade-bottom:18px}
+.mk-frame.mk-colour .m-list-grid[data-scroll]:is([data-more-above="true"],[data-more-below="true"]){mask-image:linear-gradient(to bottom,transparent,#000 var(--scroll-fade-top),#000 calc(100% - var(--scroll-fade-bottom)),transparent)}
+/* Owner 2026-11-14: Pattern tab shows what each pattern looks like, so its pictures are big. */
+.mk-frame [data-book-id$="pattern.pattern"] .m-tile svg{width:38px;height:38px;stroke-width:1.4}
+
+/* Owner 2026-11-14: the size and opacity pop-ups show only the slider and a whole number, no icon (the bar button already shows which it is). */
+.mk-frame[data-book-menu="brush-size"] .m-head,.mk-frame[data-book-menu="brush-opacity"] .m-head{display:none}
+/* Owner 2026-11-14 (Brush menu, "WHAT Select?"): the chosen brush must be obvious: filled tile with a dark ring, and its name in bold at the right of the heading. */
+.mk-frame[data-book-menu="brush"] .m-list-grid .m-tile[aria-pressed=true]{background:var(--mk-accent);border-color:var(--mk-text);outline:2px solid var(--mk-text);outline-offset:-2px}
+.mk-frame .m-section .m-selname{color:var(--mk-text);font-weight:700;opacity:1}
+/* Owner 2026-11-14: the size and opacity slider pop-ups are wider (a longer slider is easier to drag with a finger). */
+.mk-frame[data-book-menu="brush-size"] .m-slider-compact input[type=range],.mk-frame[data-book-menu="brush-opacity"] .m-slider-compact input[type=range]{width:min(62vw,300px)}
+
+/* Light menu (2026-11-14, owner: tidier): the Colour field is one row, name on the left and the swatch on the right. */
+.mk-frame .m-field-row[data-book-id="light-editor.colour"]{grid-template-columns:auto 1fr;align-items:center;gap:12px}
+.mk-frame .m-field-row[data-book-id="light-editor.colour"] .m-field{width:100%;height:34px;min-height:34px}
+
+/* Light menu (owner 2026-11-14): Light on and Show bulb share one line, two half-width switches. */
+.mk-frame :is(div,section):has(> [data-book-id="light-editor.on"]){display:flex;flex-direction:row;flex-wrap:wrap;align-items:stretch;gap:var(--zd-m-item-gap,8px)}
+.mk-frame :is(div,section):has(> [data-book-id="light-editor.on"])>*{flex:1 1 100%}
+.mk-frame :is(div,section):has(> [data-book-id="light-editor.on"])>[data-book-id="light-editor.on"],.mk-frame :is(div,section):has(> [data-book-id="light-editor.on"])>[data-book-id="light-editor.bulb"]{flex:0 0 calc(50% - 4px);width:calc(50% - 4px);max-width:calc(50% - 4px);min-width:0;box-sizing:border-box}
+.mk-frame [data-book-id="light-editor.on"],.mk-frame [data-book-id="light-editor.bulb"]{gap:6px;padding-left:10px;padding-right:8px;white-space:nowrap}
+.mk-frame [data-book-id="light-editor.on"] :is(svg,.m-icon),.mk-frame [data-book-id="light-editor.bulb"] :is(svg,.m-icon){display:none}
+/* Light menu (owner 2026-11-14): the colour is a simple circle at the right of the Colour row. */
+.mk-frame .m-field-row[data-book-id="light-editor.colour"]{grid-template-columns:1fr auto;align-items:center}
+.mk-frame .m-field-row[data-book-id="light-editor.colour"] .m-field{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;border:2px solid var(--mk-text,#333);overflow:hidden;justify-self:end;background:none}
+.mk-frame .m-field-row[data-book-id="light-editor.colour"] .m-field::-webkit-color-swatch-wrapper{padding:0}
+.mk-frame .m-field-row[data-book-id="light-editor.colour"] .m-field::-webkit-color-swatch{border:none;border-radius:50%}
+/* Light menu (owner 2026-11-14): Light on and Show bulb are one joined bar, no gap, a thin line between. */
+.mk-frame :is(div,section):has(> [data-book-id="light-editor.on"]){column-gap:0}
+.mk-frame :is(div,section):has(> [data-book-id="light-editor.on"])>[data-book-id="light-editor.on"],.mk-frame :is(div,section):has(> [data-book-id="light-editor.on"])>[data-book-id="light-editor.bulb"]{flex:0 0 50%;width:50%;max-width:50%}
+.mk-frame [data-book-id="light-editor.on"]{border-top-right-radius:0;border-bottom-right-radius:0;border-right:1px solid rgba(0,0,0,.18)}
+.mk-frame [data-book-id="light-editor.bulb"]{border-top-left-radius:0;border-bottom-left-radius:0}
+
+/* Brush catalogue, concept E: wide stroke strips with the name below. */
+.mk-frame [data-book-id="brush.brushes"] .m-list-grid[data-scroll]{max-height:max(116px,min(324px,44dvh,calc(100dvh - 470px)));align-content:start}
+/* Owner 2026-11-21 ("brush clips, and has a visible scroll"): the Brush menu shows no scrollbar of its own; the picture list gives way so the rows under it fit. */
+.mk-frame[data-book-menu="brush"] .m-body{scrollbar-width:none;-ms-overflow-style:none}
+.mk-frame[data-book-menu="brush"] .m-body::-webkit-scrollbar{display:none}
+.mk-frame [data-book-id="brush.brushes"] .m-scroll-wrap{padding-block-end:20px}
+.mk-frame [data-book-id="brush.brushes"] .m-scroll-more{bottom:0}
+/* Owner 2026-11-22 (Brushes, from the approved demo): the name above a short wide strip of the brush (38 px, the stroke fills the width). */
+.mk-frame[data-book-menu="brush"] [data-book-id="brush.brushes"] .m-tile{position:relative;min-height:0;align-items:stretch;justify-content:flex-start;padding:5px 0 4px;gap:2px;text-align:start}
+.mk-frame [data-book-id="brush.brushes"] .m-brush-strip-name{padding-inline:10px;font-size:calc(var(--mk-font) - 2px);font-weight:600}
+.mk-frame[data-book-menu="brush"] [data-book-id="brush.brushes"] .m-tile [data-brush-preview]{width:100%;height:38px;max-height:none;overflow:hidden!important}
+.mk-frame [data-book-id="brush.brushes"] .m-brush-strip-check{position:absolute;inset-block-start:5px;inset-inline-end:7px;display:grid;place-items:center;width:18px;height:18px;pointer-events:none}
+.mk-frame [data-book-id="brush.brushes"] .m-brush-strip-check svg{width:16px;height:16px}
+.mk-frame [data-book-id="brush.saved-brushes"] .m-list-row>.m-row:last-child[data-action="brush.saved.options.open"]{justify-content:center;padding:0;flex-basis:44px}
+
+/* Tab panes (book kind 'panes', owner 2026-11-22: 'each side menu click changes the height of the menu'): every pane sits
+   in the same grid cell, so the tallest sets the height; only the chosen one shows. The tab names the pane, so its own
+   section title is not repeated. */
+.mk-frame .m-panes{display:grid;min-width:0}
+.mk-frame .m-pane{grid-area:1/1;display:flex;flex-direction:column;gap:var(--zd-m-item-gap,8px);min-width:0}
+.mk-frame .m-pane:not([data-on="true"]){visibility:hidden}
+.mk-frame .m-pane>.m-group{display:flex;flex-direction:column;gap:var(--zd-m-item-gap,8px);margin:0}
+.mk-frame .m-pane>.m-group>.m-section{display:none}
+
+/* Brush Studio (owner 2026-11-22, built from the approved demo): side tabs beside the preview on PC, a 3 x 2 block on
+   phones; one height for every control ('each button is different scale size'); one-line sliders ('big waste of space');
+   narrower, and on phones it fits between the side bars ('the sliders are wayyy too long'). */
+.mk-frame[data-book-menu="brush-editor"]{--zb-h:38px;width:min(560px,calc(100vw - 32px))}
+.mk-frame[data-book-menu="brush-editor"] .m-body{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-areas:"tabs preview" "tabs panes" "finish finish";column-gap:12px;row-gap:8px;align-items:start}
+.mk-frame[data-book-menu="brush-editor"] .m-body>[data-book-id$=".preview"]{grid-area:preview;height:118px}
+.mk-frame[data-book-menu="brush-editor"] .m-body>[data-book-id$=".editor-tab"]{grid-area:tabs}
+.mk-frame[data-book-menu="brush-editor"] .m-body>[data-book-id$=".panes"]{grid-area:panes}
+.mk-frame[data-book-menu="brush-editor"] .m-body>.m-row-group{grid-area:finish}
+.mk-frame[data-book-menu="brush-editor"] [data-book-id$=".editor-tab"] .m-tiles{grid-template-columns:1fr!important;gap:6px}
+.mk-frame[data-book-menu="brush-editor"] [data-book-id$=".editor-tab"] .m-tile{justify-content:flex-start}
+.mk-frame[data-book-menu="brush-editor"] .m-tile{flex-direction:row;justify-content:center;gap:8px;min-height:var(--zb-h)!important;height:var(--zb-h)!important;padding:0 10px}
+.mk-frame[data-book-menu="brush-editor"] .m-tile>span{width:auto;font-size:var(--mk-font);line-height:1.2;white-space:nowrap}
+.mk-frame[data-book-menu="brush-editor"] .m-tile :is(svg,.m-icon){width:18px;height:18px;flex:none}
+.mk-frame[data-book-menu="brush-editor"] .m-tabs{min-height:var(--zb-h)!important;height:var(--zb-h)!important}
+.mk-frame[data-book-menu="brush-editor"] .m-tabs>button{min-height:0!important;height:100%!important;padding:0 4px}
+.mk-frame[data-book-menu="brush-editor"] .m-tabs>button>span{font-size:var(--mk-font)!important}
+.mk-frame[data-book-menu="brush-editor"] .m-switchrow{min-height:var(--zb-h)!important;height:var(--zb-h)!important;padding-block:0}
+.mk-frame[data-book-menu="brush-editor"] .m-row-group>button{flex-direction:row!important;gap:8px!important;min-height:var(--zb-h)!important;height:var(--zb-h)!important;padding:0 6px!important}
+.mk-frame[data-book-menu="brush-editor"] .m-row-group>button>span{font-size:var(--mk-font)!important;line-height:1.2!important}
+.mk-frame[data-book-menu="brush-editor"] .m-row-group>button :is(svg,.m-icon){width:18px!important;height:18px!important}
+.mk-frame[data-book-menu="brush-editor"] .m-pane .m-slider-compact{gap:10px;min-height:30px}
+.mk-frame[data-book-menu="brush-editor"] .m-pane .m-slider-name{flex:0 0 6.6em;white-space:nowrap}
+.mk-frame[data-book-menu="brush-editor"] .m-pane .m-slider-compact input[type=range]{flex:1 1 auto;width:auto;min-width:0}
+.mk-frame[data-book-menu="brush-editor"] .m-pane .m-slider-text{min-width:3.2em;text-align:right}
+.mk-frame[data-book-menu="brush-editor"] .m-pane .m-slider-compact:has(input[aria-label$=", %"]) .m-slider-text::after{content:"%";margin-left:1px;color:var(--mk-muted)}
+.mk-frame[data-book-menu="brush-editor"] .m-pane .m-slider-compact:has(input[aria-label$=", °"]) .m-slider-text::after{content:"°";color:var(--mk-muted)}
+.mk-frame[data-book-menu="brush-editor"] .m-pane .m-choice-block:has(>.m-tabs){display:grid;grid-template-columns:6.6em minmax(0,1fr);align-items:center;column-gap:10px}
+.mk-frame[data-book-menu="brush-editor"] .m-pane .m-choice-block:has(>.m-tabs)>.m-section{margin:0;line-height:1.15;overflow-wrap:normal;word-break:normal}
+@media (max-width:700px){
+  /* Phones: fit between the left and right bars (each about 77 px + 14 px edge + 12 px gap), never under them. */
+  .mk-frame[data-book-menu="brush-editor"]{width:min(560px,calc(100vw - 210px))}
+  .mk-frame[data-book-menu="brush-editor"] .m-body{grid-template-columns:minmax(0,1fr);grid-template-areas:"tabs" "preview" "panes" "finish"}
+  .mk-frame[data-book-menu="brush-editor"] .m-body>[data-book-id$=".preview"]{height:96px}
+  .mk-frame[data-book-menu="brush-editor"] [data-book-id$=".editor-tab"] .m-tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .mk-frame[data-book-menu="brush-editor"] [data-book-id$=".editor-tab"] .m-tile{justify-content:center;gap:6px;padding:0 4px}
+  .mk-frame[data-book-menu="brush-editor"] [data-book-id$=".editor-tab"] .m-tile>span{font-size:calc(var(--mk-font) - 1px)}
+}
+.mk-frame [data-book-id="brush.editing-note"]{margin-block:2px}
+
+/* Owner 2026-11-15 (phone pictures): size and opacity pop-ups were too long and too thin: shorter, thick track, big round thumb, taller frame. */
+.mk-frame[data-book-menu="brush-size"],.mk-frame[data-book-menu="brush-opacity"]{min-height:64px;padding:0 16px}
+.mk-frame[data-book-menu="brush-size"] .m-slider-compact input[type=range],.mk-frame[data-book-menu="brush-opacity"] .m-slider-compact input[type=range]{width:min(36vw,190px);-webkit-appearance:none;appearance:none;background:transparent;min-height:44px;height:44px}
+.mk-frame[data-book-menu="brush-size"] .m-slider-compact input[type=range]::-webkit-slider-runnable-track,.mk-frame[data-book-menu="brush-opacity"] .m-slider-compact input[type=range]::-webkit-slider-runnable-track{height:22px;border-radius:11px;background:rgb(0 0 0 / 22%)}
+.mk-frame[data-book-menu="brush-size"] .m-slider-compact input[type=range]::-webkit-slider-thumb,.mk-frame[data-book-menu="brush-opacity"] .m-slider-compact input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:38px;height:38px;margin-top:-8px;border-radius:50%;background:var(--mk-accent);border:3px solid var(--mk-text);box-shadow:0 1px 4px rgb(0 0 0 / 35%)}
+.mk-frame[data-book-menu="brush-size"] .m-slider-compact .m-slider-text,.mk-frame[data-book-menu="brush-opacity"] .m-slider-compact .m-slider-text{font-size:calc(var(--mk-font) + 4px);font-weight:700;min-width:3ch}
+
+/* Owner 2026-11-15: two switches on one line (book row-group with inlineSwitches): each takes half, icon + name left, switch right. */
+.mk-frame .m-row-group>.m-switchrow{gap:6px;padding-left:8px;padding-right:8px}
+.mk-frame .m-row-group>.m-switchrow .m-row-copy,.mk-frame .m-row-group>.m-switchrow>span{min-width:0;flex:1 1 auto;font-size:calc(var(--mk-font) - 1px);line-height:1.15}
+.mk-frame .m-row-group>.m-switchrow.m-switchicon :is(svg,.m-icon){width:20px;height:20px}
+.mk-frame .m-row-group>.m-switchrow .m-switch{width:34px;height:22px;min-height:22px}
+.mk-frame .m-row-group>.m-switchrow .m-switch::after{width:14px;height:14px}
+.mk-frame .m-row-group>.m-switchrow .m-switch[aria-checked=true]::after{left:14px}
+.mk-frame .m-row-group:has(> .m-switchrow){flex-direction:row;align-items:stretch}
+/* Two switches on one line: the name above, the switch under it, centred; no word breaks. */
+.mk-frame .m-row-group:has(> .m-switchrow)>.m-switchrow{flex-direction:column!important;justify-content:center;align-items:center;gap:6px;text-align:center;padding:8px 6px}
+.mk-frame .m-row-group:has(> .m-switchrow)>.m-switchrow>span{flex:none!important;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;font-size:var(--mk-font)}
+.mk-frame .m-row-group:has(> .m-switchrow)>.m-switchrow>:is(svg,.m-icon){display:none}
+
+/* Owner 2026-11-15 (Look > Sky): the chosen tile must be obvious in EVERY tile row: filled, dark ring, bold word. */
+.mk-frame .m-tiles .m-tile[aria-pressed=true]{background:var(--mk-accent);border-color:var(--mk-text);outline:2px solid var(--mk-text);outline-offset:-2px;font-weight:700}
+/* Two-column picture lists outside Colour use the standard selected tile. */
+.mk-frame .m-list-grid[data-columns="2"] .m-tile[aria-pressed=true]:not(:where([data-book-id="colour.brushes.object-brushes"] *)){background:var(--mk-accent);border-color:var(--mk-text);outline:2px solid var(--mk-text);outline-offset:-2px;font-weight:700}
+.mk-frame .m-tiles .m-tile[aria-pressed=true] :is(span,small){font-weight:700}
+/* Owner 2026-11-15: Scene menu, less space between the Layers | Pictures tabs and the heading under them. */
+.mk-frame[data-sheet-id="layers"] .m-tabs+*{margin-top:0}
+.mk-frame[data-sheet-id="layers"] .m-section{margin-top:2px;margin-bottom:2px}
+
+/* Owner 2026-11-17 (Studio light, picked option C): a lit ball you drag on the left; From view, Colour and Hard/Soft
+   stacked on the right; Brightness under both; a one-line note on top when a sky is on. The app puts the rows in
+   .m-content, the layout editor straight in .m-body, so both are styled here. Ball drawing: light-ball.mjs. */
+.mk-frame[data-book-menu="studio-lights"]{width:min(320px,92vw)!important;min-width:0}
+.mk-frame[data-book-menu="studio-lights"] :is(.m-content,.m-body:not(:has(>.m-content))){display:grid;grid-template-columns:132px minmax(0,1fr);gap:6px 10px;align-items:start}
+.mk-frame[data-book-menu="studio-lights"] :is(.m-content,.m-body:not(:has(>.m-content)))>*{grid-column:2;min-width:0;margin:0}
+.mk-frame[data-book-menu="studio-lights"] :is(.m-content,.m-body:not(:has(>.m-content)))>:is([data-book-id$="sky-linked"],[data-book-id$="brightness"]){grid-column:1 / -1}
+.mk-frame[data-book-menu="studio-lights"] :is(.m-content,.m-body:not(:has(>.m-content)))>[data-book-id$="light-direction"]{grid-column:1;grid-row:span 3;display:flex;flex-direction:column;align-items:center;gap:0}
+.mk-frame[data-book-menu="studio-lights"] [data-book-id$="sky-linked"]{background:color-mix(in srgb,var(--mk-accent) 55%,var(--mk-surface));color:var(--mk-on-accent,inherit);border-radius:10px;padding:4px 10px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-frame .m-light-ball{width:132px;height:132px;border-radius:50%;flex:none;cursor:grab;touch-action:none;box-shadow:inset 0 0 0 1px #0000001a}
+.mk-frame .m-light-ball.dragging{cursor:grabbing}
+.mk-frame .m-light-ball:focus-visible{outline:2px solid var(--mk-accent);outline-offset:3px}
+.mk-frame .m-light-shadow{display:block;width:90px;height:10px;margin:2px auto 0;border-radius:50%;background:radial-gradient(closest-side,#0005,#0000);pointer-events:none}
+.mk-frame .m-light-hint{display:block;font-size:12px;line-height:1.2;color:var(--mk-muted);text-align:center;white-space:nowrap;margin-top:3px}
+/* Owner 2026-11-17 (one light button): the Light menu opens with the lit ball, centred under its "Light" heading. */
+.mk-frame[data-book-menu="look"] .m-light-ball-wrap{display:flex;flex-direction:column;align-items:center}
+.mk-frame[data-book-menu="look"] .m-light-ball{width:200px;height:200px}
+.mk-frame[data-book-menu="look"] .m-light-shadow{width:104px}
+.mk-frame[data-book-menu="look"] .m-slider:not(.m-slider-compact){grid-template-columns:auto minmax(40px,1fr) auto}
+.mk-frame[data-book-menu="look"] .m-slider:not(.m-slider-compact)>.m-slider-label>label{white-space:nowrap}
+/* Narrow screens (phone): skies in two rows of two, and Floor shadow / Toon shading on their own rows, so no word is cut. */
+@media (max-width: 520px) {
+  .mk-frame[data-book-menu="look"] [data-book-id$="sky-preset"] .m-tiles{--columns:2 !important}
+  .mk-frame[data-book-menu="look"] .m-row-group:has(> .m-switchrow){flex-direction:column}
+  /* name and number on one line, the slider full width under them (like the Colour menu's sliders) */
+  .mk-frame[data-book-menu="look"] .m-slider:not(.m-slider-compact){grid-template-columns:1fr auto;row-gap:2px}
+  .mk-frame[data-book-menu="look"] .m-slider:not(.m-slider-compact)>input[type=range]{grid-column:1 / -1;grid-row:2;width:100%}
+}
+.mk-frame[data-book-menu="studio-lights"] [data-book-id$="light-from-view"]{justify-content:center;padding:8px 6px;white-space:nowrap}
+.mk-frame[data-book-menu="studio-lights"] [data-book-id$="light-from-view"]>svg{display:none}
+.mk-frame[data-book-menu="studio-lights"] [data-book-id$="light-from-view"]>span{text-align:center}
+.mk-frame[data-book-menu="studio-lights"] [data-book-id$="light-from-view"] .m-full{display:none}
+.mk-frame[data-book-menu="studio-lights"] [data-book-id$="light-from-view"] .m-short{display:inline}
+.mk-frame[data-book-menu="studio-lights"] label[data-book-id$="colour"]{display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:8px;min-height:var(--mk-row-h);padding:0 8px;border:var(--mk-edge) solid var(--mk-line);border-radius:var(--mk-row-radius);background:var(--mk-surface);cursor:pointer;white-space:nowrap}
+.mk-frame[data-book-menu="studio-lights"] label[data-book-id$="colour"]>.m-field{width:26px;min-height:26px;height:26px;flex:none;padding:0;border-radius:7px}
+.mk-frame[data-book-menu="studio-lights"] [data-book-id$="shadows"] .m-tabs button>svg{display:none}
+.mk-frame[data-book-menu="studio-lights"] .m-slider:not(.m-slider-compact){grid-template-columns:auto minmax(40px,1fr) auto}
+.mk-frame[data-book-menu="studio-lights"] .m-slider:not(.m-slider-compact)>.m-slider-label>label{white-space:nowrap}
+/* Step 5 (owner plan 2026-11-17): the Colour menu opens small (wheel, recent colours, eyedropper, More). With no tabs above
+   the wheel the eyedropper moves up to the wheel's top-right corner, and recent colours are the same circles as ready colours. */
+.mk-frame.mk-colour .m-content:not(:has(>[data-book-id$=".tabs"]))>[data-book-id$="sample-screen"]{top:0}
+/* Owner 2026-11-17: with lines picked (Select) the Colour menu changes them and says so in one 18px line at the top.
+   The star and eyedropper sit at fixed heights, so they move down by that line plus the 4px gap. */
+.mk-frame.mk-colour .m-content>[data-book-id$="picked-lines-note"]{flex:1 0 100%;height:18px;min-height:0;margin:0;padding:0;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-frame.mk-colour .m-content:has(>[data-book-id$="picked-lines-note"])>[data-book-id$="sample-screen"],.mk-frame.mk-colour .m-content:has(>[data-book-id$="picked-lines-note"])>[data-book-id$=".colour.favourite-toggle"]{top:74px}
+.mk-frame.mk-colour .m-content:has(>[data-book-id$="picked-lines-note"]):not(:has(>[data-book-id$=".tabs"]))>[data-book-id$="sample-screen"]{top:22px}
+.mk-frame.mk-colour .m-content>[data-book-id$="last-used"] .m-list-grid{gap:0}
+.mk-frame.mk-colour .m-content>[data-book-id$="last-used"] .m-swatch-button{padding:1px;min-height:0}
+.mk-frame.mk-colour .m-content>[data-book-id$="last-used"] .m-swatch{width:44px;height:44px}
+
+/* Settings: show the two colours together in each preset and give manual editing its own page. */
+.mk-frame [data-book-id="settings.menu-colours.presets"] .m-section{margin-block:0 2px}
+.mk-frame [data-book-id="settings.menu-colours.presets"] .m-swatch-button{padding:6px 4px;gap:4px;border-radius:var(--mk-row-radius)}
+.mk-frame [data-book-id="settings.menu-colours.presets"] .m-swatch{width:min(52px,100%);height:25px;border-radius:6px;border:1px solid color-mix(in srgb,var(--mk-ink) 30%,transparent)}
+.mk-frame [data-book-id="settings.menu-colours.presets"] .m-swatch-button[aria-pressed=true]{outline-color:var(--mk-ink);font-weight:700}
+.mk-frame [data-book-id="settings.menu-colours.menu-background"]{--zd-menu-row-swatch:var(--zd-menu-background-swatch,var(--mk-bg))}
+.mk-frame [data-book-id="settings.menu-colours.menu-controls"]{--zd-menu-row-swatch:var(--zd-menu-buttons-swatch,var(--mk-surface))}
+.mk-frame :is([data-book-id="settings.menu-colours.menu-background"],[data-book-id="settings.menu-colours.menu-controls"])::before{content:'';flex:none;width:34px;height:30px;border-radius:6px;background:var(--zd-menu-row-swatch);border:1px solid color-mix(in srgb,var(--mk-ink) 35%,transparent)}
+.mk-frame [data-book-id="settings.edit-menu-colour.preview"]{display:flex;align-items:center;gap:10px;color:var(--mk-ink);font-weight:600}
+.mk-frame [data-book-id="settings.edit-menu-colour.preview"]::before{content:'';flex:none;width:64px;height:36px;border-radius:8px;background:var(--zd-menu-draft-swatch,var(--mk-bg));border:1px solid color-mix(in srgb,var(--mk-ink) 35%,transparent)}
+.mk-frame [data-book-id="settings.edit-menu-colour.message"]{color:var(--mk-ink)}
+.mk-frame :is([data-book-id="settings.menu-colours.menu-background"],[data-book-id="settings.menu-colours.menu-controls"]) small{display:block;font-size:.84em;color:inherit;opacity:.76}
+.mk-frame [data-book-id="settings.look.toolbar-help"]{color:var(--mk-ink);font-size:.88em}
+.mk-frame .m-slider[data-book-id^="settings.edit-menu-colour."]:not(.m-slider-compact){grid-template-columns:3.25em minmax(0,1fr) auto}
+.mk-frame .m-slider[data-book-id^="settings.edit-menu-colour."]:not(.m-slider-compact) .m-number{width:3.5em;padding-inline:6px}
+
+/* Owner 2026-11-21 (View menu picture): a small two-way toggle inside a tile (book choice.toggle), e.g. normal / flat view on Angled. */
+.mk-frame .m-tile-host{position:relative;display:flex;min-width:0}
+.mk-frame .m-tile-host>.m-tile{flex:1 1 auto;padding-bottom:40px}
+.mk-frame .m-tile-toggle{overflow:hidden;position:absolute;left:6px;right:6px;bottom:6px;max-width:80px;margin:0 auto;display:flex;gap:0;padding:2px;border-radius:999px;background:var(--mk-bg);border:var(--mk-edge) solid var(--mk-line)}
+.mk-frame .m-tile-toggle>button{display:grid;place-items:center;flex:1 1 0;min-width:0!important;max-width:none;width:auto;height:28px;min-height:28px;padding:0;border:0;border-radius:999px;background:transparent;color:inherit}
+.mk-frame .m-tile-toggle>button :is(svg,.m-icon){width:19px;height:19px}
+.mk-frame .m-tile-toggle>button[aria-pressed=true]{background:var(--mk-accent);color:var(--mk-on-accent,inherit)}
+/* Owner 2026-11-21: switches that show only their icon (book wordsHidden); the name stays for screen readers. Two on one line get a divider. */
+.mk-frame .m-switchrow.m-switch-iconsonly>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mk-frame .m-row-group:has(> .m-switchrow)>.m-switchrow.m-switch-iconsonly{flex-direction:row!important;justify-content:center;gap:12px;padding-top:2px;padding-bottom:2px;min-height:0}
+.mk-frame .m-row-group:has(> .m-switchrow)>.m-switchrow.m-switch-iconsonly>:is(svg,.m-icon){display:block;width:24px;height:24px}
+/* Owner 2026-11-21 ("merge the pills"): the icon switches are ONE joined pill of icon buttons; the whole cell is the button, lit when on. */
+.mk-frame .m-row-group:has(> .m-switch-iconsonly){gap:0;overflow:hidden;border:2px solid var(--mk-line);border-radius:14px;background:var(--mk-surface);box-shadow:none;align-self:center;width:max-content;max-width:100%;margin-left:auto;margin-right:auto}
+.mk-frame .m-row-group>.m-switchrow.m-switch-iconsonly{position:relative;flex:1 1 0;min-width:64px;background:transparent;border:0;box-shadow:none;border-radius:0;padding:8px 14px}
+.mk-frame .m-row-group>.m-switchrow.m-switch-iconsonly .m-switch{position:absolute;inset:0;width:auto;height:auto;min-height:0;border:0;border-radius:0;background:transparent;opacity:1;cursor:pointer}
+.mk-frame .m-row-group>.m-switchrow.m-switch-iconsonly .m-switch::after{display:none}
+.mk-frame .m-row-group>.m-switchrow.m-switch-iconsonly:has(.m-switch[aria-checked=true]){background:var(--mk-accent);color:var(--mk-on-accent,inherit)}
+.mk-frame .m-row-group>.m-switch-iconsonly+.m-switch-iconsonly{border-left:2px solid var(--mk-line)}
+/* An icon-only tile (book choice wordsHidden) gets a bigger icon. */
+.mk-frame .m-tile-host>.m-tile:not(:has(>span)) :is(svg,.m-icon){width:30px;height:30px}
+
+/* Owner 2026-11-21 (circled "Angled" in the five-tile View row: word touched the tile edges): tiles five or more across: less side padding, and the chosen word is not bold (the fill and dark ring still show it), because every menu word keeps the one app size. */
+.mk-frame .m-tiles:is([data-columns="5"],[data-columns="6"],[data-columns="7"],[data-columns="8"]) .m-tile{padding-left:2px;padding-right:2px}
+.mk-frame .m-tiles:is([data-columns="5"],[data-columns="6"],[data-columns="7"],[data-columns="8"])>.m-tile[aria-pressed=true] :is(span,small){font-weight:500}

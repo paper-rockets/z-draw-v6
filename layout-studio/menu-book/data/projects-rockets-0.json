@@ -1,0 +1,21 @@
+[
+ {"id":"blue-tiger","words":"Blue Tiger","picture":"samples/rockets/blue-tiger/thumbnail.png","file":"samples/rockets/blue-tiger/blue-tiger.rockets"},
+ {"id":"crowned-crane","words":"Crowned Crane - from a 2D image","picture":"samples/rockets/crowned-crane/thumbnail.png","file":"samples/rockets/crowned-crane/crowned-crane.rockets"},
+ {"id":"tiger-smooth","words":"Tiger - smooth painted study","picture":"samples/rockets/tiger-smooth/thumbnail.png","file":"samples/rockets/tiger-smooth/tiger-smooth.rockets"},
+ {"id":"toucan-spreadwing","words":"Toucan - smooth spread wings","picture":"samples/rockets/toucan-spreadwing/thumbnail.png","file":"samples/rockets/toucan-spreadwing/toucan-spreadwing.rockets"},
+ {"id":"biplane","words":"Biplane Seaplane (toon)","picture":"samples/rockets/biplane/thumbnail.png","file":"samples/rockets/biplane/biplane.rockets"},
+ {"id":"biplane-detailed","words":"Biplane Seaplane (detailed)","picture":"samples/rockets/biplane-detailed/thumbnail.png","file":"samples/rockets/biplane-detailed/biplane-detailed.rockets"},
+ {"id":"biplane-sketch","words":"Biplane Seaplane (sketch)","picture":"samples/rockets/biplane-sketch/thumbnail.png","file":"samples/rockets/biplane-sketch/biplane-sketch.rockets"},
+ {"id":"lemon-bowl","words":"Lemon Bowl","picture":"samples/rockets/lemon-bowl/thumbnail.png","file":"samples/rockets/lemon-bowl/lemon-bowl.rockets"},
+ {"id":"toucan-first-full","words":"Toucan - first full version","picture":"samples/rockets/toucan-first-full/thumbnail.png","file":"samples/rockets/toucan-first-full/toucan-first-full.rockets"},
+ {"id":"toucan-holes","words":"Toucan - holes check (magenta test)","picture":"samples/rockets/toucan-holes/thumbnail.png","file":"samples/rockets/toucan-holes/toucan-holes.rockets"},
+ {"id":"toucan-rebuild","words":"Toucan - smooth spread-wing (rebuild)","picture":"samples/rockets/toucan-rebuild/thumbnail.png","file":"samples/rockets/toucan-rebuild/toucan-rebuild.rockets"},
+ {"id":"stylized-bird","words":"Stylized Bird","picture":"samples/rockets/stylized-bird/thumbnail.png","file":"samples/rockets/stylized-bird/stylized-bird.rockets"},
+ {"id":"sailboat","words":"Sailboat","picture":"samples/rockets/sailboat/thumbnail.png","file":"samples/rockets/sailboat/sailboat.rockets"},
+ {"id":"anime-sketch","words":"Anime Character (sketch)","picture":"samples/rockets/anime-sketch/thumbnail.png","file":"samples/rockets/anime-sketch/anime-sketch.rockets"},
+ {"id":"biplane-artist","words":"Biplane Seaplane - deliberate strokes","picture":"samples/rockets/biplane-artist/thumbnail.png","file":"samples/rockets/biplane-artist/biplane-artist.rockets"},
+ {"id":"biplane-holes","words":"Biplane Seaplane - holes check (magenta test)","picture":"samples/rockets/biplane-holes/thumbnail.png","file":"samples/rockets/biplane-holes/biplane-holes.rockets"},
+ {"id":"tiger-plush-refined","words":"Crossed-arm Tiger Plush - toon (refined)","picture":"samples/rockets/tiger-plush-refined/thumbnail.png","file":"samples/rockets/tiger-plush-refined/tiger-plush-refined.rockets"},
+ {"id":"tiger-plush-edge","words":"Crossed-arm Tiger Plush - toon (edge pass)","picture":"samples/rockets/tiger-plush-edge/thumbnail.png","file":"samples/rockets/tiger-plush-edge/tiger-plush-edge.rockets"},
+ {"id":"crane-round3","words":"Crowned Crane - image to 3D (round 3)","picture":"samples/rockets/crane-round3/thumbnail.png","file":"samples/rockets/crane-round3/crane-round3.rockets"}
+]

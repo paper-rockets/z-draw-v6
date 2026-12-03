@@ -1,0 +1,424 @@
+/* Quiet look: Layers panel (MAIN_SCREEN_MOVE_PLAN.md step 6).
+   Only applies to <html data-layout="quiet">. */
+
+/* Slim panel: 330px wide, anchored top right under the tool groups */
+html[data-layout='quiet'] .zd-panel[data-sheet-id='layers'] {
+  top: calc(var(--zd-safe-top) + var(--zd-gap) + 52px);
+  right: calc(var(--zd-safe-right) + var(--zd-gap));
+  left: auto;
+  bottom: auto;
+  width: var(--zd-menu-m);
+  max-width: calc(100vw - 2 * var(--zd-gap));
+  max-height: calc(100dvh - var(--zd-safe-top) - var(--zd-gap) - 52px - var(--zd-dock-space));
+  border-radius: 14px;
+  box-shadow: var(--zd-q-shadow), 0 0 0 1px var(--zd-q-line);
+  background: var(--zd-q-surface);
+  color: var(--zd-q-ink);
+  border: 0;
+  overflow: hidden;
+  z-index: 55;
+}
+
+/* Phone: bottom sheet anchored above bottom bar */
+
+/* Header with tabs: Groups | Pictures | Scene */
+html[data-layout='quiet'] .zd-panel[data-sheet-id='layers'] .zd-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 8px 8px 12px;
+  min-height: 48px;
+  border-bottom: 1px solid var(--zd-q-line);
+}
+
+html[data-layout='quiet'] .zd-panel[data-sheet-id='layers'] .zd-panel-close {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 8px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: var(--zd-q-muted);
+}
+html[data-layout='quiet'] .zd-panel[data-sheet-id='layers'] .zd-panel-close:hover {
+  background: var(--zd-q-surface-2);
+  color: var(--zd-q-ink);
+}
+
+html[data-layout='quiet'] .zd-qtabs {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--zd-q-surface-2);
+}
+
+html[data-layout='quiet'] .zd-qtabs button {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: var(--text-menu-label);
+  font-weight: 500;
+  color: var(--zd-q-muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background 140ms, color 140ms;
+}
+
+html[data-layout='quiet'] .zd-qtabs button[aria-pressed='true'] {
+  background: var(--zd-q-surface);
+  color: var(--zd-q-ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  font-weight: 600;
+}
+
+/* Rows container */
+html[data-layout='quiet'] .zd-qlayers-list {
+  padding: 6px;
+  margin: 0;
+  list-style: none;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+/* Layer row */
+html[data-layout='quiet'] .zd-layer-row {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 8px 6px 6px;
+  margin-bottom: 2px;
+  border-radius: 10px;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  transition: background 140ms;
+}
+
+html[data-layout='quiet'] .zd-layer-row::before {
+  display: none !important;
+}
+
+html[data-layout='quiet'] .zd-layer-row:hover {
+  background: var(--zd-q-surface-2);
+}
+
+html[data-layout='quiet'] .zd-layer-row[data-active='true'] {
+  background: var(--zd-q-accent-soft);
+}
+
+html[data-layout='quiet'] .zd-layer-row[data-active='true'] .zd-layer-name {
+  color: var(--zd-q-accent);
+  font-weight: 600;
+}
+
+/* Row main flex container */
+html[data-layout='quiet'] .zd-layer-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  width: 100%;
+}
+
+/* Layer thumbnail */
+html[data-layout='quiet'] .zd-layer-thumb {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 8px;
+  background: var(--zd-q-surface-2);
+  border: 1px solid var(--zd-q-line);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--zd-q-muted);
+}
+
+html[data-layout='quiet'] .zd-layer-thumb svg {
+  width: 100%;
+  height: 100%;
+}
+
+html[data-layout='quiet'] .zd-layer-thumb-tag {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--zd-q-surface);
+}
+
+/* Layer name */
+html[data-layout='quiet'] .zd-layer-name {
+  font-size: var(--text-menu-label);
+  font-weight: 500;
+  color: var(--zd-q-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  text-align: left;
+}
+
+/* Line count badge */
+html[data-layout='quiet'] .zd-layer-count {
+  font-size: var(--text-menu-label);
+  color: var(--zd-q-muted);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* Action icons on row */
+html[data-layout='quiet'] .zd-layer-btn {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: transparent;
+  border: 0;
+  color: var(--zd-q-muted);
+  cursor: pointer;
+  transition: color 140ms, background 140ms;
+}
+
+html[data-layout='quiet'] .zd-layer-btn:hover {
+  background: var(--zd-q-surface-2);
+  color: var(--zd-q-ink);
+}
+
+html[data-layout='quiet'] .zd-layer-btn[data-on='true'] {
+  color: var(--zd-q-ink);
+}
+
+/* Rename input */
+html[data-layout='quiet'] .zd-layer-rename-input {
+  font-size: var(--text-menu-label);
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--zd-q-accent);
+  background: var(--zd-q-surface);
+  color: var(--zd-q-ink);
+  outline: none;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Selected row expanded details */
+html[data-layout='quiet'] .zd-layer-detail {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--zd-q-line);
+}
+
+/* Add row buttons */
+html[data-layout='quiet'] .zd-panel[data-sheet-id='layers'] .zd-layers-add {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--zd-q-line);
+  margin-top: 0;
+}
+
+html[data-layout='quiet'] .zd-panel[data-sheet-id='layers'] .zd-layers-add .add-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--zd-q-surface-2);
+  border: 0;
+  color: var(--zd-q-accent);
+  font-size: var(--text-menu-label);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 140ms;
+}
+
+html[data-layout='quiet'] .zd-panel[data-sheet-id='layers'] .zd-layers-add .add-row:hover {
+  background: var(--zd-q-accent-soft);
+}
+
+/* Pictures empty state */
+html[data-layout='quiet'] .zd-empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 28px 20px 24px;
+  text-align: center;
+}
+
+html[data-layout='quiet'] .zd-empty-state svg {
+  color: var(--zd-q-muted);
+}
+
+html[data-layout='quiet'] .zd-empty-state b {
+  font-weight: 600;
+  color: var(--zd-q-ink);
+  font-size: var(--text-menu-body);
+}
+
+html[data-layout='quiet'] .zd-empty-state span {
+  color: var(--zd-q-muted);
+  font-size: var(--text-menu-label);
+  max-width: 28ch;
+}
+
+html[data-layout='quiet'] .zd-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  font-size: var(--text-menu-label);
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--zd-q-accent);
+  color: var(--zd-q-on-accent);
+  border: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* Scene plain list */
+html[data-layout='quiet'] .zd-scene-list {
+  padding: 6px;
+  margin: 0;
+  list-style: none;
+}
+
+html[data-layout='quiet'] .zd-scene-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: var(--text-menu-body);
+  color: var(--zd-q-ink);
+}
+
+html[data-layout='quiet'] .zd-scene-row .name {
+  font-weight: 500;
+}
+
+html[data-layout='quiet'] .zd-scene-row .count {
+  margin-left: auto;
+  color: var(--zd-q-muted);
+  font-size: var(--text-menu-label);
+}
+
+html[data-layout='quiet'] .zd-scene-row.go {
+  cursor: pointer;
+}
+
+html[data-layout='quiet'] .zd-scene-row.go:hover {
+  background: var(--zd-q-surface-2);
+}
+
+/* Scene switches: normal switch size, pushed to the right edge of the row. */
+html[data-layout='quiet'] .zd-scene-row .zd-switch {
+  margin-left: auto;
+  width: 52px !important;
+  height: 32px !important;
+  min-width: 52px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+}
+
+html[data-layout='quiet'] .zd-scene-icon {
+  color: var(--zd-q-muted);
+  shrink: 0;
+}
+
+html[data-layout='quiet'] .zd-bgsw {
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--zd-q-line);
+}
+
+/* Look tab: no row icons since 2026-10-26 (owner: only some rows had one), so every label starts at the left edge. */
+
+/* Look tab, owner 2026-10-30 ("too much text"): short slider rows with one name column, small headings,
+   the sky colour slider shows its colours, and Add light is a grid of small tiles, three to a row. */
+html[data-layout='quiet'] .zd-scene-row.zd-look-slider { min-height: 38px; }
+html[data-layout='quiet'] .zd-scene-row.zd-look-slider .name { flex: 0 0 84px; }
+html[data-layout='quiet'] .zd-scene-row.zd-look-slider input[type='range'] { flex: 1; min-width: 0; accent-color: var(--zd-q-accent); }
+html[data-layout='quiet'] .zd-look-slider input.zd-look-hue {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #4fb0ff, #9b6bff, #ff5fa2, #ff7a45, #ffd24a, #7ad96b, #4fd6c8, #4fb0ff);
+}
+html[data-layout='quiet'] .zd-look-slider input.zd-look-hue::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px var(--zd-q-line), 0 1px 3px rgb(0 0 0 / 30%);
+}
+html[data-layout='quiet'] .zd-look-slider input.zd-look-hue::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1.5px var(--zd-q-line), 0 1px 3px rgb(0 0 0 / 30%);
+}
+html[data-layout='quiet'] .zd-scene-list .zd-look-head { list-style: none; padding: 12px 12px 2px; margin: 0; }
+html[data-layout='quiet'] .zd-look-lights {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px 12px 8px;
+}
+html[data-layout='quiet'] .zd-look-light {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 6px;
+  border-radius: 10px;
+  border: 1px solid var(--zd-q-line);
+  background: var(--zd-q-surface-2);
+  color: var(--zd-q-ink);
+  font-size: var(--text-menu-label);
+  font-weight: 500;
+}
+html[data-layout='quiet'] .zd-look-light:hover { background: var(--zd-q-accent-soft); }
+html[data-layout='quiet'] .zd-look-light svg { flex: 0 0 auto; color: var(--zd-q-muted); }
+
+/* Owner 2026-10-26: Layers side space back to the OLD copy (the 2026-10-24 tighter side-space rule was removed). */
+
+/* Layer card: line count sits under the name, so the name gets the whole middle column (was squeezed to "L."). */
+html:root[data-layout='quiet'] body .zd-layer-main {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto auto auto;
+  grid-template-rows: auto auto;
+  column-gap: 6px;
+  row-gap: 0;
+  align-items: center;
+}
+html:root[data-layout='quiet'] body .zd-layer-main > .zd-layer-thumb { grid-column: 1; grid-row: 1 / span 2; }
+html:root[data-layout='quiet'] body .zd-layer-main > .zd-layer-name { grid-column: 2; grid-row: 1; align-self: end; }
+html:root[data-layout='quiet'] body .zd-layer-main > .zd-layer-count { grid-column: 2; grid-row: 2; align-self: start; margin-left: 0; font-size: 12px; }
+html:root[data-layout='quiet'] body .zd-layer-main > .zd-layer-btn { grid-row: 1 / span 2; }
+html:root[data-layout='quiet'] body .zd-layer-main > .zd-layer-btn:nth-of-type(1) { grid-column: 3; }
+html:root[data-layout='quiet'] body .zd-layer-main > .zd-layer-btn:nth-of-type(2) { grid-column: 4; }
+html:root[data-layout='quiet'] body .zd-layer-main > .zd-layer-btn:nth-of-type(3) { grid-column: 5; }

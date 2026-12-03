@@ -1,0 +1,26 @@
+/* Paper Rockets runtime overlays. The shared Navigator menu owns tool selection. */
+.zd-pr-switch { position: fixed; right: 112px; bottom: 4px; z-index: 60; }
+.zd-pr-dot { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; }
+.zd-pr-dot span { width: 10px; height: 10px; border-radius: 2px; background: var(--zd-m-muted); opacity: 0.7; transform: rotate(45deg); }
+.zd-pr-dot[data-active='true'] span { background: var(--zd-m-accent); opacity: 1; }
+.zd-pr-menu {
+  position: absolute; right: 0; bottom: 46px; width: var(--zd-menu-s); padding: 6px; border-radius: var(--zd-m-radius);
+  background: var(--zd-m-surface); color: var(--zd-m-ink); border: 1px solid var(--zd-m-line); box-shadow: var(--zd-m-shadow);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.zd-pr-menu button {
+  min-height: 44px; padding: 0 10px; text-align: left; border: 0; border-radius: 8px; background: transparent; color: inherit; font-size: var(--zd-ui-font-size); cursor: pointer;
+}
+.zd-pr-menu button[aria-checked='true'] { color: var(--zd-m-accent); font-weight: 600; }
+.zd-pr-hint {
+  position: absolute; right: 0; bottom: 46px; width: max-content; max-width: min(300px, 80vw); padding: 8px 12px; border-radius: 10px;
+  background: var(--zd-m-surface); color: var(--zd-m-ink); border: 1px solid var(--zd-m-line); box-shadow: var(--zd-m-shadow); font-size: var(--zd-ui-font-size); line-height: 1.35; pointer-events: none;
+}
+.zd-pr-switch:has(.zd-pr-menu) .zd-pr-hint { display: none; }
+.zd-pr-axes { position: absolute; right: 0; bottom: 100px; display: flex; gap: 6px; }
+.zd-pr-axes button {
+  width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--zd-m-line); background: var(--zd-m-surface); color: var(--zd-m-ink); font-weight: 700; cursor: pointer;
+}
+.zd-pr-axes button[aria-pressed='true'] { background: var(--zd-m-ink); color: var(--zd-m-surface); border-color: var(--zd-m-ink); }
+/* Light sphere: a solid dark card, top right, under the top buttons. */
+.zd-pr-light { position: fixed; right: 12px; top: 140px; z-index: 55; background: var(--zd-m-surface); padding: 10px; border: 1px solid var(--zd-m-line); border-radius: var(--zd-m-radius); box-shadow: var(--zd-m-shadow); }

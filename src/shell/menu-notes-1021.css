@@ -1,0 +1,104 @@
+/* Owner menu notes 2026-10-21 (HANDOFF.md, top). Loaded last, so these win over the older menu files. */
+
+/* Brush list: shorter tiles so the menu is not taller than it needs to be. */
+:root[data-layout='quiet'] .zd-brush-grid.zd-brush-tiles .zd-brush-card { min-height: 66px; padding: 4px; gap: 2px; line-height: 18px !important; }
+:root[data-layout='quiet'] .zd-brush-grid.zd-brush-tiles .zd-brush-card-preview,
+:root[data-layout='quiet'] .zd-brush-grid.zd-brush-tiles .zd-brush-card-preview svg { height: 16px; }
+
+/* Opacity pill: centred on the Opacity button it came from (it used to start 30 px below it). */
+:root[data-layout='quiet'] .zd-qopacity-wrap .zd-qopacity-pop { top: 50%; transform: translateY(-50%); }
+
+/* Layers header: the four tabs shrink so the close button stays inside the panel. */
+html[data-layout='quiet'] .zd-panel[data-sheet-id='layers'] .zd-panel-head { min-width: 0; }
+html[data-layout='quiet'] .zd-panel[data-sheet-id='layers'] .zd-qtabs { flex: 1 1 0; min-width: 0; }
+html[data-layout='quiet'] .zd-panel[data-sheet-id='layers'] .zd-qtabs button { flex: 1 1 auto; min-width: 0; padding: 0 6px; white-space: nowrap; }
+
+/* Left strip icons: painted sizes were 22-25 px wide but very different weight (a solid 25 px disc next to thin 22 px lines).
+   Solid ones come down a little, so none looks bigger than its neighbours. */
+html:root[data-layout='quiet'] .zd-qpaint .zd-swatch { scale: 0.86; }
+html:root[data-layout='quiet'] .zd-qpaint [data-app-icon='opacity'] { scale: 0.9; }
+
+/* Size panel text: long hints wrap inside the panel and the number box never pushes past its edge. */
+:root[data-layout='quiet'] .zd-panel .zd-note { overflow-wrap: anywhere; min-width: 0; }
+
+/* Scene rows: a name stays on one line and is shortened with "..." rather than wrapping over two lines. */
+html[data-layout='quiet'] .zd-scene-row .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Studio Lights (owner 2026-10-21: "needs redesign, wasted space"): the light ball (sizes now in shell-dialogs.css) on the left, the three controls beside it. */
+html .zd-light-layout { display: flex; align-items: center; gap: 12px; }
+html .zd-light-controls { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+html .zd-light-controls .zd-dialog-choices { min-width: 0; }
+html .zd-light-controls .zd-dialog-choices button { min-width: 0; padding-inline: 4px; }
+html .zd-light-bright { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+html .zd-light-bright-head { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--text-menu-label); }
+html .zd-light-bright .zd-range { width: 100%; min-width: 0; }
+html .zd-light-controls .zd-dialog-choices { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 4px; }
+html .zd-light-controls .zd-dialog-choices button { min-height: 38px; }
+html:root[data-layout='quiet'] body .zd-dialog:has(.zd-light-layout) .zd-dialog-body { padding-block: 0 12px; }
+html .zd-light-controls { gap: 6px; }
+
+/* Owner 2026-10-22: Hard / Soft / Warm / Cold / Brightness go UNDER the light circle, in smaller boxes. */
+html .zd-light-layout { flex-direction: column; align-items: stretch; gap: 8px; }
+html .zd-light-controls { flex: 0 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; align-items: center; }
+html .zd-light-controls .zd-dialog-choices button { min-height: 28px; font-size: 12px; }
+html .zd-light-bright { grid-column: 1 / -1; }
+html .zd-light-direction { align-self: center; }
+
+/* Owner 2026-10-22 ("this menu is bad"): no empty band under the title of any panel.
+   Select's status row was 40px tall; panel bodies start closer to the title; list bottoms are tighter. */
+html .zd-select-status { min-height: 24px; padding: 0 4px; }
+html:root[data-layout='quiet'] body .zd-panel .zd-panel-body { padding-top: 2px; padding-bottom: 10px; }
+html:root[data-layout='quiet'] body .zd-panel { --zd-menu-head-h: 44px; }
+html:root[data-layout='quiet'] body .zd-panel .zd-panel-head { min-height: 44px; padding-block: 0; }
+
+/* Owner 2026-10-22: Opacity pop is a slim pill (it was a full 240px menu for one slider). */
+html:root[data-layout='quiet'] body :is(.zd-qopacity-pop):not(#o):not(#p):not(#q) { width: 168px !important; max-width: 168px !important; padding: 2px 10px; gap: 6px; border-radius: 12px; }
+html:root[data-layout='quiet'] body .zd-qopacity-pop .zd-qopacity-value { min-width: 30px; font-size: 12px !important; }
+
+/* Owner 2026-10-22: undo / redo sit "a tad lower" than the Light button above them. */
+html:root[data-layout='quiet'] body .zd-qcluster .zd-qhistory { position: relative; top: 14px; }
+
+/* Owner 2026-10-22: Warm / Cold removed (light is always warm) and the whole Studio Lights panel smaller. */
+html body .zd-light-dome { width: 104px; height: 104px; }
+html body .zd-light-ring { width: 52px; height: 52px; }
+html body .zd-light-cross { inset: 12px; }
+html body .zd-light-puck { width: 26px; height: 26px; }
+html:root[data-layout='quiet'] body .zd-dialog-position:has(.zd-light-layout):not(#a):not(#b) { width: min(248px, calc(100vw - 2 * var(--zd-menu-edge))) !important; }
+html .zd-light-layout { gap: 6px; }
+html .zd-light-controls { grid-template-columns: 1fr; gap: 4px; }
+html:root body .zd-dialog .zd-light-controls .zd-dialog-choices button:not(#a) { min-height: 30px !important; height: 30px; }
+
+/* Owner 2026-10-22 (tablet): the project name was cut to "Drawing Ca..." with room to spare (a hidden copy in a
+   smaller font set the width), and the cloud icon ran into "Saved". Name sizes itself now; icon gets its own space. */
+html[data-layout='quiet'] body .zd-header-left .zd-project-name { max-width: 240px; }
+html[data-layout='quiet'] body .zd-project-name-reserve { display: none; }
+html[data-layout='quiet'] body .zd-project-name-copy { position: static; display: block; }
+html[data-layout='quiet'] body .zd-status-item[data-state='saved'] { gap: 5px; }
+html[data-layout='quiet'] body .zd-status-item[data-state='saved'] svg { flex: 0 0 auto; translate: none !important; margin: 0 7px 0 0 !important; }
+html[data-layout='quiet'] body .zd-header-left .zd-project-name { margin-right: 6px; }
+
+/* Project title: room inside its box for the soft text glow, so the glow is not clipped into a grey rectangle (seen on the tablet over a bright sky) */
+html[data-layout="quiet"] body .zd-project-name-copy { padding: 10px; margin: -10px; }
+html .zd-light-colour { display: flex; align-items: center; gap: 8px; }
+html .zd-light-colour-pick { flex: none; width: 44px; height: 44px; padding: 0; border: 2px solid var(--zd-pop-line, rgb(32 38 47 / 12%)); border-radius: 12px; background: none; cursor: pointer; }
+html .zd-light-colour-hex { flex: 1; min-width: 0; min-height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: var(--zd-pop-field); color: inherit; font: inherit; }
+/* The shared dialog input rule stretched the swatch to full width and pushed the hex field off the panel (Codex F10): keep the swatch 44 wide, the hex field takes the rest. */
+html .zd-dialog .zd-light-colour input.zd-light-colour-pick:not(#zd-a) { width: 44px; min-width: 44px; padding: 0; }
+html .zd-dialog .zd-light-colour input.zd-light-colour-hex:not(#zd-a) { width: auto; flex: 1 1 0; min-width: 0; }
+html .zd-dialog .zd-light-controls > .zd-light-colour:not(#zd-a) { min-width: 0; width: 100%; }
+
+/* Light-direction dome (copied 2026-11-12 from shell-dialogs.css, which nothing loads any more since Studio Lights moved to MenuFrame; without it the dome was invisible). */
+html .zd-light-direction { display:flex; flex-direction:column; gap:0; align-items:center; padding:0; flex:0 0 auto; }
+html .zd-light-direction > div:first-child { align-self:stretch; }
+/* Same look as the navigation gizmo (public/tactile-gizmo/wheel.css): soft disc + shiny white ball.
+   132px disc; DOME_RANGE in SimpleSceneIlluminationModal.tsx (48) keeps the 32px ball inside the rim. */
+html .zd-light-dome { position:relative; width:132px; height:132px; flex-shrink:0; border-radius:50%; border:1px solid var(--zd-m-line, var(--zd-pop-line)); display:flex; align-items:center; justify-content:center; touch-action:none; cursor:grab; background:radial-gradient(circle at 40% 35%, var(--zd-m-surface, var(--zd-pop-field)), var(--zd-m-surface-2, var(--zd-pop-field))); box-shadow:var(--zd-m-shadow, 0 14px 34px rgba(0,0,0,0.25)), inset 0 1px 0 rgba(255,255,255,0.35); transition:box-shadow 180ms cubic-bezier(0.16,1,0.3,1); }
+html .zd-light-dome.dragging { cursor:grabbing; box-shadow:var(--zd-m-shadow, 0 14px 34px rgba(0,0,0,0.25)), 0 0 0 1px var(--zd-m-muted, var(--zd-pop-line)); }
+html .zd-light-ring { width:66px; height:66px; border:1px dashed var(--zd-m-line, var(--zd-pop-line)); border-radius:50%; opacity:0.8; }
+html .zd-light-cross { position:absolute; inset:15px; pointer-events:none; }
+html .zd-light-cross::before, html .zd-light-cross::after { content:''; position:absolute; background:var(--zd-m-line, var(--zd-pop-line)); opacity:0.8; }
+html .zd-light-cross::before { left:50%; top:0; bottom:0; width:1px; }
+html .zd-light-cross::after { top:50%; left:0; right:0; height:1px; }
+html .zd-light-puck { position:absolute; width:32px; height:32px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ffffff 0%, #f8fafc 50%, #cbd5e1 100%); border:1px solid rgba(255,255,255,0.7); box-shadow:0 8px 20px rgba(0,0,0,0.35), inset 0 2px 2px rgba(255,255,255,0.8), inset 0 -3px 6px rgba(0,0,0,0.2); pointer-events:none; display:flex; align-items:center; justify-content:center; color:#c58a12; transition:box-shadow 180ms cubic-bezier(0.16,1,0.3,1); }
+html .zd-light-dome.dragging .zd-light-puck { box-shadow:0 0 22px rgba(255,214,120,0.6), 0 10px 24px rgba(0,0,0,0.4), inset 0 2px 2px rgba(255,255,255,0.8), inset 0 -3px 6px rgba(0,0,0,0.2); }
+html .zd-light-dome:focus-visible { outline:2px solid var(--zd-accent); outline-offset:2px; }

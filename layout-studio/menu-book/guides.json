@@ -1,0 +1,187 @@
+{
+ "schema": 1,
+ "menus": [
+  {
+   "id": "guide-controls",
+   "title": "Guide",
+   "icon": "guide",
+   "surface": "strip",
+   "width": "normal",
+   "opensFrom": [
+    "guide:active"
+   ],
+   "hides": [],
+   "items": [
+    {
+     "id": "guide-name",
+     "kind": "note",
+     "words": "Guide name",
+     "valueKey": "guide.name"
+    },
+    {
+     "id": "guide-options-open",
+     "kind": "row",
+     "words": "Options",
+     "go": "guide-workspace",
+     "icon": "sliders"
+    },
+    {
+     "id": "guide-bar-delete",
+     "kind": "button",
+     "words": "Delete",
+     "action": "guide.delete",
+     "hint": "Remove this guide.",
+     "icon": "trash"
+    }
+   ],
+   "states": [
+    {
+     "id": "guide-bar",
+     "row": 49,
+     "placement": "bottom",
+     "anchor": "active-guide",
+     "values": {
+      "guide-type": "scaffold",
+      "guide-shape": "tube",
+      "guide.name": "Tube guide"
+     }
+    },
+    {
+     "id": "close-guide-button",
+     "row": 50,
+     "placement": "bottom",
+     "anchor": "active-guide",
+     "values": {
+      "guide-type": "scaffold",
+      "guide-shape": "tube",
+      "guide.name": "Tube guide"
+     }
+    }
+   ]
+  },
+  {
+   "id": "guide-workspace",
+   "title": "Guide options",
+   "icon": "guide",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "guide-controls:guide-options-open"
+   ],
+   "hides": [
+    "guide-controls",
+    "guide-segments",
+    "selection-actions",
+    "clipboard",
+    "gizmo"
+   ],
+   "items": [
+    {
+     "id": "guide-name",
+     "kind": "note",
+     "words": "Guide name",
+     "valueKey": "guide.name"
+    },
+    {
+     "id": "save-guide",
+     "kind": "button",
+     "words": "Save guide",
+     "action": "guide.save",
+     "icon": "save"
+    },
+    {
+     "id": "guide-opacity",
+     "kind": "slider",
+     "words": "Guide opacity",
+     "action": "guide.opacity",
+     "value": 50,
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "unit": "%",
+     "input": "number",
+     "icon": "opacity"
+    },
+    {
+     "id": "guide-segments",
+     "kind": "slider",
+     "words": "Segments",
+     "action": "guide.segments",
+     "value": 8,
+     "min": 1,
+     "max": 32,
+     "step": 1,
+     "unit": "segments",
+     "input": "number",
+     "when": {
+      "field": "guide.shape",
+      "equals": "primitive"
+     },
+     "icon": "hash"
+    },
+    {
+     "id": "guide-tightness",
+     "kind": "slider",
+     "words": "Tightness",
+     "action": "guide.tightness",
+     "value": 50,
+     "min": 0,
+     "max": 100,
+     "step": 5,
+     "unit": "%",
+     "input": "number",
+     "when": {
+      "field": "guide.type",
+      "equals": "bent"
+     },
+     "icon": "tightness"
+    }
+   ],
+   "states": [
+    {
+     "id": "guide-options-scaffold",
+     "row": 49,
+     "placement": "bottom",
+     "anchor": "guide-options-open",
+     "values": {
+      "guide-opacity": 100,
+      "guide-segments": 8,
+      "guide.name": "Tube guide",
+      "guide.type": "scaffold",
+      "guide.shape": "primitive"
+     }
+    },
+    {
+     "id": "guide-segments-slider",
+     "row": 49,
+     "placement": "bottom",
+     "anchor": "guide-options-open",
+     "values": {
+      "guide-opacity": 100,
+      "guide-segments": 8,
+      "guide.name": "Tube guide",
+      "guide.type": "scaffold",
+      "guide.shape": "primitive"
+     }
+    },
+    {
+     "id": "guide-options-bent",
+     "row": 49,
+     "placement": "bottom",
+     "anchor": "guide-options-open",
+     "values": {
+      "guide-opacity": 55,
+      "guide-profile": "ribbon",
+      "guide-width": 35,
+      "guide-tightness": 50,
+      "guide-density": 64,
+      "guide-twist": 0,
+      "guide.name": "Curved Ribbon Guide",
+      "guide.type": "bent",
+      "guide.shape": "bent"
+     }
+    }
+   ]
+  }
+ ]
+}

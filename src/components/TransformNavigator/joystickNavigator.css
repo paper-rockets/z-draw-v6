@@ -1,0 +1,601 @@
+:root {
+  --ink: #2a2f34;
+  --ink-2: #767d84;
+  --ink-3: #9ba1a7;
+  --ax-x: #dd7285;
+  --ax-y: #57ad83;
+  --ax-z: #8a80dd;
+  --disc: rgba(255, 255, 255, 0.52);
+  --disc-blur: saturate(1.35) blur(14px);
+  --white: #fff;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Container */
+.jn-wrap {
+  position: fixed;
+  left: max(24px, env(safe-area-inset-left));
+  bottom: max(32px, env(safe-area-inset-bottom));
+  z-index: 44;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  /* Group 6 (owner 2026-11-01): same size as the other gizmos (about 196px across): the whole control is scaled, not resized. */
+  --jn-size: 1.44;
+  transform: scale(var(--jn-size));
+  transform-origin: left bottom;
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.jn-wrap.jn-in-use {
+  transform: scale(calc(var(--jn-size) * 1.25));
+}
+
+.jn-wrap.jn-repositioning {
+  opacity: 0.96;
+  cursor: grabbing !important;
+  transition: none !important;
+}
+
+/* Drag handle for long-press repositioning */
+.jn-drag-handle {
+  width: 100%;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.jn-dark .jn-drag-handle {
+  background: rgba(32, 35, 41, 0.7);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.jn-drag-handle:hover {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.jn-dark .jn-drag-handle:hover {
+  background: rgba(45, 50, 60, 0.85);
+}
+
+.jn-drag-handle.dragging {
+  cursor: grabbing;
+  background: rgba(56, 189, 248, 0.25);
+  border-color: #38bdf8;
+}
+
+.jn-drag-pill {
+  width: 28px;
+  height: 3.5px;
+  border-radius: 2px;
+  background: var(--ink-3);
+  opacity: 0.8;
+  transition: opacity 0.16s ease, background 0.16s ease;
+}
+
+.jn-drag-handle:hover .jn-drag-pill {
+  opacity: 1;
+  background: var(--ink-2);
+}
+
+.jn-dark .jn-drag-pill {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.jn-dark .jn-drag-handle:hover .jn-drag-pill {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.jn-drag-hint {
+  position: absolute;
+  font-size: var(--text-menu-tiny);
+  font-weight: 700;
+  color: #38bdf8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+.jn-reset-pos-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: var(--text-menu-label);
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.14s ease, transform 0.14s ease;
+}
+
+.jn-reset-pos-btn:hover {
+  color: #38bdf8;
+  transform: translateY(-50%) scale(1.15);
+}
+
+
+.jn-rig {
+  width: 136px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.jn-control-rail {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 29px;
+  padding: 0 2px;
+  border: 1px solid rgb(35 28 20 / 12%);
+  border-radius: 9px;
+  color: var(--ink);
+  background: #faf9f5;
+}
+.jn-dark .jn-control-rail { color: #f1efeb; background: #131518; border-color: rgb(255 255 255 / 12%); }
+.jn-wrap .jn-control-rail button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0 !important;
+  min-height: 27px !important;
+  height: 27px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-menu-label);
+  font-weight: 550;
+  cursor: pointer;
+}
+.jn-control-rail .jn-drag-handle {
+  width: 25px;
+  height: 27px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.jn-control-rail .jn-drag-pill { width: 15px; height: 3px; }
+.jn-control-rail .jn-drag-handle.dragging { background: transparent; }
+.jn-control-rail button:focus-visible { outline: 2px solid #38bdf8; outline-offset: 1px; }
+.jn-settings-menu { position: fixed; z-index: 48; }
+/* The kit frame is absolute with a percentage max-height; inside this auto-height
+   host it collapsed to 2 px. Let the frame set the host's size instead. */
+.jn-settings-menu > .mk-frame { position: relative; max-height: inherit; }
+/* The kit frame is the surface now; the host must not draw a second one. */
+html:root[data-layout='quiet'] body .jn-settings-menu:has(> .mk-frame) {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; overflow: visible;
+}
+
+/* Test builds need every navigator concept reachable without reopening
+   settings. This stays deliberately compact so it reads as a tester switch,
+   not a second toolbar. */
+.jn-layout-switcher {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.jn-dark .jn-layout-switcher {
+  background: rgba(32, 35, 41, 0.76);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.jn-layout-switcher button {
+  min-height: 24px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--text-menu-tiny);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.jn-dark .jn-layout-switcher button { color: #94a3b8; }
+.jn-layout-switcher button.on { background: var(--ink); color: #fff; }
+.jn-dark .jn-layout-switcher button.on { background: #38bdf8; color: #0f172a; }
+.jn-layout-switcher button:active { transform: scale(0.95); }
+.jn-layout-switcher button:focus-visible { outline: 2px solid var(--ax-z); outline-offset: 1px; }
+
+/* Top strips for layout and presets */
+.rig-strip {
+  width: 100%;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(1.3) blur(14px);
+  -webkit-backdrop-filter: saturate(1.3) blur(14px);
+  box-shadow: 0 4px 12px -6px rgba(28, 32, 37, 0.34), 0 1px 2px rgba(28, 32, 37, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.jn-dark .rig-strip {
+  background: rgba(32, 35, 41, 0.88);
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.rig-chip {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: var(--text-menu-tiny);
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+  padding: 6px 1px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  transition: background 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+.jn-dark .rig-chip {
+  color: #94a3b8;
+}
+
+.rig-chip:hover {
+  color: var(--ink);
+}
+
+.jn-dark .rig-chip:hover {
+  color: #f1f5f9;
+}
+
+.rig-chip.on {
+  background: var(--ink);
+  color: #fff;
+}
+
+.jn-dark .rig-chip.on {
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 650;
+}
+
+.rig-chip:focus-visible {
+  outline: 2px solid var(--ax-z);
+  outline-offset: -2px;
+}
+
+/* The Joystick element */
+.jsk {
+  position: relative;
+  width: 136px;
+  height: 136px;
+  margin-bottom: 2px;
+  touch-action: none;
+}
+
+.jsk-disc {
+  position: relative;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 36%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.5) 62%, rgba(242, 239, 235, 0.58));
+  backdrop-filter: saturate(1.3) blur(16px);
+  -webkit-backdrop-filter: saturate(1.3) blur(16px);
+  box-shadow: 0 14px 30px -16px rgba(28, 32, 37, 0.55), 0 2px 6px -3px rgba(28, 32, 37, 0.18),
+    inset 0 1px rgba(255, 255, 255, 0.95), inset 0 -1px rgba(28, 32, 37, 0.06), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  display: grid;
+  place-items: center;
+}
+
+.jn-dark .jsk-disc {
+  background: radial-gradient(circle at 50% 36%, rgba(40, 45, 52, 0.92), rgba(28, 32, 38, 0.86) 62%, rgba(18, 20, 24, 0.9));
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, 0.75), 0 2px 6px -3px rgba(0, 0, 0, 0.4),
+    inset 0 1px rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.jsk-svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.jsk-svg .hit {
+  pointer-events: all;
+  cursor: grab;
+  fill: none;
+  stroke: transparent;
+  stroke-width: 26;
+}
+
+.jsk-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 33% 27%, #ffffff, #f7f6f4, #e6e3de 76%, #d5d1cb);
+  box-shadow: 0 5px 12px -4px rgba(28, 32, 37, 0.38), 0 1px 2px rgba(28, 32, 37, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 -2px 3px rgba(28, 32, 37, 0.07);
+  cursor: grab;
+  touch-action: none;
+  z-index: 4;
+  transition: background 0.16s var(--ease), box-shadow 0.16s var(--ease), border-radius 0.26s var(--ease);
+}
+
+.jn-dark .jsk-core {
+  background: radial-gradient(circle at 33% 27%, #f8fafc, #e2e8f0, #cbd5e1 76%, #94a3b8);
+  box-shadow: 0 5px 12px -4px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.jsk-core.flat {
+  border-radius: 17px;
+}
+
+.jsk-core.ball {
+  border-radius: 50%;
+}
+
+.jsk-core.live {
+  background: radial-gradient(circle at 33% 27%, #4a5057, #31363c 44%, #1e2226);
+  box-shadow: 0 8px 18px -6px rgba(28, 32, 37, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.3);
+}
+
+.jsk-core-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(28, 32, 37, 0.34);
+  transition: background 0.16s var(--ease);
+}
+
+.jn-dark .jsk-core-dot {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.jsk-core.live .jsk-core-dot {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.jsk-shape {
+  cursor: grab;
+  transition: opacity 0.18s var(--ease), transform 0.16s var(--ease);
+  transform-origin: center;
+}
+
+.jsk-shape.dim {
+  opacity: 0.26;
+}
+
+.jsk-shape.live {
+  transform: scale(1.08);
+}
+
+.jsk-wing {
+  position: absolute;
+  width: 25px;
+  height: 50px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #fff, #f2f0ed);
+  box-shadow: 0 4px 10px -4px rgba(28, 32, 37, 0.36), 0 1px 2px rgba(28, 32, 37, 0.1),
+    inset 0 1px rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  color: rgba(28, 32, 37, 0.4);
+  cursor: grab;
+  touch-action: none;
+  z-index: 3;
+  transition: background 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+.jsk-wing.live {
+  background: linear-gradient(180deg, #3c4249, #23282d);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.jsk-leader {
+  stroke: rgba(28, 32, 37, 0.4);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+  fill: none;
+}
+
+.jn-dark .jsk-leader {
+  stroke: rgba(255, 255, 255, 0.4);
+}
+
+.jsk-key {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 7;
+}
+
+.jsk-key-lock {
+  left: 20.5px;
+  top: 109px;
+}
+
+.jsk-key-mode {
+  left: 71.5px;
+  top: 109px;
+}
+
+.jsk-key i {
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f2ef 100%);
+  box-shadow: 0 3px 8px -3px rgba(28, 32, 37, 0.38), 0 1px 2px rgba(28, 32, 37, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: rgba(28, 32, 37, 0.55);
+  font-size: var(--text-menu-label);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  font-style: normal;
+  transition: background 0.16s var(--ease), color 0.16s var(--ease), transform 0.14s var(--ease);
+}
+
+.jn-dark .jsk-key i {
+  background: linear-gradient(180deg, #334155, #1e293b);
+  box-shadow: 0 3px 8px -3px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+}
+
+.jsk-key:active i {
+  transform: scale(0.93);
+}
+
+.jsk-key i.on {
+  background: linear-gradient(180deg, #3c4249 0%, #23282d 100%);
+  color: #fff;
+}
+
+.jn-dark .jsk-key i.on {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.jsk-key:focus-visible i {
+  outline: 2px solid var(--ax-z);
+  outline-offset: 2px;
+}
+
+.jsk-tab {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: grab;
+  touch-action: none;
+  z-index: 5;
+  transition: opacity 0.18s var(--ease);
+}
+
+.jsk-tab.dim {
+  opacity: 0.3;
+}
+
+.jsk-tab:focus-visible {
+  outline: 2px solid var(--ax-z);
+  outline-offset: -6px;
+  border-radius: 50%;
+}
+
+.jsk-disc .settle {
+  animation: jsk-settle 0.34s var(--ease) both;
+}
+
+@keyframes jsk-settle {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+
+/* Side actions */
+.jn-side-menu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.jn-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px -4px rgba(28, 32, 37, 0.3);
+  transition: transform 0.14s ease, background 0.16s ease;
+}
+
+.jn-dark .jn-close {
+  background: rgba(30, 34, 42, 0.85);
+  color: #f1f5f9;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.jn-close:hover {
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jsk-disc .settle {
+    animation: none;
+  }
+}
+.jn-wrap.jn-menu-open .jsk {
+  visibility: hidden;
+  pointer-events: none;
+}

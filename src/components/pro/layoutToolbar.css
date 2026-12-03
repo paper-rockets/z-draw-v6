@@ -1,0 +1,279 @@
+/* Main-page toolbar placed from layout-studio/app-layout.json (LayoutToolbar.tsx). */
+.zd-applayout {
+  position: fixed;
+  z-index: 44;
+  top: var(--zd-safe-top, env(safe-area-inset-top, 0px));
+  /* Owner 2026-11-30 ('the side menu should ignore cam'): left and right are the real screen edges, camera strip or not. */
+  right: 0;
+  bottom: var(--zd-safe-bottom, env(safe-area-inset-bottom, 0px));
+  left: 0;
+  pointer-events: none;
+}
+/* The panels opened from a brick (Brush, Select, ...) are drawn inside this click-through layer, so they must take taps again
+   (owner 2026-11-01: "the Brush menu does not work"; taps fell through to the canvas and closed the menu). */
+.zd-applayout :is(.zd-panel, .zd-dialog, .paperrocket-color-studio, .zd-views) { pointer-events: auto; }
+.zd-applayout[data-hidden='true'] { opacity: 0; }
+.zd-applayout[data-hidden='true'] * { pointer-events: none !important; }
+
+/* Bricks that touch are one bar: one background, no seams. */
+.zd-applayout-bar {
+  position: absolute;
+  box-sizing: border-box;
+  background: var(--zd-ed-surface);
+  border: 1px solid var(--zd-ed-line);
+  box-shadow: 0 4px 12px #0002;
+  pointer-events: auto;
+}
+.zd-applayout-brick {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 2px;
+  display: flex;
+}
+.zd-applayout-brick > .zd-btn,
+.zd-applayout-tools > .zd-btn {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--zd-brick-r, 10px);
+  box-shadow: none;
+}
+.zd-applayout-brick .zd-label { display: none; }
+.zd-applayout-brick .zd-swatch {
+  width: calc(28px * var(--zd-bar-k, 1)); /* owner 2026-11-19: bigger with the bigger icons (was 24) */
+  height: calc(28px * var(--zd-bar-k, 1));
+  border-radius: 50%;
+  border: 1px solid var(--zd-line, rgba(127, 127, 127, 0.5));
+}
+
+.zd-applayout-size {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  color: var(--zd-text);
+  min-width: 0;
+}
+.zd-applayout-size svg { flex: none; width: 20px; height: 20px; }
+.zd-applayout-size input { flex: 1; min-width: 0; accent-color: var(--zd-ed-accent); }
+.zd-applayout-num { flex: none; min-width: 2ch; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.zd-applayout-tools { position: relative; flex: 1; display: flex; }
+/* The usual Project cube in the header is replaced by the placed one. */
+html[data-app-layout='on'] .zd-header-left .zd-qcube { display: none; }
+
+/* The header box (Project cube and save status) would sit behind the placed bars; it only comes back to show Retry save. */
+html[data-app-layout='on'] body .zd-header-left { display: none; }
+html[data-app-layout='on'] body .zd-header-left:has(.zd-status-retry) { display: flex; position: fixed; top: 72px; left: 16px; }
+
+/* Colours of the layout-studio editor preview (owner 2026-10-30: "colors are different"): the --zd-ed-* names
+   come from the file (appLayout.ts editorColourVars), so a new accent or theme in the editor restyles this. */
+html:root body .zd-applayout .zd-applayout-brick .zd-btn { color: var(--zd-ed-fg); background: transparent; }
+html:root body .zd-applayout .zd-applayout-brick .zd-btn:hover { background: var(--zd-ed-line); }
+html:root body .zd-applayout .zd-applayout-brick .zd-btn:disabled { color: var(--zd-ed-fg); opacity: 0.4; }
+html:root body .zd-applayout .zd-applayout-brick .zd-btn:is([data-active='true'], [aria-pressed='true']) {
+  background: var(--zd-ed-accent);
+  color: var(--zd-ed-on-accent);
+}
+html:root body .zd-applayout .zd-applayout-size { color: var(--zd-ed-fg); }
+/* App icons (Tools, Size) draw with --zd-ic-base; they follow the editor text colour too. */
+html:root body .zd-applayout { --zd-ic-base: var(--zd-ed-fg); }
+
+/* Brush size brick: the size slider as a small pop-up beside the button. */
+/* Brush size and Opacity buttons (owner 2026-11-13, option B): icon with the current number under it, inside the button. */
+/* The icon is the editor icon the brick draws over the button (rule further down); here it moves up a little and shrinks so the number fits under it. */
+html:root body .zd-applayout .zd-applayout-brick .zd-btn.zd-applayout-valbtn { flex-direction: column; justify-content: flex-end; padding-bottom: 3px; overflow: hidden; }
+html:root body .zd-applayout .zd-applayout-brick:has(.zd-applayout-valbtn) > .zd-applayout-icon { top: calc(50% - 6px); transform: translate(-50%, -50%) scale(0.8); }
+/* The app-wide text size rule is !important, so this small number has to be too. */
+html:root body .zd-applayout .zd-applayout-brick .zd-applayout-val { display: block; max-width: 100%; font-size: 10px !important; line-height: 12px !important; font-weight: 600; letter-spacing: 0; font-variant-numeric: tabular-nums; white-space: nowrap; color: inherit; }
+
+/* Options mark: a small corner button on Draw, Select and Sheet that opens that tool's options. */
+html:root body .zd-applayout .zd-applayout-brick .zd-applayout-mark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--zd-ed-bg);
+  color: var(--zd-ed-fg);
+  box-shadow: 0 0 0 1px var(--zd-ed-line);
+  cursor: pointer;
+}
+html:root body .zd-applayout .zd-applayout-brick .zd-applayout-mark[aria-expanded='true'] { background: var(--zd-ed-accent); color: var(--zd-ed-on-accent); }
+.zd-applayout-mark .zd-appicon,
+.zd-applayout-mark svg { width: 12px; height: 12px; }
+
+/* The sheet's look and size box, opened from a brick. */
+.zd-applayout-sheetlook { position: absolute; z-index: 1; }
+.zd-applayout-sheetlook > .zd-sheetlook { position: static; transform: none; width: 100%; box-sizing: border-box; }
+
+/* The editor's own icons (owner 2026-10-31: "these are not the editor icons"): the brick draws the editor icon
+   over its button and the button's own icon is hidden. The icon lets taps through to the button. */
+.zd-applayout-brick[data-editor-icon] > .zd-btn:not(.zd-applayout-mark) > :is(.zd-appicon, svg),
+.zd-applayout-brick[data-editor-icon] > .zd-applayout-tools > .zd-btn > :is(.zd-appicon, svg) { display: none; }
+.zd-applayout-icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  color: var(--zd-ed-fg);
+}
+html:root body .zd-applayout .zd-applayout-brick:has(> .zd-btn:not(.zd-applayout-mark):is([data-active='true'], [aria-pressed='true']), > .zd-applayout-tools > .zd-btn:is([data-active='true'], [aria-pressed='true'])) > .zd-applayout-icon {
+  color: var(--zd-ed-on-accent);
+}
+.zd-applayout-brick:has(> .zd-btn:disabled) > .zd-applayout-icon { opacity: 0.4; }
+/* No dark halo on the bars' icons: it was for icons over the 3D scene and blurred them here. */
+html:root body .zd-applayout svg { filter: none; }
+
+/* Other toolbar styles give every button a minimum size (about 49 x 52); in a placed brick the brick sets the size,
+   or a smaller window pushes the buttons out of their bars (owner 2026-10-31: "when I resize, it messes scaling"). */
+html:root body .zd-applayout .zd-applayout-brick > .zd-btn,
+html:root body .zd-applayout .zd-applayout-brick > .zd-applayout-tools > .zd-btn {
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+}
+
+/* Short note beside a brick after it acts (Duplicate: "Duplicated"), in the toolbar's own colours. */
+.zd-applayout-note {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 10px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--zd-ed-fg);
+  background: var(--zd-ed-surface);
+  border: 1px solid var(--zd-ed-line);
+  pointer-events: none;
+}
+.zd-applayout-note[data-side='right'] { left: calc(100% + 10px); }
+.zd-applayout-note[data-side='left'] { right: calc(100% + 10px); }
+
+/* Swipe to hide (owner 2026-11-01): a bar at a screen edge slides off; a small solid tab stays to bring it back. */
+.zd-applayout-bar[data-edge] { touch-action: none; transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.zd-applayout-tab { position: absolute; width: 22px; height: 72px; padding: 0; border: 1px solid var(--zd-ed-line); background: var(--zd-ed-surface); box-shadow: 0 4px 12px #0002; pointer-events: auto; touch-action: none; display: grid; place-items: center; }
+.zd-applayout-tab[data-edge='left'] { border-left: 0; border-radius: 0 10px 10px 0; }
+.zd-applayout-tab[data-edge='right'] { border-right: 0; border-radius: 10px 0 0 10px; }
+.zd-applayout-tab span { width: 4px; height: 28px; border-radius: 2px; background: var(--zd-ed-muted); }
+@media (prefers-reduced-motion: reduce) { .zd-applayout-bar[data-edge] { transition: none; } }
+
+/* Drawing-place quick picker (owner 2026-11-01): one button that opens a row of In air / Sheet / On model beside the bar. */
+.zd-applayout-tools { position: relative; }
+
+/* Moving a bar (hold, then drag): lifted look, no sliding while the finger drags. */
+.zd-applayout-bar { touch-action: none; }
+.zd-applayout-bar[data-moving='true'] { transition: none; outline: 2px solid var(--zd-ed-accent); box-shadow: 0 10px 26px #0004; z-index: 5; }
+
+/* Owner 2026-11-01 (asked several times): the buttons sat 3 px from the bar's left edge and 1 px from its right (and the same top and
+   bottom) because the bar was as wide as its buttons but its 1 px border was inside that size. The border now goes around the buttons. */
+.zd-applayout-bar { box-sizing: content-box; }
+/* Owner 2026-11-29 ('stick the edges'): a bar side that touches the screen edge shows no border and has square corners. The
+   corners are !important because each bar's radius is set on the element itself. */
+.zd-applayout .zd-applayout-bar[data-flush~='left'] { border-left-color: transparent !important; border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; }
+.zd-applayout .zd-applayout-bar[data-flush~='right'] { border-right-color: transparent !important; border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+.zd-applayout .zd-applayout-bar[data-flush~='top'] { border-top-color: transparent !important; border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; }
+.zd-applayout .zd-applayout-bar[data-flush~='bottom'] { border-bottom-color: transparent !important; border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+
+/* Words under the bar buttons (owner 2026-11-17). Same idea as the number under Brush size: the icon moves up a little and
+   shrinks, and the word sits under it inside the button. Settings > Look > Button names turns them off (src/shell/barWords.ts). */
+html[data-bar-words='on'] body .zd-applayout .zd-applayout-brick .zd-btn:not(.zd-applayout-mark):not(.zd-applayout-valbtn) { flex-direction: column; justify-content: flex-end; overflow: hidden; }
+html[data-bar-words='on'] body .zd-applayout .zd-applayout-brick .zd-btn:not(.zd-applayout-valbtn) > .zd-label { display: block; max-width: 100%; margin-bottom: 7px; font-size: calc(13px * var(--zd-bar-k, 1)) !important; line-height: calc(15px * var(--zd-bar-k, 1)) !important; font-weight: 600; letter-spacing: 0; white-space: nowrap; color: inherit; }
+html body .zd-applayout .zd-applayout-brick:has(> .zd-btn > .zd-label, > .zd-applayout-tools > .zd-btn > .zd-label) > .zd-applayout-icon { top: calc(50% - 7px); transform: translate(-50%, -50%) scale(0.8); }
+/* The Colour dot floats where the icons sit and is a share of the button, like the icons (owner 2026-11-17: on his phone
+   the dot was cut flat at the top and "Colour" cut at the bottom). It sat in the flow and useInterfaceConsistency.ts
+   grew it to a fixed on-screen size whatever the button size; with words on it is sized here instead (scale: none). */
+html body .zd-applayout .zd-applayout-brick .zd-btn:has(> .zd-label) > .zd-swatch { position: absolute; left: 50%; top: calc(50% - 7px); transform: translate(-50%, -50%); width: 57%; height: auto; aspect-ratio: 1; scale: none; margin: 0; box-sizing: border-box; }
+/* Phone: the whole page is drawn smaller there, so the words are set bigger to stay readable. */
+@media (max-width: 700px) {
+  html[data-bar-words='on'] body .zd-applayout .zd-applayout-brick .zd-btn:not(.zd-applayout-valbtn) > .zd-label { font-size: 14px !important; line-height: 16px !important; margin-bottom: 6px; }
+  html body .zd-applayout .zd-applayout-brick:has(> .zd-btn > .zd-label, > .zd-applayout-tools > .zd-btn > .zd-label) > .zd-applayout-icon { top: calc(50% - 8px); transform: translate(-50%, -50%) scale(0.75); }
+  html body .zd-applayout .zd-applayout-brick .zd-btn:has(> .zd-label) > .zd-swatch { top: calc(50% - 8px); }
+}
+/* Owner 2026-11-21 ('why are menus all wonky', picture: words over the icons). On 2026-11-19 the icons grew to 72% of the
+   button, and with Button names on the icon ran ~7 px into the word (48 px buttons on a PC). Now the word sits 3 px from the
+   button's bottom and the icon (or Colour dot) gets exactly the space above it: brick padding 2 + button edge 3 + word
+   15-16 px + 1 px gap at the bottom, 3 px at the top. Fixed once here for every bar button, PC and phone. */
+html[data-bar-words='on'] body .zd-applayout .zd-applayout-brick .zd-btn:not(.zd-applayout-valbtn) > .zd-label { margin-bottom: 3px; }
+html[data-bar-words='on'] body .zd-applayout .zd-applayout-brick:has(> .zd-btn > .zd-label, > .zd-applayout-tools > .zd-btn > .zd-label) > .zd-applayout-icon {
+  top: calc((100% - 18px) / 2); width: calc(100% - 24px) !important; height: calc(100% - 24px) !important; transform: translate(-50%, -50%);
+}
+html[data-bar-words='on'] body .zd-applayout .zd-applayout-brick .zd-btn:has(> .zd-label) > .zd-swatch { top: calc((100% - 18px) / 2); width: calc(100% - 22px); }
+@media (max-width: 700px) {
+  html[data-bar-words='on'] body .zd-applayout .zd-applayout-brick .zd-btn:not(.zd-applayout-valbtn) > .zd-label { margin-bottom: 3px; }
+  html[data-bar-words='on'] body .zd-applayout .zd-applayout-brick:has(> .zd-btn > .zd-label, > .zd-applayout-tools > .zd-btn > .zd-label) > .zd-applayout-icon {
+    top: calc((100% - 19px) / 2); width: calc(100% - 25px) !important; height: calc(100% - 25px) !important; transform: translate(-50%, -50%);
+  }
+  html[data-bar-words='on'] body .zd-applayout .zd-applayout-brick .zd-btn:has(> .zd-label) > .zd-swatch { top: calc((100% - 19px) / 2); width: calc(100% - 23px); }
+}
+
+/* Step 4 of the easier-use plan (owner 2026-11-17): Draw and Sheet both had the same peach fill, so a tool and a setting
+   looked alike. A tool that is on (Draw, Erase, Select) and an open menu keep the fill; a setting that is on (where you
+   draw: In air, Sheet, On model) shows a small dot instead. Its pop-up being open still fills it, like any open menu. */
+html:root body .zd-applayout .zd-applayout-brick .zd-btn.zd-applayout-setting { position: relative; }
+html:root body .zd-applayout .zd-applayout-brick .zd-btn.zd-applayout-setting[aria-pressed='true']:not([aria-expanded='true']) {
+  background: transparent;
+  color: var(--zd-ed-fg);
+}
+html:root body .zd-applayout .zd-applayout-brick .zd-btn.zd-applayout-setting[aria-pressed='true']:not([aria-expanded='true'])::after {
+  content: '';
+  position: absolute;
+  top: 14%;
+  right: 18%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--zd-ed-accent);
+  box-shadow: 0 0 0 1.5px var(--zd-ed-fg);
+  pointer-events: none;
+}
+html:root body .zd-applayout .zd-applayout-brick:has(> .zd-btn.zd-applayout-setting[aria-pressed='true']:not([aria-expanded='true']), > .zd-applayout-tools > .zd-btn.zd-applayout-setting[aria-pressed='true']:not([aria-expanded='true'])) > .zd-applayout-icon {
+  color: var(--zd-ed-fg);
+}
+/* Review 2026-11-23 (finding 2): one fill meant both "tool in your hand" and "this menu is open". Now only a tool
+   (Draw, Erase, Select: data-bar-role="tool" in ProRail.tsx) gets the solid fill. Any other button whose menu is open
+   gets a soft tint with a 2 px edge in the text colour. A tool whose own menu is open keeps its fill and adds the edge. */
+html:root body .zd-applayout .zd-applayout-brick .zd-btn.zd-btn:not([data-bar-role='tool'], .zd-applayout-mark):is([data-active='true'], [aria-expanded='true']),
+html:root body .zd-applayout .zd-applayout-brick .zd-btn.zd-btn:not([data-bar-role='tool'], .zd-applayout-mark, .zd-applayout-setting)[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--zd-ed-accent) 35%, transparent);
+  color: var(--zd-ed-fg);
+  box-shadow: inset 0 0 0 2px var(--zd-ed-fg) !important;
+}
+html:root body .zd-applayout .zd-applayout-brick:has(> .zd-btn:not([data-bar-role='tool'], .zd-applayout-mark):is([data-active='true'], [aria-expanded='true']), > .zd-applayout-tools > .zd-btn:not([data-bar-role='tool']):is([data-active='true'], [aria-expanded='true'])) > .zd-applayout-icon {
+  color: var(--zd-ed-fg);
+}
+html:root body .zd-applayout .zd-applayout-brick .zd-btn.zd-btn[data-bar-role='tool'][aria-expanded='true'] {
+  box-shadow: inset 0 0 0 2px var(--zd-ed-fg) !important;
+}
+/* Bar icons draw with a slightly thicker line than menu icons (1.65 -> 2), the same in the layout editor (sandbox.css). */
+html:root body .zd-applayout .zd-applayout-icon { stroke-width: 2; }
+
+/* Owner 2026-11-19 ('less space at the bottom'): with Button names off there is no word under the icon, so the icons and the
+   Colour dot sit in the middle of their buttons instead of a little high (same size as with names on). */
+html[data-bar-words='off'] body .zd-applayout .zd-applayout-brick > .zd-applayout-icon { top: 50% !important; }
+html[data-bar-words='off'] body .zd-applayout .zd-applayout-brick .zd-btn > .zd-swatch { top: 50% !important; }

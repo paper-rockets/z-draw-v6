@@ -1,0 +1,680 @@
+{
+ "schema": 1,
+ "menus": [
+  {
+   "id": "add",
+   "title": "Add",
+   "icon": "add",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "brick:add"
+   ],
+   "hides": [
+    "selection-actions",
+    "clipboard",
+    "guide-controls",
+    "guide-segments",
+    "gizmo"
+   ],
+   "items": [
+    {
+     "id": "shape-as",
+     "kind": "pills",
+     "words": "Add shapes as",
+     "action": "add.shape_mode",
+     "valueKey": "shapeAs",
+     "value": "model",
+     "choices": [
+      {
+       "value": "model",
+       "words": "Model",
+       "icon": "model"
+      },
+      {
+       "value": "guide",
+       "words": "Guide",
+       "icon": "guide"
+      }
+     ],
+     "labelHidden": true
+    },
+    {
+     "id": "model-shapes",
+     "kind": "tiles",
+     "words": "Shapes",
+     "action": "add.model_primitive",
+     "valueKey": "primitive",
+     "value": "cube",
+     "columns": 5,
+     "choices": [
+      {
+       "value": "cube",
+       "words": "Cube",
+       "icon": "cube"
+      },
+      {
+       "value": "sphere",
+       "words": "Sphere",
+       "icon": "sphere"
+      },
+      {
+       "value": "cylinder",
+       "words": "Cylinder",
+       "icon": "cylinder"
+      },
+      {
+       "value": "pyramid",
+       "words": "Pyramid",
+       "icon": "pyramid"
+      },
+      {
+       "value": "plane",
+       "words": "Plane",
+       "icon": "plane"
+      }
+     ],
+     "when": {
+      "field": "shapeAs",
+      "equals": "model"
+     },
+     "tileWords": false
+    },
+    {
+     "id": "guide-shapes",
+     "kind": "tiles",
+     "words": "Shapes",
+     "action": "add.primitive_guide",
+     "valueKey": "primitive",
+     "value": "cube",
+     "columns": 4,
+     "choices": [
+      {
+       "value": "cube",
+       "words": "Cube",
+       "ariaLabel": "Cube guide",
+       "icon": "cube"
+      },
+      {
+       "value": "sphere",
+       "words": "Sphere",
+       "ariaLabel": "Sphere guide",
+       "icon": "sphere"
+      },
+      {
+       "value": "tube",
+       "words": "Cylinder",
+       "ariaLabel": "Cylinder guide",
+       "icon": "cylinder"
+      },
+      {
+       "value": "pyramid",
+       "words": "Pyramid",
+       "ariaLabel": "Pyramid guide",
+       "icon": "pyramid"
+      }
+     ],
+     "when": {
+      "field": "shapeAs",
+      "equals": "guide"
+     },
+     "tileWords": false
+    },
+    {
+     "id": "files",
+     "kind": "section",
+     "words": "From a file",
+     "items": [
+      {
+       "id": "file-tiles",
+       "kind": "tiles",
+       "words": "From a file",
+       "labelHidden": true,
+       "action": "add.file",
+       "valueKey": "fileOpen",
+       "value": "",
+       "columns": 3,
+       "choices": [
+        {
+         "value": "library",
+         "words": "Library",
+         "ariaLabel": "Model library",
+         "icon": "library"
+        },
+        {
+         "value": "import",
+         "words": "Import",
+         "ariaLabel": "Import a 3D model",
+         "icon": "import"
+        },
+        {
+         "value": "reference",
+         "words": "Pictures",
+         "ariaLabel": "Reference pictures",
+         "icon": "image"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "scene-looks",
+     "kind": "section",
+     "words": "Scene",
+     "when": {
+      "field": "toolsPlaced",
+      "equals": false
+     },
+     "items": [
+      {
+       "id": "look-studio",
+       "kind": "row",
+       "words": "Studio lights",
+       "action": "studio.light.open",
+       "icon": "studio-lights"
+      },
+      {
+       "id": "look-look",
+       "kind": "row",
+       "words": "Look",
+       "action": "look.open",
+       "icon": "look"
+      }
+     ]
+    },
+    {
+     "id": "recall-guide",
+     "kind": "button",
+     "words": "Recall recent guide",
+     "action": "guide.recall_recent",
+     "when": {
+      "field": "canRecallGuide",
+      "equals": true
+     },
+     "icon": "undo"
+    }
+   ],
+   "states": [
+    {
+     "id": "add",
+     "row": 6,
+     "values": {
+      "shapeAs": "model",
+      "primitive": "cube",
+      "toolsPlaced": false,
+      "canRecallGuide": false
+     }
+    },
+    {
+     "id": "add-guide",
+     "row": 6,
+     "values": {
+      "shapeAs": "guide",
+      "primitive": "cube",
+      "toolsPlaced": false,
+      "canRecallGuide": true
+     }
+    },
+    {
+     "id": "add-tools-placed",
+     "row": 6,
+     "values": {
+      "shapeAs": "model",
+      "primitive": "cube",
+      "toolsPlaced": true,
+      "canRecallGuide": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "forms",
+   "title": "3D forms",
+   "icon": "guide",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "add:forms"
+   ],
+   "items": [],
+   "pages": {
+    "forms-proxies": {
+     "back": "add",
+     "items": [
+      {
+       "id": "form-tabs",
+       "kind": "pills",
+       "words": "3D Forms sections",
+       "action": "forms.tab",
+       "valueKey": "formsTab",
+       "value": "proxies",
+       "choices": [
+        {
+         "value": "proxies",
+         "words": "Figures",
+         "go": "forms-proxies",
+         "icon": "person"
+        },
+        {
+         "value": "primitives",
+         "words": "Basic forms",
+         "go": "forms-basic",
+         "icon": "cube",
+         "short": "Basic"
+        },
+        {
+         "value": "active",
+         "words": "Active guides",
+         "go": "forms-active",
+         "icon": "guide",
+         "short": "Active"
+        }
+       ],
+       "labelHidden": true
+      },
+      {
+       "id": "forms-pair-a",
+       "kind": "row-group",
+       "items": [
+        {
+         "id": "mannequin",
+         "kind": "button",
+         "words": "Mannequin torso",
+         "hint": "Anatomical ribcage, pelvis, spine and shoulder joints",
+         "action": "scaffold.proxy.mannequin_torso",
+         "icon": "figure",
+         "short": "Torso"
+        },
+        {
+         "id": "head-guide",
+         "kind": "button",
+         "words": "Head guide (Loomis)",
+         "hint": "Cranial sphere, eye ring and jaw box guides",
+         "action": "scaffold.proxy.head_sphere",
+         "icon": "smile",
+         "short": "Head"
+        }
+       ],
+       "words": "Figures"
+      },
+      {
+       "id": "forms-pair-b",
+       "kind": "row-group",
+       "items": [
+        {
+         "id": "limb-guide",
+         "kind": "button",
+         "words": "Limb guide",
+         "hint": "Shoulder and elbow joints with tapered bone cylinders",
+         "action": "scaffold.proxy.cylinder_limb",
+         "icon": "bone",
+         "short": "Limb"
+        },
+        {
+         "id": "car-frame",
+         "kind": "button",
+         "words": "Car frame",
+         "hint": "Aerodynamic cabin, hood and four wheel arch colliders",
+         "action": "scaffold.proxy.car_chassis",
+         "icon": "car"
+        }
+       ],
+       "words": "Figures"
+      },
+      {
+       "id": "forms-pair-c",
+       "kind": "row-group",
+       "items": [
+        {
+         "id": "dome-column",
+         "kind": "button",
+         "words": "Dome & column",
+         "hint": "Pedestal, fluted shaft, capital and hemisphere dome",
+         "action": "scaffold.proxy.dome_column",
+         "icon": "landmark",
+         "short": "Dome"
+        },
+        {
+         "id": "capsule",
+         "kind": "button",
+         "words": "Capsule",
+         "hint": "Smooth rounded capsule for soft, organic shapes",
+         "action": "scaffold.proxy.capsule",
+         "icon": "pill"
+        }
+       ],
+       "words": "Figures"
+      },
+      {
+       "id": "import-guide",
+       "kind": "button",
+       "words": "Import a guide shape",
+       "action": "scaffold.import.open",
+       "icon": "import"
+      }
+     ]
+    },
+    "forms-basic": {
+     "back": "add",
+     "items": [
+      {
+       "id": "form-tabs",
+       "kind": "pills",
+       "words": "3D Forms sections",
+       "action": "forms.tab",
+       "valueKey": "formsTab",
+       "value": "primitives",
+       "choices": [
+        {
+         "value": "proxies",
+         "words": "Figures",
+         "go": "forms-proxies"
+        },
+        {
+         "value": "primitives",
+         "words": "Basic forms",
+         "go": "forms-basic",
+         "short": "Basic"
+        },
+        {
+         "value": "active",
+         "words": "Active guides",
+         "go": "forms-active",
+         "short": "Active"
+        }
+       ],
+       "labelHidden": true
+      },
+      {
+       "id": "basic-shape",
+       "kind": "tiles",
+       "words": "Basic shape",
+       "action": "forms.primitive.type",
+       "valueKey": "primitiveType",
+       "value": "sphere",
+       "columns": 4,
+       "choices": [
+        {
+         "value": "sphere",
+         "words": "Sphere",
+         "icon": "sphere"
+        },
+        {
+         "value": "cylinder",
+         "words": "Cylinder",
+         "icon": "cylinder"
+        },
+        {
+         "value": "torus",
+         "words": "Torus",
+         "icon": "torus"
+        },
+        {
+         "value": "cone",
+         "words": "Cone",
+         "icon": "cone"
+        },
+        {
+         "value": "capsule",
+         "words": "Capsule",
+         "icon": "pill"
+        },
+        {
+         "value": "box",
+         "words": "Box",
+         "icon": "cube"
+        },
+        {
+         "value": "plane",
+         "words": "Plane",
+         "icon": "plane"
+        }
+       ]
+      },
+      {
+       "id": "size-density",
+       "kind": "section",
+       "words": "Size and density",
+       "collapsible": true,
+       "items": [
+        {
+         "id": "roundness",
+         "kind": "slider",
+         "words": "Roundness",
+         "action": "forms.primitive.radial_segments",
+         "valueKey": "radialSegments",
+         "value": 24,
+         "min": 3,
+         "max": 64,
+         "step": 1,
+         "icon": "circle"
+        },
+        {
+         "id": "height-detail",
+         "kind": "slider",
+         "words": "Height / ring detail",
+         "action": "forms.primitive.height_segments",
+         "valueKey": "heightSegments",
+         "value": 16,
+         "min": 1,
+         "max": 64,
+         "step": 1,
+         "icon": "height"
+        },
+        {
+         "id": "primitive-size",
+         "kind": "slider",
+         "words": "Size",
+         "action": "forms.primitive.radius",
+         "valueKey": "radiusCm",
+         "value": 80,
+         "min": 10,
+         "max": 300,
+         "step": 5,
+         "icon": "size"
+        },
+        {
+         "id": "preview-stats",
+         "kind": "note",
+         "words": "Points: {previewVertices} · Faces: {previewFaces}"
+        }
+       ]
+      },
+      {
+       "id": "add-guide-shape",
+       "kind": "button",
+       "words": "Add as guide",
+       "action": "forms.primitive.add_guide",
+       "icon": "guide"
+      },
+      {
+       "id": "add-model-shape",
+       "kind": "button",
+       "words": "Add as model",
+       "action": "forms.primitive.add_model",
+       "icon": "model"
+      }
+     ]
+    },
+    "forms-active": {
+     "back": "add",
+     "items": [
+      {
+       "id": "form-tabs",
+       "kind": "pills",
+       "words": "3D Forms sections",
+       "action": "forms.tab",
+       "valueKey": "formsTab",
+       "value": "active",
+       "choices": [
+        {
+         "value": "proxies",
+         "words": "Figures",
+         "go": "forms-proxies"
+        },
+        {
+         "value": "primitives",
+         "words": "Basic forms",
+         "go": "forms-basic",
+         "short": "Basic"
+        },
+        {
+         "value": "active",
+         "words": "Active guides",
+         "go": "forms-active",
+         "short": "Active"
+        }
+       ],
+       "labelHidden": true
+      },
+      {
+       "id": "active-guides",
+       "kind": "list",
+       "words": "Active guides",
+       "source": "scaffolding.active",
+       "dataKey": "scaffolds",
+       "action": "scaffold.select",
+       "emptyWords": "No guides yet. Add a figure or form, or import a guide shape.",
+       "short": "Active"
+      },
+      {
+       "id": "how-it-looks",
+       "kind": "section",
+       "words": "How it looks",
+       "when": {
+        "field": "selectedScaffold",
+        "equals": true
+       },
+       "items": [
+        {
+         "id": "render-mode",
+         "kind": "pills",
+         "words": "Guide appearance",
+         "action": "scaffold.render_mode",
+         "valueKey": "renderMode",
+         "value": "ghost",
+         "choices": [
+          {
+           "value": "ghost",
+           "words": "See-through",
+           "icon": "ghost",
+           "short": "Ghost"
+          },
+          {
+           "value": "wireframe",
+           "words": "Edges only",
+           "icon": "edge",
+           "short": "Edges"
+          },
+          {
+           "value": "solid",
+           "words": "Solid",
+           "icon": "solid"
+          },
+          {
+           "value": "invisible",
+           "words": "Hidden",
+           "icon": "eye-off"
+          }
+         ]
+        },
+        {
+         "id": "guide-opacity",
+         "kind": "slider",
+         "words": "Opacity",
+         "action": "scaffold.opacity",
+         "valueKey": "opacityPercent",
+         "value": 65,
+         "min": 5,
+         "max": 100,
+         "step": 5,
+         "unit": "%",
+         "icon": "opacity"
+        }
+       ]
+      },
+      {
+       "id": "guide-visible",
+       "kind": "switch",
+       "words": "Visible",
+       "action": "scaffold.visibility.toggle",
+       "valueKey": "visible",
+       "value": true,
+       "when": {
+        "field": "selectedScaffold",
+        "equals": true
+       },
+       "icon": "eye"
+      },
+      {
+       "id": "delete-guide",
+       "kind": "button",
+       "words": "Delete guide",
+       "action": "scaffold.delete",
+       "when": {
+        "field": "selectedScaffold",
+        "equals": true
+       },
+       "icon": "trash",
+       "short": "Delete"
+      }
+     ]
+    }
+   },
+   "states": [
+    {
+     "id": "forms-3d",
+     "row": 7,
+     "page": "forms-proxies",
+     "values": {
+      "formsTab": "proxies",
+      "scaffolds": [],
+      "selectedScaffold": false
+     }
+    },
+    {
+     "id": "forms-basic-tab",
+     "row": 7,
+     "page": "forms-basic",
+     "values": {
+      "formsTab": "primitives",
+      "primitiveType": "sphere",
+      "radiusCm": 80,
+      "radialSegments": 24,
+      "heightSegments": 16,
+      "previewVertices": 425,
+      "previewFaces": 720
+     },
+     "expanded": []
+    },
+    {
+     "id": "forms-size-density",
+     "row": 7,
+     "page": "forms-basic",
+     "values": {
+      "formsTab": "primitives",
+      "primitiveType": "sphere",
+      "radiusCm": 80,
+      "radialSegments": 24,
+      "heightSegments": 16,
+      "previewVertices": 425,
+      "previewFaces": 720
+     },
+     "expanded": [
+      "size-density"
+     ]
+    },
+    {
+     "id": "forms-active-tab",
+     "row": 7,
+     "page": "forms-active",
+     "values": {
+      "formsTab": "active",
+      "scaffolds": [],
+      "selectedScaffold": false
+     }
+    }
+   ]
+  }
+ ]
+}

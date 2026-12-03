@@ -1,0 +1,64 @@
+/* Shared by Spatial's shadow root and Tactile's iframe. Values are inherited
+   from the app's Colour menu tokens, never copied as a second theme. */
+:is(.modal-card, .menu-panel, .timeline-bar) {
+  box-sizing: border-box;
+  width: var(--zd-menu-m) !important;
+  max-width: 100% !important;
+  border: var(--zd-m-border) solid var(--zd-m-line) !important;
+  border-radius: var(--zd-m-radius) !important;
+  box-shadow: var(--zd-m-shadow) !important;
+  background: var(--zd-m-surface) !important;
+  color: var(--zd-m-ink) !important;
+  font: var(--zd-m-sub-weight) var(--zd-m-sub-size)/var(--zd-m-line-height) var(--zd-font-ui) !important;
+  overflow: hidden !important;
+}
+:is(.modal-card, .menu-panel, .timeline-bar) :where(:not(svg):not(svg *)) {
+  font-family: var(--zd-font-ui) !important;
+  font-size: var(--zd-m-sub-size) !important;
+  line-height: var(--zd-m-line-height) !important;
+  letter-spacing: normal;
+}
+:is(.modal-card, .menu-panel) { flex-direction: column; max-height: calc(100dvh - 16px) !important; }
+.modal-card, .menu-panel.show { display: flex; }
+.menu-panel { max-height: calc(100dvh - 100px) !important; }
+:is(.modal-header, .menu-head) {
+  display: flex; align-items: center; gap: var(--zd-m-head-gap);
+  min-height: var(--zd-menu-head-h); padding: var(--zd-m-head-padding);
+  border-bottom: 0 !important; flex-shrink: 0;
+}
+:is(.modal-header, .menu-head) h3, .timeline-title {
+  margin: 0; flex: 1; min-width: 0;
+  color: var(--zd-m-ink) !important;
+  font-size: var(--zd-m-title-size) !important;
+  font-weight: var(--zd-m-title-weight) !important;
+  line-height: var(--zd-m-title-line-height) !important;
+}
+:is(.modal-close, .menu-close) {
+  width: var(--zd-menu-close); height: var(--zd-menu-close);
+  min-width: var(--zd-menu-close); min-height: var(--zd-menu-close);
+  display: grid; place-items: center; flex-shrink: 0; padding: 0;
+  border: 0; border-radius: var(--zd-m-control-radius);
+  color: var(--zd-m-ink); background: transparent;
+}
+:is(.modal-close, .menu-close) svg { width: var(--zd-m-icon-size); height: var(--zd-m-icon-size); stroke-width: var(--zd-m-icon-stroke); }
+:is(.modal-body, .menu-body), #optionsModal .modal-body {
+  padding: var(--zd-m-body-padding) !important;
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+}
+:is(.gz-grid, .menu-grid, .modal-grid) { gap: var(--zd-m-item-gap); padding: 0; }
+:is(.action-tile, .chip, .ctrl-btn, .shot-chip) {
+  min-height: var(--zd-m-row-h) !important; height: auto;
+  padding: 8px; white-space: normal;
+  font-weight: var(--zd-m-row-weight);
+  border: 0 !important; border-radius: var(--zd-m-control-radius) !important;
+  color: var(--zd-m-ink); background: transparent;
+}
+:is(.action-tile, .chip, .ctrl-btn, .shot-chip):is(.active, [aria-pressed='true']) { background: var(--zd-m-accent-soft); color: var(--zd-m-ink); }
+:is(.action-tile, .chip, .ctrl-btn, .shot-chip):disabled { opacity: .4; }
+:is(.gz-sec, .menu-sec) { padding: 10px 0 4px; color: var(--zd-m-muted); }
+:is(.modal-card, .menu-panel, .timeline-bar) :is(button, input, select):focus-visible { outline: 2px solid var(--zd-m-ink); outline-offset: -2px; }
+@media (hover:hover) { :is(.chip, .action-tile, .modal-close, .menu-close):not(:disabled):hover { background: var(--zd-m-accent-soft); } }
+
+/* Legacy tile borders and fixed grids must not clip translated labels. */
+#optionsModal .gz-grid { padding: 0; gap: var(--zd-m-item-gap); }
+#optionsModal .gz-grid > .action-tile { min-width: 0; min-height: var(--zd-m-row-h); border: 0; border-radius: var(--zd-m-control-radius); white-space: normal; overflow-wrap: anywhere; }

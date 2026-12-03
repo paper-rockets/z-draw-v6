@@ -1,0 +1,1178 @@
+/*
+ * Z Draw V2 outer shell: header, tool rail / phone strip, bottom dock,
+ * plane control and the shared floating panel frame.
+ *
+ * Tokens come from concept-refinement/OPUS-BUILD-PLAN.md (Themes and accessibility).
+ * The 3D navigator keeps its own styles; it only reads the dock's position.
+ */
+
+/* Existing menu surfaces (Colour Studio, sheets, navigator menus) follow the theme too. */
+html.light.ui-grey {
+  --pr-menu-rgb: 213 216 221;
+  --pr-menu-border-rgb: 32 38 47;
+  --pr-menu-border-opacity: .16;
+}
+
+:root {
+  --zd-gap: 12px;
+  --zd-safe-top: env(safe-area-inset-top, 0px);
+  --zd-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --zd-safe-left: env(safe-area-inset-left, 0px);
+  --zd-safe-right: env(safe-area-inset-right, 0px);
+  /*
+   * Every bar (header pills, tool rail, dock, plane pill) shares these: same
+   * thickness, padding, icon size and corner shape. Change them here only.
+   */
+  --zd-bar: 60px;
+  --zd-bar-pad: 4px;
+  --zd-cell: calc(var(--zd-bar) - 2 * var(--zd-bar-pad));
+  --zd-icon: 20px;
+  --zd-bar-radius: 18px;
+  --zd-cell-radius: 14px;
+  --zd-header-h: var(--zd-bar);
+  --zd-status-h: 28px;
+  --zd-rail-w: var(--zd-bar);
+  /* Top of the rail and of left-anchored panels. */
+  --zd-content-top: calc(var(--zd-safe-top) + var(--zd-gap) + var(--zd-header-h) + var(--zd-status-h) + 12px);
+  /* Height reserved for the dock (tablet: one row). */
+  --zd-dock-space: calc(var(--zd-safe-bottom) + 16px + var(--zd-bar) + 12px);
+}
+
+:root[data-fullscreen='true'] {
+  --zd-safe-top: 0px;
+}
+
+.paperrocket-ui {
+  background: var(--zd-workspace) !important;
+  color: var(--zd-text);
+}
+
+/* ─────────────────────────── Shared bits ─────────────────────────── */
+
+.zd-surface {
+  background: var(--zd-surface);
+  border: 1px solid var(--zd-line);
+  box-shadow: var(--zd-shadow);
+  color: var(--zd-text);
+}
+
+.zd-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--zd-text);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.zd-btn:focus-visible {
+  outline: 2px solid var(--zd-selected-text);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .zd-btn:not(:disabled):not([data-active='true']):hover { background: var(--zd-hover); }
+}
+.zd-btn[data-active='true'] {
+  background: var(--zd-selected);
+  color: var(--zd-selected-text);
+}
+.zd-btn:disabled { opacity: .38; cursor: default; }
+
+/* UI Scale shrinks icons and text, never touch targets: dividing by the zoom
+   keeps every button at least 44 real pixels at 70%. */
+.zd-btn:not(.zd-switch) {
+  min-width: calc(44px / var(--remix-ui-scale, 1));
+  min-height: calc(44px / var(--remix-ui-scale, 1));
+}
+.zd-switch::before { inset: calc((32px - 44px / var(--remix-ui-scale, 1)) / 2) -2px; }
+.zd-header .zd-header-btn { height: max(var(--zd-cell), calc(44px / var(--remix-ui-scale, 1))); min-width: max(44px, calc(44px / var(--remix-ui-scale, 1))); }
+.zd-header .zd-header-right { height: auto; min-height: max(var(--zd-header-h), calc(48px / var(--remix-ui-scale, 1))); }
+.zd-header .zd-project { height: max(var(--zd-header-h), calc(48px / var(--remix-ui-scale, 1))); }
+.zd-header [data-testid='top-more'] { width: max(44px, calc(44px / var(--remix-ui-scale, 1))); padding: 0; flex: 0 0 auto; }
+.zd-header .zd-header-right .zd-header-btn {
+  min-width: max(44px, calc(44px / var(--remix-ui-scale, 1)));
+  min-height: max(44px, calc(44px / var(--remix-ui-scale, 1)));
+  flex-shrink: 0;
+}
+
+.zd-label {
+  font-size: var(--text-menu-body);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.zd-phone-only { display: none !important; }
+
+/* ─────────────────────────── Header ─────────────────────────── */
+
+.zd-header {
+  position: fixed;
+  z-index: 44;
+  top: calc(var(--zd-safe-top) + var(--zd-gap));
+  left: calc(var(--zd-safe-left) + var(--zd-gap));
+  right: calc(var(--zd-safe-right) + var(--zd-gap));
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+  user-select: none;
+}
+.zd-header > * { pointer-events: auto; }
+
+.zd-header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.zd-project {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--zd-header-h);
+  max-width: min(300px, 46vw); /* not a menu width */
+  padding: 0 12px 0 14px;
+  border-radius: var(--zd-bar-radius);
+  font-size: var(--text-menu-title);
+  font-weight: 600;
+}
+.zd-project-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zd-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  min-height: var(--zd-status-h);
+  padding: 4px 6px 0 18px;
+  font-size: var(--text-menu-body);
+  font-weight: 500;
+  color: var(--zd-text-2);
+  pointer-events: none;
+}
+.zd-status > * { pointer-events: auto; }
+.zd-status-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.zd-status-item[data-state='saving'] { color: var(--zd-warn); }
+.zd-status-retry {
+  min-height: 32px;
+  margin: -4px 0;
+  padding: 0 10px;
+  border-radius: 16px;
+  color: var(--zd-danger);
+  font-weight: 600;
+  font-size: var(--text-menu-body);
+}
+
+.zd-header-right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--zd-header-h);
+  padding: 0 var(--zd-bar-pad);
+  border-radius: var(--zd-bar-radius);
+  flex: 0 0 auto;
+}
+.zd-header-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: var(--zd-cell);
+  padding: 0 12px;
+  border-radius: var(--zd-cell-radius);
+  font-size: var(--text-menu-body);
+  font-weight: 500;
+}
+.zd-header-btn svg { width: var(--zd-icon); height: var(--zd-icon); flex: 0 0 auto; }
+
+/* ─────────────────────────── Tool rail / phone strip ─────────────────────────── */
+
+.zd-rail {
+  position: fixed;
+  z-index: 42;
+  top: var(--zd-content-top);
+  left: calc(var(--zd-safe-left) + var(--zd-gap));
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: var(--zd-rail-w);
+  max-height: calc(100dvh / var(--remix-ui-scale, 1) - var(--zd-content-top) - var(--zd-dock-space));
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: var(--zd-bar-pad);
+  border-radius: var(--zd-bar-radius);
+  transition: transform 180ms ease-out, opacity 180ms ease-out;
+}
+.zd-rail::-webkit-scrollbar { display: none; }
+.zd-rail[data-dock-position='right'] {
+  left: auto;
+  right: calc(var(--zd-safe-right) + var(--zd-gap));
+}
+.zd-rail[data-hidden='true'] {
+  opacity: 0;
+  transform: translateX(calc(-100% - 24px));
+  pointer-events: none;
+}
+.zd-rail[data-dock-position='right'][data-hidden='true'] { transform: translateX(calc(100% + 24px)); }
+
+.zd-btn.zd-rail-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  min-height: max(var(--zd-cell), calc(44px / var(--remix-ui-scale, 1)));
+  padding: 4px 2px;
+  border-radius: var(--zd-cell-radius);
+  flex: 0 0 auto;
+}
+.zd-rail-btn svg { width: var(--zd-icon); height: var(--zd-icon); flex: 0 0 auto; }
+
+/* ─────────────────────────── Bottom dock ─────────────────────────── */
+
+.zd-dock {
+  position: fixed;
+  z-index: 42;
+  left: 50%;
+  bottom: calc(var(--zd-safe-bottom) + 16px);
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  transform: translateX(-50%);
+  transition: transform 180ms ease-out, opacity 180ms ease-out;
+  pointer-events: none;
+}
+.zd-dock > * { pointer-events: auto; }
+.paperrocket-bottom-dock[data-hidden='true'] .zd-dock {
+  opacity: 0;
+  transform: translate(-50%, calc(100% + 24px));
+}
+.paperrocket-bottom-dock[data-hidden='true'] .zd-dock > * { pointer-events: none; }
+
+.zd-dock-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: var(--zd-bar-pad);
+  border-radius: var(--zd-bar-radius);
+}
+.zd-btn.zd-dock-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: max(calc(44px / var(--remix-ui-scale, 1)), min(76px, calc((100vw / var(--remix-ui-scale, 1) - 32px) / 6 - 2px)));
+  min-height: max(var(--zd-cell), calc(44px / var(--remix-ui-scale, 1)));
+  padding: 2px 8px;
+  border-radius: var(--zd-cell-radius);
+}
+.zd-dock-cell + .zd-dock-cell::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 1px;
+  background: var(--zd-divider);
+}
+.zd-dock-cell[data-active='true']::before,
+.zd-dock-cell[data-active='true'] + .zd-dock-cell::before { opacity: 0; }
+.zd-dock-cell svg { width: var(--zd-icon); height: var(--zd-icon); flex: 0 0 auto; }
+.zd-dock-sub {
+  display: block;
+  margin-top: -3px;
+  font-size: var(--text-menu-label);
+  line-height: 1.1;
+  color: var(--zd-text-2);
+  white-space: nowrap;
+}
+.zd-dock-cell[data-active='true'] .zd-dock-sub { color: inherit; }
+/* Dock is exactly one bar thick, like the rail and header: tighter lines let
+   the two-line cells (Surface / Where to draw) fit inside it. */
+.zd-dock-bar { box-sizing: border-box; height: var(--zd-bar); }
+.zd-dock-cell .zd-label { line-height: 1.05; }
+.zd-dock-sub { line-height: 1; margin-top: -2px; }
+
+.zd-swatch {
+  width: var(--zd-icon);
+  height: var(--zd-icon);
+  border-radius: 50%;
+  border: 1px solid var(--zd-line);
+  flex: 0 0 auto;
+}
+.zd-size-dot {
+  display: grid;
+  place-items: center;
+  width: var(--zd-icon);
+  height: var(--zd-icon);
+  border-radius: 50%;
+  border: 1.5px solid var(--zd-line);
+  flex: 0 0 auto;
+}
+.zd-size-dot > span { border-radius: 50%; background: currentColor; }
+.zd-size-value {
+  display: block;
+  margin: -4px 0 -2px;
+  font-size: var(--text-menu-body);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Plane height control: its own pill beside the dock. */
+.zd-plane.paperrocket-plane-widget {
+  position: fixed;
+  pointer-events: auto;
+  z-index: 42;
+  left: calc(var(--zd-safe-left) + 200px);
+  bottom: calc(var(--zd-safe-bottom) + 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  min-width: 0;
+  width: var(--zd-bar);
+  padding: var(--zd-bar-pad);
+  border-radius: var(--zd-bar-radius);
+  background: var(--zd-surface);
+  border: 1px solid var(--zd-line);
+  box-shadow: var(--zd-shadow);
+}
+.paperrocket-bottom-dock[data-hidden='true'] > .zd-plane { display: none; }
+@media (max-width: 1100px) {
+  .zd-plane.paperrocket-plane-widget { left: auto; right: 12px; bottom: calc(var(--zd-dock-space) + 8px); }
+}
+.zd-btn.zd-plane-handle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: max(84px, calc(44px / var(--remix-ui-scale, 1)));
+  padding: 6px 0;
+  border-radius: var(--zd-cell-radius);
+  touch-action: none;
+  cursor: ns-resize;
+}
+.zd-plane-handle svg { width: var(--zd-icon); height: var(--zd-icon); }
+.zd-plane-off {
+  min-height: 72px;
+  padding: 6px 4px;
+  border-radius: var(--zd-cell-radius);
+  font-size: var(--text-menu-body);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--zd-text-2);
+}
+
+/* Bottom bar Brush button: a tiny stroke of the chosen brush instead of an icon. */
+.zd-brush-mini {
+  display: block;
+  width: 34px;
+  height: var(--zd-icon);
+  color: var(--zd-text);
+}
+.zd-brush-mini svg { width: 34px; height: var(--zd-icon); }
+
+.zd-sheet-count {
+  font-size: var(--text-menu-tiny);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--zd-text-2);
+  margin-top: -4px;
+}
+
+/* Sheet menu: opens above the Sheet button. Solid panel, large targets. */
+.zd-sheet-menu {
+  position: fixed;
+  z-index: 45;
+  width: var(--zd-menu-s);
+  max-width: calc(100vw - 16px);
+  padding: 10px;
+  border-radius: var(--zd-bar-radius);
+  background: var(--zd-surface);
+  border: 1px solid var(--zd-line);
+  box-shadow: var(--zd-shadow);
+  color: var(--zd-text);
+}
+.zd-sheet-menu-title {
+  padding: 2px 4px 8px;
+  font-size: var(--text-menu-title);
+  font-weight: 600;
+}
+.zd-sheet-menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.zd-btn.zd-sheet-menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 10px;
+  border-radius: var(--zd-cell-radius);
+  border: 1px solid var(--zd-line);
+  font-size: var(--text-menu-body);
+  font-weight: 500;
+  text-align: left;
+  touch-action: manipulation;
+}
+.zd-sheet-menu-btn svg { width: var(--zd-icon); height: var(--zd-icon); flex: 0 0 auto; }
+.zd-sheet-menu-danger { color: var(--zd-danger); }
+.zd-sheet-menu-slider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 4px;
+  font-size: var(--text-menu-label);
+  font-variant-numeric: tabular-nums;
+}
+.zd-sheet-menu-slider svg { width: 18px; height: 18px; color: var(--zd-text-2); }
+.zd-sheet-menu-slider input { flex: 1; min-width: 0; }
+.zd-sheet-menu-hint {
+  margin: 8px 4px 0;
+  font-size: var(--text-menu-label);
+  line-height: 1.35;
+  color: var(--zd-text-2);
+}
+
+.zd-plane-rotate-handle {
+  position: fixed;
+  z-index: 44;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 3px solid var(--zd-surface);
+  background: var(--zd-selected-text);
+  color: var(--zd-surface);
+  box-shadow: var(--zd-shadow);
+  touch-action: none;
+  cursor: grab;
+}
+.zd-plane-rotate-handle:active { cursor: grabbing; }
+.zd-plane-rotate-handle svg { width: 26px; height: 26px; }
+.zd-plane-rotate-handle:focus-visible { outline: 2px solid var(--zd-selected-text); outline-offset: 3px; }
+.zd-plane-edit-hint {
+  position: fixed;
+  z-index: 44;
+  top: calc(var(--zd-content-top) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 24px);
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: var(--zd-surface);
+  color: var(--zd-text);
+  box-shadow: var(--zd-shadow);
+  font-size: var(--text-menu-body);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* ─────────────────────────── Floating panels / phone sheets ─────────────────────────── */
+
+.zd-panel {
+  position: fixed;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  width: var(--zd-menu-m);
+  max-width: calc(100vw - 2 * var(--zd-gap));
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--zd-surface);
+  color: var(--zd-text);
+  border: 1px solid var(--zd-line);
+  box-shadow: 0 16px 40px rgb(20 27 38 / 16%), 0 2px 6px rgb(20 27 38 / 8%);
+}
+html.dark .zd-panel { box-shadow: 0 18px 44px rgb(0 0 0 / 45%); }
+
+/* Beside the tool rail (Brush, Size, Where to draw, Assist, Add, Select). */
+.zd-panel[data-anchor='left'] {
+  top: var(--zd-content-top);
+  left: calc(var(--zd-safe-left) + var(--zd-gap) + var(--zd-rail-w) + 12px);
+  max-height: calc(100dvh / var(--remix-ui-scale, 1) - var(--zd-content-top) - var(--zd-dock-space));
+}
+.zd-panel[data-anchor='left'][data-dock-position='right'] {
+  left: auto;
+  right: calc(var(--zd-safe-right) + var(--zd-gap) + var(--zd-rail-w) + 12px);
+}
+/* Under the header buttons (Layers, View, More, More tools, Preferences). */
+.zd-panel[data-anchor='right'] {
+  top: calc(var(--zd-safe-top) + var(--zd-gap) + var(--zd-header-h) + 10px);
+  right: calc(var(--zd-safe-right) + var(--zd-gap));
+  max-height: calc(100dvh / var(--remix-ui-scale, 1) - var(--zd-safe-top) - var(--zd-gap) - var(--zd-header-h) - 10px - var(--zd-dock-space));
+}
+.zd-panel[data-anchor='project'] {
+  top: calc(var(--zd-safe-top) + var(--zd-gap) + var(--zd-header-h) + 10px);
+  left: calc(var(--zd-safe-left) + var(--zd-gap));
+  width: var(--zd-menu-m);
+  max-height: calc(100dvh / var(--remix-ui-scale, 1) - var(--zd-safe-top) - var(--zd-gap) - var(--zd-header-h) - 10px - var(--zd-dock-space));
+}
+.zd-panel[data-size='compact'] { width: var(--zd-menu-m); }
+.zd-panel[data-size='wide'] { width: var(--zd-menu-m); }
+
+.zd-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 60px;
+  padding: 8px 8px 4px 20px;
+  flex: 0 0 auto;
+}
+.zd-panel-title { margin: 0; font-size: var(--text-menu-title); font-weight: 650; letter-spacing: -0.01em; line-height: 1.2; }
+.zd-panel-subtitle { display: block; margin-top: 2px; font-size: var(--text-menu-body); font-weight: 400; color: var(--zd-text-2); }
+.zd-panel-close {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  min-width: calc(44px / var(--remix-ui-scale, 1));
+  min-height: calc(44px / var(--remix-ui-scale, 1));
+  flex-shrink: 0;
+  border-radius: 24px;
+  flex: 0 0 auto;
+}
+.zd-panel-close svg { width: 20px; height: 20px; }
+/* Shown only while this panel has tucked the 3D navigator away. */
+.zd-panel-head > div:first-child { flex: 1 1 auto; }
+.zd-panel-view {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 14px 0 12px;
+  border-radius: 22px;
+  background: var(--zd-inset);
+  color: var(--zd-selected-text);
+  font-size: var(--text-menu-body);
+  font-weight: 600;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.zd-panel-view svg { width: 18px; height: 18px; flex: 0 0 auto; }
+
+/* Navigator switched off: its restore pill takes the navigator's corner, clear
+   of the dock (above it where the dock reaches that corner). */
+.zd-view-pill {
+  position: fixed;
+  z-index: 41;
+  left: calc(var(--zd-safe-left) + var(--zd-gap));
+  bottom: calc(var(--zd-dock-space) + 8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 18px 0 14px;
+  border-radius: 24px;
+  font-size: var(--text-menu-body);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.zd-view-pill svg { width: 18px; height: 18px; color: var(--zd-selected-text); flex: 0 0 auto; }
+@media (min-width: 1000px) {
+  .zd-view-pill { bottom: calc(var(--zd-safe-bottom) + 16px); }
+}
+.zd-panel-body {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 16px 16px;
+}
+
+/* Rows used in menus (More, More tools, Project). */
+.zd-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  text-align: left;
+}
+.zd-row svg.zd-row-icon { width: 22px; height: 22px; flex: 0 0 auto; }
+.zd-row-text { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+.zd-row-title { font-size: var(--text-menu-body); font-weight: 550; line-height: 1.25; }
+.zd-row-hint { font-size: var(--text-menu-body); line-height: 1.3; color: var(--zd-text-2); }
+.zd-row[data-active='true'] .zd-row-hint { color: inherit; }
+.zd-row[data-highlight='true'] { box-shadow: inset 0 0 0 2px var(--zd-selected-text); }
+.zd-row[data-destructive='true'] { color: var(--zd-danger); }
+.zd-row[aria-disabled='true'] { opacity: .55; }
+.zd-row + .zd-row { margin-top: 2px; }
+.zd-section-title {
+  margin: 14px 10px 6px;
+  font-size: var(--text-menu-body);
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--zd-text-2);
+}
+.zd-section-title:first-child { margin-top: 4px; }
+.zd-divider { height: 1px; margin: 10px 4px; background: var(--zd-divider); border: 0; }
+
+/* Brush panel */
+.zd-brush-group-title { margin: 4px 4px 8px; font-size: var(--text-menu-label); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--zd-text-2); }
+.zd-brush-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.zd-brush-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-height: 108px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--zd-inset);
+  border: 1.5px solid transparent;
+  text-align: center;
+}
+.zd-brush-card[data-active='true'] {
+  background: var(--zd-selected);
+  border-color: var(--zd-selected-text);
+}
+.zd-brush-card-preview {
+  display: grid;
+  place-items: center;
+  height: 62px;
+  color: var(--zd-text);
+}
+.zd-brush-card-name { font-size: var(--text-menu-body); font-weight: 500; line-height: 1.2; }
+.zd-brush-card-hint { font-size: var(--text-menu-body); line-height: 1.2; color: var(--zd-text-2); }
+.zd-brush-card[data-active='true'] .zd-brush-card-hint { color: inherit; }
+
+.zd-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 10px;
+  margin-top: 8px;
+  border-radius: 12px;
+  font-size: var(--text-menu-body);
+  font-weight: 500;
+}
+
+.zd-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 4px 4px;
+}
+.zd-switch-row-text { display: flex; flex-direction: column; min-width: 0; }
+.zd-switch-row-title { font-size: var(--text-menu-body); font-weight: 500; }
+.zd-switch-row-hint { display: inline-flex; align-items: center; gap: 6px; font-size: var(--text-menu-body); color: var(--zd-text-2); }
+
+.zd-switch {
+  position: relative;
+  width: 52px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--zd-line);
+  flex: 0 0 auto;
+  /* 44px+ touch target without changing the look. */
+  outline-offset: 2px;
+}
+.zd-switch::before {
+  content: '';
+  position: absolute;
+  inset: calc((32px - max(44px, 44px / var(--remix-ui-scale, 1))) / 2) calc((52px - max(56px, 44px / var(--remix-ui-scale, 1))) / 2);
+}
+.zd-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--zd-m-white);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+  transition: transform 150ms ease-out;
+}
+.zd-switch[aria-checked='true'] { background: var(--zd-selected-text); }
+.paperrocket-ui .zd-btn.zd-switch {
+  min-height: 32px;
+  min-width: 52px;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+.zd-switch[aria-checked='true']::after { transform: translateX(20px); }
+.zd-switch:disabled { opacity: .5; }
+
+/* Where-to-draw choices */
+.zd-choice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  text-align: left;
+  border: 1.5px solid transparent;
+}
+.zd-choice + .zd-choice { margin-top: 6px; }
+.zd-choice[data-active='true'] { border-color: var(--zd-selected-text); }
+.zd-choice svg { width: 24px; height: 24px; flex: 0 0 auto; }
+
+/* Size panel */
+.zd-range {
+  flex: 1 1 auto;
+  height: 44px;
+  accent-color: var(--zd-selected-text);
+  cursor: pointer;
+}
+.zd-number {
+  width: 76px;
+  height: 48px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--zd-line);
+  background: var(--zd-inset);
+  color: var(--zd-text);
+  font-size: var(--text-menu-body);
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.zd-number:focus { outline: 2px solid var(--zd-selected-text); outline-offset: 1px; }
+
+.zd-note {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 12px;
+  font-size: var(--text-menu-body);
+  line-height: 1.35;
+  color: var(--zd-text-2);
+}
+.zd-note svg { width: 16px; height: 16px; flex: 0 0 auto; margin-top: 1px; }
+
+/* Legacy panel contents (Select, Layers, Assist, Preferences, Line tools) keep
+   their layout but take the shell's colours: theme surfaces, blue selection. */
+.zd-panel .zd-panel-body [class*='bg-[#f7f4ee]'],
+.zd-panel .zd-panel-body [class*='bg-[#FAF9F5]'],
+.zd-panel .zd-panel-body [class*='bg-[#14161a]'],
+.zd-panel .zd-panel-body [class*='bg-[#131518]'],
+.zd-panel .zd-panel-body [class*='bg-[#18191d]'] {
+  background: transparent !important;
+}
+.zd-legacy { color: var(--zd-text); font-size: var(--text-menu-body); }
+.zd-legacy :is(h3, h4, [class*='uppercase']) { color: var(--zd-text-2); }
+.zd-legacy [class*='text-neutral-400'],
+.zd-legacy [class*='text-neutral-500'],
+.zd-legacy [class*='text-neutral-600'],
+.zd-legacy [class*='text-white/4'],
+.zd-legacy [class*='text-white/5'],
+.zd-legacy [class*='opacity-6'],
+.zd-legacy [class*='opacity-7'] { color: var(--zd-text-2) !important; opacity: 1 !important; }
+.zd-legacy :is(div, section, label)[class*='bg-neutral-100'],
+.zd-legacy :is(div, section, label)[class*='bg-black/['],
+.zd-legacy :is(div, section, label)[class*='bg-white/['] {
+  background: var(--zd-inset) !important;
+  border-color: transparent !important;
+}
+html.light .zd-legacy button[class~='bg-white'],
+html.light .zd-legacy button[class*='bg-white/'],
+html.light .zd-legacy button[class*='bg-neutral-100'],
+html.dark .zd-legacy button[class*='bg-black/'],
+html.dark .zd-legacy button[class*='bg-white/['],
+html.dark .zd-legacy button[class*='bg-neutral-800'] {
+  background: var(--zd-surface) !important;
+  border-color: var(--zd-line) !important;
+  color: var(--zd-text) !important;
+}
+/* Old "selected" looks: black fill in light, white fill in dark. */
+html.light .zd-legacy :is(button, label, div)[class~='bg-neutral-900'],
+html.light .zd-legacy :is(button, label, div)[class~='bg-neutral-950'],
+html.light .zd-legacy :is(button, label, div)[class~='bg-black'],
+html.dark .zd-legacy button[class~='bg-white'],
+.zd-legacy [aria-pressed='true'][class*='bg-sky'],
+.zd-legacy [aria-checked='true'][class*='bg-sky'] {
+  background: var(--zd-selected) !important;
+  color: var(--zd-selected-text) !important;
+  border-color: var(--zd-selected-text) !important;
+  box-shadow: none !important;
+}
+html.light .zd-legacy :is(button, label, div)[class~='bg-neutral-900'] *,
+html.dark .zd-legacy button[class~='bg-white'] * { color: inherit !important; }
+.zd-legacy input[type='range'] { accent-color: var(--zd-selected-text); }
+.zd-legacy .paperrocket-toggle[data-state='on']::before { background: var(--zd-selected-text) !important; }
+.zd-legacy [class*='border-b'],
+.zd-legacy [class*='border-t'] { border-color: var(--zd-divider) !important; }
+
+/* ─────────────────────────── Colour Studio placement ───────────────────────────
+   Tablet/desktop: floating on the left beside the rail like every other menu, no
+   scrim, drawing continues. Phone: a short sheet resting on the dock so the upper
+   canvas stays usable. */
+html .paperrocket-modal-overlay.paperrocket-color-studio-overlay--side {
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  padding: calc(var(--zd-safe-top) + var(--zd-gap) + var(--zd-header-h) + 10px) calc(var(--zd-safe-right) + var(--zd-gap)) var(--zd-dock-space) calc(var(--zd-safe-left) + var(--zd-gap) + var(--zd-rail-w) + 12px) !important;
+  background: transparent !important;
+}
+html .paperrocket-color-studio-overlay--side .paperrocket-color-studio {
+  zoom: var(--remix-ui-scale, 1);
+  width: min(var(--zd-menu-m), calc((100vw - 24px) / var(--remix-ui-scale, 1))) !important;
+  max-width: min(var(--zd-menu-m), calc((100vw - 24px) / var(--remix-ui-scale, 1))) !important;
+  max-height: calc(100% / var(--remix-ui-scale, 1)) !important;
+  border-radius: 22px !important;
+  background: var(--zd-surface) !important;
+  border: 1px solid var(--zd-line) !important;
+  color: var(--zd-text) !important;
+  box-shadow: 0 16px 40px rgb(20 27 38 / 16%), 0 2px 6px rgb(20 27 38 / 8%) !important;
+}
+.paperrocket-color-studio .zd-cs-tabs button[aria-selected='true'],
+.paperrocket-color-studio .zd-cs-tabs button[data-active='true'] {
+  background: var(--zd-selected) !important;
+  color: var(--zd-selected-text) !important;
+}
+
+/* Short on-canvas notices never sit under the strip or the dock. */
+.zd-bottom-notice { bottom: calc(var(--zd-dock-space) + 8px) !important; }
+
+/* Selected item bar: above the dock on tablet, under the tool strip on phone. */
+.zd-selection-bar {
+  position: fixed;
+  z-index: 43;
+  left: 50%;
+  bottom: calc(var(--zd-dock-space) + 4px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--zd-gap));
+  user-select: none;
+}
+
+/* Finish area for edits that end with Apply or Discard (Liquify). */
+.zd-finish {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--zd-divider);
+}
+.zd-finish-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.zd-finish-compare,
+.zd-finish-secondary,
+.zd-finish-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border-radius: 14px;
+  font-size: var(--text-menu-body);
+  font-weight: 600;
+}
+.zd-finish svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.zd-finish-compare {
+  width: 100%;
+  background: var(--zd-inset);
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.zd-finish-secondary { background: var(--zd-inset); }
+.zd-finish-primary { background: var(--zd-selected-text); color: var(--zd-surface); }
+@media (hover: hover) {
+  .zd-finish .zd-btn.zd-finish-primary:not(:disabled):hover { background: color-mix(in srgb, var(--zd-selected-text), var(--zd-text) 15%); }
+}
+
+/* ─────────────────────────── Exact-value keypad ───────────────────────────
+   Opens beside the panel whose number box it fills; above panels and pop-ups. */
+.zd-keypad {
+  position: fixed;
+  z-index: 80;
+  width: min(var(--zd-menu-m), calc(100vw - 16px));
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--zd-surface);
+  color: var(--zd-text);
+  border: 1px solid var(--zd-line);
+  box-shadow: 0 16px 40px rgb(20 27 38 / 18%), 0 2px 6px rgb(20 27 38 / 8%);
+  user-select: none;
+}
+html.dark .zd-keypad { box-shadow: 0 18px 44px rgb(0 0 0 / 45%); }
+.zd-keypad-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 60px;
+  padding: 6px 6px 2px 18px;
+  cursor: grab;
+  touch-action: none;
+}
+.zd-keypad-kicker {
+  display: block;
+  font-size: var(--text-menu-body);
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--zd-text-2);
+}
+.zd-keypad-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zd-keypad-display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin: 4px 12px 0;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--zd-inset);
+}
+.zd-keypad-value {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 30px;
+  font-weight: 650;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.zd-keypad-unit { margin-left: 4px; font-size: 18px; font-weight: 500; color: var(--zd-text-2); }
+.zd-keypad-range { font-size: var(--text-menu-body); color: var(--zd-text-2); }
+.zd-keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 12px 12px 0;
+}
+.zd-keypad-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 48px;
+  border-radius: 14px;
+  background: var(--zd-inset);
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.zd-keypad-key svg { width: 20px; height: 20px; flex: 0 0 auto; }
+.zd-keypad-key[data-kind='small'] { font-size: 14px; }
+.zd-keypad-key[data-kind='small'] svg { width: 16px; height: 16px; }
+.zd-keypad-key[data-kind='op'] { background: var(--zd-selected); color: var(--zd-selected-text); }
+.zd-keypad-key[data-kind='clear'] { color: var(--zd-danger); font-size: 16px; }
+.zd-keypad-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 6px;
+  padding: 10px 12px 12px;
+}
+.zd-keypad-apply {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 52px;
+  border-radius: 14px;
+  background: var(--zd-selected-text);
+  color: var(--zd-surface);
+  font-size: 16px;
+  font-weight: 650;
+}
+.zd-keypad-apply svg { width: 18px; height: 18px; }
+@media (hover: hover) {
+  .zd-keypad .zd-btn.zd-keypad-key:not(:disabled):hover { background: color-mix(in srgb, var(--zd-inset), var(--zd-text) 7%); }
+  .zd-keypad .zd-btn.zd-keypad-key[data-kind='op']:not(:disabled):hover { background: color-mix(in srgb, var(--zd-selected), var(--zd-selected-text) 10%); }
+  .zd-keypad .zd-btn.zd-keypad-apply:not(:disabled):hover { background: color-mix(in srgb, var(--zd-selected-text), var(--zd-text) 15%); }
+}
+.zd-keypad-key:active,
+.zd-keypad-apply:active { transform: scale(.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  .zd-rail,
+.zd-dock,
+.zd-switch::after { transition: none; }
+  .zd-keypad-key:active,
+.zd-keypad-apply:active { transform: none; }
+}
+
+/* Older task windows use the same surface, rhythm and bounded frame as the
+   new shell. Scoped to these windows so navigator styling stays independent. */
+html .zd-popup {
+  position: fixed !important;
+  top: var(--zd-content-top) !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translateX(-50%) !important;
+  translate: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: min(var(--zd-menu-m), calc(100vw - 24px)) !important;
+  max-width: calc(100vw - 24px) !important;
+  max-height: calc(100dvh / var(--remix-ui-scale, 1) - var(--zd-content-top) - var(--zd-dock-space) - 8px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid var(--zd-line) !important;
+  border-radius: 22px !important;
+  background: var(--zd-surface) !important;
+  color: var(--zd-text) !important;
+  box-shadow: var(--zd-shadow) !important;
+  font-size: var(--text-menu-body);
+  line-height: 1.4;
+  animation: none !important;
+}
+html .zd-popup--library { width: min(var(--zd-menu-l), calc(100vw - 24px)) !important; }
+html :is(.zd-popup--quality, .zd-popup--mirror) {
+  left: calc(var(--zd-safe-left) + var(--zd-gap) + var(--zd-rail-w) + 12px) !important;
+  transform: none !important;
+  width: var(--zd-menu-m) !important;
+}
+html :is(.zd-popup--projects, .zd-popup--lighting) {
+  left: auto !important;
+  right: calc(var(--zd-safe-right) + var(--zd-gap)) !important;
+  transform: none !important;
+}
+html .zd-popup--lighting { width: var(--zd-menu-m) !important; }
+html .zd-popup > :first-child {
+  flex: 0 0 auto;
+  min-height: 64px;
+  padding: 8px 12px 8px 18px !important;
+  border-color: var(--zd-divider) !important;
+  background: var(--zd-surface) !important;
+}
+.zd-popup > :first-child > div:first-child { min-width: 0; }
+.zd-popup > :first-child :is(h1, h2),
+.zd-popup > :first-child > div:first-child > span,
+.zd-popup--lighting > :first-child span {
+  font-size: var(--text-menu-title) !important;
+  font-weight: 650 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--zd-text) !important;
+}
+.zd-popup > :first-child p { font-size: var(--text-menu-body); color: var(--zd-text-2) !important; }
+html .zd-popup > :first-child > button,
+html .zd-popup > :first-child > div > button:last-child {
+  min-width: max(48px, calc(44px / var(--remix-ui-scale, 1))) !important;
+  min-height: max(48px, calc(44px / var(--remix-ui-scale, 1))) !important;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+html .zd-popup > :is(.zd-popup-body, .studio-scroll, [class*='overflow-y-auto']) {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px !important;
+  margin: 0 !important;
+}
+html .zd-popup--library > div:nth-child(2) { padding: 12px 16px; }
+html .zd-popup--library > div:nth-child(3) { padding-inline: 16px; }
+html .zd-popup button:not(.paperrocket-toggle):not(.zd-switch),
+.zd-panel[data-sheet-id='deform'] .zd-legacy button:not(.paperrocket-toggle) {
+  min-width: calc(44px / var(--remix-ui-scale, 1)) !important;
+  min-height: calc(44px / var(--remix-ui-scale, 1)) !important;
+  font-size: var(--text-menu-body);
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+}
+html .paperrocket-ui .zd-popup button:not(.paperrocket-toggle):not(.zd-switch),
+.zd-panel[data-sheet-id='deform'] .zd-legacy button:not(.paperrocket-toggle) {
+  border-radius: 12px !important;
+}
+.zd-popup :is(input:not([type='range']):not([type='checkbox']), select) {
+  min-height: 44px;
+  background: var(--zd-inset) !important;
+  color: var(--zd-text) !important;
+  border-color: var(--zd-line) !important;
+  font-size: var(--text-menu-body);
+}
+.zd-popup :is(label, span)[class*='uppercase'],
+.zd-panel[data-sheet-id='deform'] .zd-legacy :is(label, span)[class*='uppercase'] {
+  font-size: var(--text-menu-body) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-weight: 600;
+}
+.zd-popup input[type='range'] { height: 44px; background: transparent !important; accent-color: var(--zd-selected-text); }
+.zd-popup input[type='range']::-webkit-slider-runnable-track { height: 4px; background: var(--zd-line); border-radius: 4px; }
+.zd-popup input[type='range']::-webkit-slider-thumb { margin-top: -6px; }
+.zd-popup input[type='range']::-moz-range-track { height: 4px; background: var(--zd-line); border-radius: 4px; }
+.zd-popup--mirror > .zd-popup-body { margin-top: 0 !important; }
+.zd-popup--mirror .animate-pulse { animation: none; }
+.zd-popup :is(div, section, nav, details)[class*='bg-neutral-'],
+.zd-popup :is(div, section, nav, details)[class*='bg-zinc-'],
+.zd-popup :is(div, section, nav, details)[class*='bg-white/'],
+.zd-popup :is(div, section, nav, details)[class*='bg-black/'],
+.zd-popup :is(div, section, nav, details)[class*='bg-[#f4f0e9]'] {
+  background: var(--zd-inset) !important;
+  border-color: var(--zd-divider) !important;
+}
+.zd-popup > .zd-popup-body { background: transparent !important; }
+.zd-popup *,
+.zd-popup button { text-shadow: none !important; }
+.zd-popup button[data-active='true'] {
+  background: var(--zd-selected) !important;
+  color: var(--zd-selected-text) !important;
+  border-color: var(--zd-selected-text) !important;
+  box-shadow: none !important;
+}
+.zd-popup--lighting [class*='text-menu-'] {
+  font-family: inherit !important;
+}
+.zd-popup--lighting input[type='range'] { accent-color: var(--zd-selected-text) !important; }
+.zd-display-info-summary { min-height: 44px; display: list-item; align-content: center; cursor: pointer; font: 600 14px/1.4 var(--zd-font-ui); color: var(--zd-text); }
+.zd-popup--quality .zd-switch { flex-shrink: 0; margin: 6px 2px; }
+
+/* Small buttons inside Settings rows (Protect storage, Restore, Recover, size stepper).
+   Both layouts; the new layout fills them from menu-tokens.css. Text always follows the panel ink. */
+
+/* Icons stay readable on bright skies: a soft dark halo, not a panel */
+.zd-rail-btn svg,
+.zd-dock svg,
+.zd-dock img,
+.zd-dock-bar svg {
+  filter: drop-shadow(0 0 1.5px rgb(0 0 0 / 0.75)) drop-shadow(0 1px 2px rgb(0 0 0 / 0.55));
+}

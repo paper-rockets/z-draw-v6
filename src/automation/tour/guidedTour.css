@@ -1,0 +1,136 @@
+/* Guided tour, in the navigator walkthrough's style: no dimmed screen and no big card.
+   Soft ripples spread from the real button being shown, and one small solid bubble sits
+   beside it with a tail pointing at it. No blur, no see-through panels.
+   Colours come from the shell tokens so the light, grey and dark themes all work. */
+html .zd-tour {
+  --zd-tour-accent: #0069e8;
+  --zd-tour-on-accent: #ffffff;
+  --zd-tour-bubble: var(--zd-pop, #e4e8ed);
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+  font-family: inherit;
+}
+html.dark .zd-tour {
+  --zd-tour-accent: #8cc2ff;
+  --zd-tour-on-accent: #13243a;
+}
+
+/* Catches stray taps so they cannot spoil the tour while it plays. */
+html .zd-tour-block { position: absolute; inset: 0; pointer-events: auto; background: transparent; touch-action: none; }
+
+/* Small things (buttons): two rings spread out and fade, like the navigator's pulse. */
+html .zd-tour-ripple {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  transition: left 0.32s cubic-bezier(0.16, 1, 0.3, 1), top 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+html .zd-tour-ripple > span {
+  position: absolute;
+  left: calc(var(--zd-tour-r) * -1);
+  top: calc(var(--zd-tour-r) * -1);
+  width: calc(var(--zd-tour-r) * 2);
+  height: calc(var(--zd-tour-r) * 2);
+  border-radius: 50%;
+  border: 2.5px solid var(--zd-tour-accent);
+  opacity: 0;
+  animation: zd-tour-ripple 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+html .zd-tour-ripple > span:last-child { animation-delay: 0.8s; }
+@keyframes zd-tour-ripple {
+  0% { transform: scale(0.85); opacity: 0.75; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* Big things (open menus): a thin soft outline that breathes, nothing dimmed. */
+html .zd-tour-outline {
+  position: fixed;
+  border: 2px solid var(--zd-tour-accent);
+  border-radius: 18px;
+  pointer-events: none;
+  transition: left 0.32s cubic-bezier(0.16, 1, 0.3, 1), top 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.32s cubic-bezier(0.16, 1, 0.3, 1), height 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: zd-tour-breathe 1.6s ease-in-out infinite;
+}
+@keyframes zd-tour-breathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+html .zd-tour-card {
+  position: fixed;
+  pointer-events: auto;
+  background: var(--zd-tour-bubble);
+  color: var(--zd-text, #1c2430);
+  border-radius: 16px;
+  /* One elevation, drawn round the bubble and its tail together. */
+  filter: drop-shadow(0 6px 16px rgb(20 28 40 / 16%)) drop-shadow(0 1px 2px rgb(20 28 40 / 10%));
+  transform-origin: var(--zd-tour-origin, 50% 0);
+  padding: 10px 12px 6px 14px;
+  animation: zd-tour-card-in 0.24s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: left 0.32s cubic-bezier(0.16, 1, 0.3, 1), top 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    bottom 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes zd-tour-card-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The tail: a small turned square in the bubble's colour, pointing at the button. */
+html .zd-tour-tail {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  background: var(--zd-tour-bubble);
+  rotate: 45deg;
+}
+html .zd-tour-tail-down { bottom: -5px; border-bottom-right-radius: 3px; }
+html .zd-tour-tail-up { top: -5px; border-top-left-radius: 3px; }
+
+html .zd-tour-text { margin: 0; font-size: 14px; line-height: 1.4; color: var(--zd-text, #1c2430); text-wrap: pretty; }
+html .zd-tour-title { font-weight: 650; }
+
+html .zd-tour-foot { display: flex; align-items: center; gap: 2px; margin-top: 2px; }
+html .zd-tour-count {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--zd-text-2, #4d5868);
+}
+
+/* Plain text buttons, like an Apple tip: no boxes, still a full finger-sized tap area. */
+html .zd-tour-btn {
+  flex: none;
+  min-width: 52px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--zd-text-2, #4d5868);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, transform 0.12s ease-out;
+}
+html .zd-tour-btn:active:not(:disabled) { transform: scale(0.96); background: var(--zd-pop-field, #eef1f5); }
+@media (hover: hover) and (pointer: fine) {
+  html .zd-tour-btn:hover:not(:disabled) { background: var(--zd-pop-field, #eef1f5); }
+}
+html .zd-tour-btn-main { color: var(--zd-tour-accent); font-weight: 650; }
+html .zd-tour-btn:disabled { opacity: 0.5; cursor: default; }
+html .zd-tour-btn:focus-visible { outline: 2px solid var(--zd-tour-accent); outline-offset: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html .zd-tour-ripple > span { animation: none; opacity: 0.6; }
+  html .zd-tour-ripple > span:last-child { display: none; }
+  html .zd-tour-outline { animation: none; opacity: 0.8; }
+  html .zd-tour-card { animation: none; transition: none; }
+  html .zd-tour-ripple, html .zd-tour-outline { transition: none; }
+}

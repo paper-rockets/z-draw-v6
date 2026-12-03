@@ -1,0 +1,1222 @@
+{
+ "schema": 1,
+ "menus": [
+  {
+   "id": "scene",
+   "title": "Layers",
+   "icon": "layers",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "brick:scene"
+   ],
+   "items": [],
+   "pages": {
+    "layers": {
+     "items": [
+      {
+       "id": "layer-list",
+       "kind": "list",
+       "words": "Layers",
+       "labelHidden": true,
+       "source": "scene.layers",
+       "dataKey": "layers",
+       "action": "scene.layer.select",
+       "emptyWords": "Add a layer to begin."
+      },
+      {
+       "id": "layer-actions-open",
+       "kind": "row",
+       "words": "Layer actions",
+       "go": "layer-actions",
+       "icon": "more"
+      },
+      {
+       "id": "scene-new-pair",
+       "kind": "row-group",
+       "items": [
+        {
+         "id": "new-layer",
+         "kind": "button",
+         "words": "New layer",
+         "action": "scene.layer.create",
+         "icon": "add"
+        },
+        {
+         "id": "new-group",
+         "kind": "button",
+         "words": "New group",
+         "action": "scene.group.create",
+         "icon": "new-folder"
+        }
+       ],
+       "words": "New"
+      }
+     ]
+    },
+    "layer-actions": {
+     "back": "layers",
+     "items": [
+      {
+       "id": "layer-name",
+       "kind": "field",
+       "words": "Layer name",
+       "action": "scene.layer.rename",
+       "valueKey": "layerName",
+       "value": "Layer 1",
+       "input": "text",
+       "when": {
+        "field": "editingName",
+        "equals": true
+       }
+      },
+      {
+       "id": "rename",
+       "kind": "button",
+       "words": "Rename",
+       "action": "scene.layer.rename.open",
+       "icon": "rename"
+      },
+      {
+       "id": "visible",
+       "kind": "switch",
+       "words": "Visible",
+       "action": "scene.layer.visibility.toggle",
+       "valueKey": "visible",
+       "value": true,
+       "icon": "eye"
+      },
+      {
+       "id": "solo",
+       "kind": "switch",
+       "words": "Only this layer",
+       "action": "scene.layer.solo.toggle",
+       "valueKey": "solo",
+       "value": false,
+       "icon": "solo"
+      },
+      {
+       "id": "locked",
+       "kind": "switch",
+       "words": "Locked",
+       "action": "scene.layer.lock.toggle",
+       "valueKey": "locked",
+       "value": false,
+       "icon": "lock"
+      },
+      {
+       "id": "collapsed",
+       "kind": "switch",
+       "words": "Group collapsed",
+       "action": "scene.group.collapse.toggle",
+       "valueKey": "collapsed",
+       "value": false,
+       "when": {
+        "field": "layerType",
+        "equals": "group"
+       },
+       "icon": "collapse"
+      },
+      {
+       "id": "opacity",
+       "kind": "slider",
+       "words": "Opacity",
+       "action": "scene.layer.opacity",
+       "valueKey": "opacity",
+       "value": 1,
+       "min": 0,
+       "max": 1,
+       "step": 0.01,
+       "icon": "opacity"
+      },
+      {
+       "id": "layer-moves",
+       "kind": "row-group",
+       "words": "Layer moves",
+       "items": [
+        {
+         "id": "move-up",
+         "kind": "button",
+         "words": "Move up",
+         "action": "scene.layer.move_up",
+         "when": {
+          "field": "canMoveUp",
+          "equals": true
+         },
+         "icon": "up",
+         "short": "Up"
+        },
+        {
+         "id": "move-down",
+         "kind": "button",
+         "words": "Move down",
+         "action": "scene.layer.move_down",
+         "when": {
+          "field": "canMoveDown",
+          "equals": true
+         },
+         "icon": "down",
+         "short": "Down"
+        },
+        {
+         "id": "duplicate",
+         "kind": "button",
+         "words": "Duplicate",
+         "action": "scene.layer.duplicate",
+         "icon": "duplicate",
+         "short": "Duplicate"
+        },
+        {
+         "id": "merge-down",
+         "kind": "button",
+         "words": "Merge down",
+         "action": "scene.layer.merge_down",
+         "when": {
+          "field": "canMergeDown",
+          "equals": true
+         },
+         "icon": "merge",
+         "short": "Merge"
+        }
+       ]
+      },
+      {
+       "id": "clear-layer",
+       "kind": "button",
+       "words": "Clear layer",
+       "action": "scene.layer.clear",
+       "when": {
+        "field": "layerType",
+        "equals": "layer"
+       },
+       "icon": "erase"
+      },
+      {
+       "id": "move-into-group",
+       "kind": "button",
+       "words": "Move into group",
+       "action": "scene.layer.indent",
+       "when": {
+        "field": "canIndent",
+        "equals": true
+       },
+       "icon": "folder-move"
+      },
+      {
+       "id": "move-out-of-group",
+       "kind": "button",
+       "words": "Move out of group",
+       "action": "scene.layer.outdent",
+       "when": {
+        "field": "layerDepth",
+        "equals": "nested"
+       },
+       "icon": "folder-out"
+      },
+      {
+       "id": "add-child-layer",
+       "kind": "button",
+       "words": "Add layer inside group",
+       "action": "scene.group.add_layer",
+       "when": {
+        "field": "layerType",
+        "equals": "group"
+       },
+       "icon": "add"
+      },
+      {
+       "id": "reset-blend",
+       "kind": "button",
+       "words": "Reset blend",
+       "action": "scene.layer.blend.reset",
+       "when": {
+        "field": "blendChanged",
+        "equals": true
+       },
+       "icon": "undo"
+      },
+      {
+       "id": "delete-layer",
+       "kind": "button",
+       "words": "Delete layer",
+       "action": "scene.layer.delete",
+       "when": {
+        "field": "canDelete",
+        "equals": true
+       },
+       "icon": "trash"
+      }
+     ]
+    }
+   },
+   "states": [
+    {
+     "id": "scene-layers",
+     "row": 24,
+     "page": "layers",
+     "values": {
+      "sceneTab": "layers",
+      "layers": [
+       {
+        "id": "layer-1",
+        "words": "Layer 1",
+        "type": "layer",
+        "opacity": 1,
+        "visible": true,
+        "locked": false,
+        "blendMode": "normal",
+        "colorTag": "transparent",
+        "strokeCount": 0
+       }
+      ],
+      "activeLayerId": "layer-1"
+     }
+    },
+    {
+     "id": "scene-layer-actions",
+     "row": 24,
+     "page": "layer-actions",
+     "values": {
+      "sceneTab": "layers",
+      "layers": [
+       {
+        "id": "layer-1",
+        "words": "Layer 1",
+        "type": "layer",
+        "opacity": 1,
+        "visible": true,
+        "locked": false,
+        "blendMode": "normal",
+        "colorTag": "transparent",
+        "strokeCount": 0
+       }
+      ],
+      "activeLayerId": "layer-1",
+      "layerName": "Layer 1",
+      "layerType": "layer",
+      "visible": true,
+      "solo": false,
+      "locked": false,
+      "opacity": 1,
+      "blendMode": "normal",
+      "colorTag": "transparent",
+      "editingName": false,
+      "canMoveUp": false,
+      "canMoveDown": false,
+      "canMergeDown": false,
+      "canIndent": false,
+      "layerDepth": "root",
+      "canDelete": false
+     }
+    },
+    {
+     "id": "scene-layer-old-blend",
+     "row": 24,
+     "page": "layer-actions",
+     "values": {
+      "sceneTab": "layers",
+      "layers": [
+       {
+        "id": "layer-1",
+        "words": "Layer 1",
+        "type": "layer",
+        "opacity": 1,
+        "visible": true,
+        "locked": false,
+        "blendMode": "multiply",
+        "colorTag": "transparent",
+        "strokeCount": 0
+       }
+      ],
+      "activeLayerId": "layer-1",
+      "layerName": "Layer 1",
+      "layerType": "layer",
+      "visible": true,
+      "solo": false,
+      "locked": false,
+      "opacity": 1,
+      "blendMode": "multiply",
+      "blendChanged": true,
+      "colorTag": "transparent",
+      "editingName": false,
+      "canMoveUp": false,
+      "canMoveDown": false,
+      "canMergeDown": false,
+      "canIndent": false,
+      "layerDepth": "root",
+      "canDelete": false
+     }
+    },
+    {
+     "id": "scene-layer-rename",
+     "row": 24,
+     "page": "layer-actions",
+     "values": {
+      "sceneTab": "layers",
+      "activeLayerId": "layer-1",
+      "layerName": "Layer 1",
+      "layerType": "layer",
+      "blendMode": "normal",
+      "colorTag": "transparent",
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "editingName": true,
+      "canMoveUp": false,
+      "canMoveDown": false,
+      "canMergeDown": false,
+      "canIndent": false,
+      "layerDepth": "root",
+      "canDelete": false
+     }
+    },
+    {
+     "id": "scene-layer-multiple",
+     "row": 24,
+     "page": "layer-actions",
+     "values": {
+      "sceneTab": "layers",
+      "layers": [
+       {
+        "id": "layer-2",
+        "words": "Layer 2",
+        "type": "layer",
+        "opacity": 1,
+        "visible": true,
+        "locked": false,
+        "blendMode": "normal",
+        "colorTag": "transparent",
+        "strokeCount": 0
+       },
+       {
+        "id": "layer-1",
+        "words": "Layer 1",
+        "type": "layer",
+        "opacity": 1,
+        "visible": true,
+        "locked": false,
+        "blendMode": "normal",
+        "colorTag": "transparent",
+        "strokeCount": 0
+       }
+      ],
+      "activeLayerId": "layer-2",
+      "layerName": "Layer 2",
+      "layerType": "layer",
+      "blendMode": "normal",
+      "colorTag": "transparent",
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "editingName": false,
+      "canMoveUp": false,
+      "canMoveDown": true,
+      "canMergeDown": true,
+      "canIndent": true,
+      "layerDepth": "root",
+      "canDelete": true
+     }
+    },
+    {
+     "id": "scene-layer-group-actions",
+     "row": 24,
+     "page": "layer-actions",
+     "values": {
+      "sceneTab": "layers",
+      "layers": [
+       {
+        "id": "group-1",
+        "words": "Group Folder 1",
+        "type": "group",
+        "opacity": 1,
+        "visible": true,
+        "locked": false,
+        "collapsed": false,
+        "children": [
+         {
+          "id": "layer-1",
+          "words": "Layer 1",
+          "type": "layer"
+         }
+        ]
+       }
+      ],
+      "activeLayerId": "group-1",
+      "layerName": "Group Folder 1",
+      "layerType": "group",
+      "blendMode": "normal",
+      "colorTag": "transparent",
+      "opacity": 1,
+      "visible": true,
+      "locked": false,
+      "collapsed": false,
+      "editingName": false,
+      "canMoveUp": false,
+      "canMoveDown": false,
+      "canMergeDown": false,
+      "canIndent": false,
+      "layerDepth": "root",
+      "canDelete": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "look",
+   "title": "Light",
+   "icon": "sky-sun",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "add:look",
+    "tools:look",
+    "brick:look"
+   ],
+   "items": [
+    {
+     "id": "light-heading",
+     "kind": "section",
+     "words": "Studio light",
+     "items": [
+      {
+       "id": "light-direction",
+       "kind": "field",
+       "words": "Light direction",
+       "visibleLabel": false,
+       "action": "studio.light.direction",
+       "valueKey": "direction",
+       "value": {
+        "x": 4.5,
+        "y": 7.5,
+        "z": 5
+       },
+       "widget": "light-direction"
+      }
+     ]
+    },
+    {
+     "id": "sky-preset",
+     "kind": "tiles",
+     "words": "Sky",
+     "action": "look.sky.preset",
+     "valueKey": "skyPreset",
+     "value": "off",
+     "choices": [
+      {
+       "value": "off",
+       "words": "Off",
+       "icon": "eye-off"
+      },
+      {
+       "value": "clear-day",
+       "words": "Clear day",
+       "icon": "sun"
+      },
+      {
+       "value": "sunset-dusk",
+       "words": "Sunset",
+       "icon": "sunset"
+      },
+      {
+       "value": "midnight-stars",
+       "words": "Night",
+       "icon": "moon"
+      }
+     ],
+     "columns": 4
+    },
+    {
+     "id": "brightness",
+     "kind": "slider",
+     "words": "Brightness",
+     "action": "studio.light.intensity",
+     "valueKey": "intensity",
+     "value": 1.6,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "unit": "×",
+     "icon": "sun-medium"
+    },
+    {
+     "id": "clouds",
+     "kind": "slider",
+     "words": "Clouds",
+     "action": "look.sky.clouds",
+     "valueKey": "cloudCoverage",
+     "value": 0.45,
+     "min": 0,
+     "max": 0.9,
+     "step": 0.05,
+     "when": {
+      "field": "skyEnabled",
+      "equals": true
+     },
+     "icon": "cloud"
+    },
+    {
+     "id": "sun-height",
+     "kind": "slider",
+     "words": "Sun height",
+     "action": "look.sun.height",
+     "valueKey": "sunHeight",
+     "value": 49,
+     "min": -5,
+     "max": 90,
+     "step": 1,
+     "unit": "°",
+     "when": {
+      "field": "skyEnabled",
+      "equals": true
+     },
+     "icon": "height"
+    },
+    {
+     "id": "floor-toon-pair",
+     "kind": "row-group",
+     "items": [
+      {
+       "id": "floor-shadow",
+       "kind": "switch",
+       "words": "Floor shadow",
+       "action": "look.floor_shadow.toggle",
+       "valueKey": "floorShadow",
+       "value": true,
+       "icon": "floor",
+       "short": "Floor"
+      },
+      {
+       "id": "toon-shading",
+       "kind": "switch",
+       "words": "Toon shading",
+       "action": "look.toon.toggle",
+       "valueKey": "toonShading",
+       "value": false,
+       "icon": "contrast",
+       "short": "Toon"
+      }
+     ],
+     "words": "Floor shadow and Toon shading",
+     "inlineSwitches": true
+    },
+    {
+     "id": "add-light-tiles",
+     "kind": "tiles",
+     "words": "Add a light",
+     "action": "look.added_light.add",
+     "valueKey": "lightType",
+     "value": "",
+     "columns": 4,
+     "choices": [
+      {"value": "bulb", "words": "Bulb", "ariaLabel": "Add Light bulb", "icon": "bulb"},
+      {"value": "spot", "words": "Spot", "ariaLabel": "Add Spotlight", "icon": "spot"},
+      {"value": "sun", "words": "Sun", "ariaLabel": "Add Sun lamp", "icon": "sun-lamp"},
+      {"value": "candle", "words": "Candle", "ariaLabel": "Add Candle", "icon": "candle-lit"}
+     ]
+    },
+    {
+     "id": "added-lights",
+     "kind": "list",
+     "words": "Lights",
+     "source": "scene.addedLights",
+     "dataKey": "addedLights",
+     "action": "look.added_light.select",
+     "emptyWords": "No lights added yet."
+    },
+    {
+     "id": "added-light-hint",
+     "kind": "note",
+     "words": "Drag a light's dot in the scene to move it.",
+     "when": {
+      "field": "hasAddedLights",
+      "equals": true
+     }
+    },
+    {
+     "id": "added-light-on",
+     "kind": "switch",
+     "words": "Light on",
+     "action": "look.added_light.toggle",
+     "valueKey": "addedLightOn",
+     "value": true,
+     "when": {
+      "field": "selectedAddedLight",
+      "equals": true
+     },
+     "icon": "bulb"
+    },
+    {
+     "id": "added-light-colour",
+     "kind": "field",
+     "words": "Light colour",
+     "action": "look.added_light.colour",
+     "valueKey": "addedLightColor",
+     "value": "#ffaa55",
+     "input": "color",
+     "when": {
+      "field": "selectedAddedLight",
+      "equals": true
+     }
+    },
+    {
+     "id": "added-light-brightness",
+     "kind": "slider",
+     "words": "Brightness",
+     "action": "look.added_light.brightness",
+     "valueKey": "addedLightBrightness",
+     "value": 1.4,
+     "min": 0.1,
+     "max": 3,
+     "step": 0.1,
+     "when": {
+      "field": "selectedAddedLight",
+      "equals": true
+     },
+     "icon": "sun-medium"
+    },
+    {
+     "id": "added-light-x",
+     "kind": "slider",
+     "words": "Left / right",
+     "action": "look.added_light.x",
+     "valueKey": "addedLightX",
+     "value": -1.5,
+     "min": -5,
+     "max": 5,
+     "step": 0.1,
+     "when": {
+      "field": "selectedAddedLight",
+      "equals": true
+     },
+     "icon": "left-right"
+    },
+    {
+     "id": "added-light-y",
+     "kind": "slider",
+     "words": "Height",
+     "action": "look.added_light.y",
+     "valueKey": "addedLightY",
+     "value": 1.2,
+     "min": -1,
+     "max": 6,
+     "step": 0.1,
+     "when": {
+      "field": "selectedAddedLight",
+      "equals": true
+     },
+     "icon": "height"
+    },
+    {
+     "id": "added-light-z",
+     "kind": "slider",
+     "words": "Front / back",
+     "action": "look.added_light.z",
+     "valueKey": "addedLightZ",
+     "value": 0.8,
+     "min": -5,
+     "max": 5,
+     "step": 0.1,
+     "when": {
+      "field": "selectedAddedLight",
+      "equals": true
+     },
+     "icon": "front"
+    },
+    {
+     "id": "delete-added-light",
+     "kind": "button",
+     "words": "Delete light",
+     "action": "look.added_light.delete",
+     "when": {
+      "field": "selectedAddedLight",
+      "equals": true
+     },
+     "icon": "trash"
+    }
+   ],
+   "states": [
+    {
+     "id": "look",
+     "row": 26,
+     "values": {
+      "floorShadow": true,
+      "toonShading": false,
+      "skyPreset": "off",
+      "skyEnabled": false,
+      "cloudCoverage": 0,
+      "cloudsActive": false,
+      "sunHeight": 49,
+      "addedLights": [],
+      "hasAddedLights": false,
+      "selectedAddedLight": false,
+      "intensity": 1.6,
+      "direction": {
+       "x": 0.5,
+       "y": 0.8,
+       "z": 0.55
+      }
+     }
+    },
+    {
+     "id": "tools-look",
+     "row": 26,
+     "values": {
+      "floorShadow": true,
+      "toonShading": false,
+      "skyPreset": "off",
+      "skyEnabled": false,
+      "cloudCoverage": 0,
+      "cloudsActive": false,
+      "sunHeight": 49,
+      "addedLights": [],
+      "hasAddedLights": false,
+      "selectedAddedLight": false,
+      "intensity": 1.6,
+      "direction": {
+       "x": 0.5,
+       "y": 0.8,
+       "z": 0.55
+      }
+     }
+    },
+    {
+     "id": "look-sky-expanded",
+     "row": 26,
+     "values": {
+      "floorShadow": true,
+      "toonShading": false,
+      "skyPreset": "clear-day",
+      "skyEnabled": true,
+      "cloudCoverage": 0.45,
+      "cloudsActive": true,
+      "sunHeight": 49,
+      "addedLights": [],
+      "hasAddedLights": false,
+      "selectedAddedLight": false,
+      "intensity": 1.6,
+      "direction": {
+       "x": 0.5,
+       "y": 0.8,
+       "z": 0.55
+      }
+     }
+    },
+    {
+     "id": "look-added-light",
+     "row": 26,
+     "values": {
+      "floorShadow": true,
+      "toonShading": false,
+      "skyPreset": "off",
+      "skyEnabled": false,
+      "cloudCoverage": 0,
+      "cloudsActive": false,
+      "sunHeight": 49,
+      "addedLights": [
+       {
+        "id": 1,
+        "type": "bulb",
+        "label": "Light bulb",
+        "on": true,
+        "brightness": 1.4,
+        "color": "#ffaa55",
+        "x": -1.5,
+        "y": 1.2,
+        "z": 0.8
+       }
+      ],
+      "hasAddedLights": true,
+      "selectedAddedLight": true,
+      "addedLightOn": true,
+      "addedLightBrightness": 1.4,
+      "addedLightColor": "#ffaa55",
+      "addedLightX": -1.5,
+      "addedLightY": 1.2,
+      "addedLightZ": 0.8,
+      "intensity": 1.6,
+      "direction": {
+       "x": 0.5,
+       "y": 0.8,
+       "z": 0.55
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "studio-lights",
+   "title": "Studio light",
+   "icon": "studio-lamp",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "add:studio-lights",
+    "tools:studio-lights"
+   ],
+   "items": [
+    {
+     "id": "sky-linked",
+     "kind": "note",
+     "words": "Sky is on: this moves the sun too.",
+     "when": {
+      "field": "skyOn",
+      "equals": true
+     }
+    },
+    {
+     "id": "light-direction",
+     "kind": "field",
+     "words": "Light direction",
+     "visibleLabel": false,
+     "action": "studio.light.direction",
+     "valueKey": "direction",
+     "value": {
+      "x": 4.5,
+      "y": 7.5,
+      "z": 5
+     },
+     "widget": "light-direction"
+    },
+    {
+     "id": "light-from-view",
+     "kind": "button",
+     "words": "Light from this view",
+     "action": "studio.light.from_view",
+     "icon": "view",
+     "short": "From view"
+    },
+    {
+     "id": "colour",
+     "kind": "field",
+     "words": "Colour",
+     "action": "studio.light.colour",
+     "valueKey": "color",
+     "value": "#ffecd0",
+     "input": "color"
+    },
+    {
+     "id": "shadows",
+     "kind": "pills",
+     "words": "Shadows",
+     "action": "studio.light.softness",
+     "valueKey": "shadowSoftness",
+     "value": "soft",
+     "choices": [
+      {
+       "value": "hard",
+       "words": "Hard shadows",
+       "action": "studio.light.softness",
+       "icon": "shadow-hard",
+       "short": "Hard"
+      },
+      {
+       "value": "soft",
+       "words": "Soft shadows",
+       "action": "studio.light.softness",
+       "icon": "shadow-soft",
+       "short": "Soft"
+      }
+     ],
+     "labelHidden": true
+    },
+    {
+     "id": "brightness",
+     "kind": "slider",
+     "words": "Brightness",
+     "action": "studio.light.intensity",
+     "valueKey": "intensity",
+     "value": 1.6,
+     "min": 0.2,
+     "max": 2.5,
+     "step": 0.05,
+     "unit": "×",
+     "icon": "sun"
+    }
+   ],
+   "states": [
+    {
+     "id": "studio-lights",
+     "row": 44,
+     "values": {
+      "direction": {
+       "x": 4.5,
+       "y": 7.5,
+       "z": 5
+      },
+      "color": "#ffecd0",
+      "shadowSoftness": "soft",
+      "intensity": 1.6,
+      "preset": "studio",
+      "skyOn": false
+     }
+    },
+    {
+     "id": "tools-studio-lights",
+     "row": 44,
+     "values": {
+      "direction": {
+       "x": 4.5,
+       "y": 7.5,
+       "z": 5
+      },
+      "color": "#ffecd0",
+      "shadowSoftness": "soft",
+      "intensity": 1.6,
+      "preset": "studio",
+      "skyOn": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "title": "Tools",
+   "icon": "tools",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "brick:tools"
+   ],
+   "items": [
+    {
+     "id": "tools-pair",
+     "kind": "row-group",
+     "items": [
+      {
+       "id": "studio-lights",
+       "kind": "row",
+       "words": "Studio Lights",
+       "icon": "studio-lights",
+       "go": "tools-studio-lights",
+       "testId": "strip-lights",
+       "short": "Lights"
+      },
+      {
+       "id": "look",
+       "kind": "row",
+       "words": "Look",
+       "icon": "look",
+       "go": "tools-look",
+       "testId": "tools-look"
+      }
+     ],
+     "words": "Tools"
+    }
+   ],
+   "states": [
+    {
+     "id": "tools-list",
+     "row": 45,
+     "placement": "brick",
+     "anchor": "tools",
+     "values": {
+      "toolsPlaced": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "light-editor",
+   "title": "Light",
+   "icon": "bulb",
+   "surface": "menu",
+   "width": "normal",
+   "opensFrom": [
+    "canvas:light-dot"
+   ],
+   "items": [
+    {
+     "id": "on",
+     "kind": "switch",
+     "words": "Light on",
+     "action": "light.on",
+     "valueKey": "on",
+     "value": true,
+     "icon": "bulb"
+    },
+    {
+     "id": "bulb",
+     "kind": "switch",
+     "words": "Show bulb",
+     "action": "light.bulb",
+     "valueKey": "bulb",
+     "value": true,
+     "icon": "eye"
+    },
+    {
+     "id": "colour",
+     "kind": "field",
+     "words": "Colour",
+     "action": "light.colour",
+     "valueKey": "color",
+     "value": "#ffaa55",
+     "input": "color"
+    },
+    {
+     "id": "intensity",
+     "kind": "slider",
+     "words": "Intensity",
+     "action": "light.intensity",
+     "valueKey": "intensity",
+     "value": 50,
+     "min": 1,
+     "max": 100,
+     "step": 1,
+     "icon": "sun"
+    },
+    {
+     "id": "size",
+     "kind": "slider",
+     "words": "Size",
+     "action": "light.size",
+     "valueKey": "size",
+     "value": 33,
+     "min": 1,
+     "max": 100,
+     "step": 1,
+     "icon": "radius"
+    },
+    {
+     "id": "scale",
+     "kind": "slider",
+     "words": "Area",
+     "action": "light.scale",
+     "valueKey": "scale",
+     "value": 50,
+     "min": 1,
+     "max": 100,
+     "step": 1,
+     "icon": "width",
+     "when": {
+      "field": "hasSpread",
+      "equals": true
+     }
+    },
+    {
+     "id": "aim-turn",
+     "kind": "slider",
+     "words": "Turn",
+     "action": "light.aimTurn",
+     "valueKey": "aimTurn",
+     "value": 1,
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "icon": "compass",
+     "when": {
+      "field": "hasAim",
+      "equals": true
+     }
+    },
+    {
+     "id": "aim-tilt",
+     "kind": "slider",
+     "words": "Tilt",
+     "action": "light.aimTilt",
+     "valueKey": "aimTilt",
+     "value": 1,
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "icon": "rotate",
+     "when": {
+      "field": "hasAim",
+      "equals": true
+     }
+    },
+    {
+     "id": "shape",
+     "kind": "section",
+     "words": "More",
+     "items": [
+      {
+       "id": "softness",
+       "kind": "slider",
+       "words": "Soft",
+       "action": "light.softness",
+       "valueKey": "softness",
+       "value": 50,
+       "min": 1,
+       "max": 100,
+       "step": 1,
+       "icon": "blur"
+      },
+      {
+       "id": "glow",
+       "kind": "slider",
+       "words": "Glow",
+       "action": "light.glow",
+       "valueKey": "glow",
+       "value": 50,
+       "min": 1,
+       "max": 100,
+       "step": 1,
+       "icon": "glow-dot"
+      },
+      {
+       "id": "floor",
+       "kind": "slider",
+       "words": "Floor light",
+       "action": "light.floor",
+       "valueKey": "floor",
+       "value": 50,
+       "min": 1,
+       "max": 100,
+       "step": 1,
+       "icon": "floor"
+      }
+     ],
+     "collapsible": true
+    },
+    {
+     "id": "aim-at",
+     "kind": "button",
+     "words": "Aim at a point",
+     "action": "light.aimAt",
+     "icon": "target",
+     "when": {
+      "field": "hasAim",
+      "equals": true
+     }
+    },
+    {
+     "id": "copy",
+     "kind": "button",
+     "words": "Copy light",
+     "action": "light.copy",
+     "icon": "duplicate"
+    },
+    {
+     "id": "delete",
+     "kind": "button",
+     "words": "Delete light",
+     "action": "light.delete",
+     "icon": "trash"
+    }
+   ],
+   "states": [
+    {
+     "id": "light-editor-popup",
+     "row": 44,
+     "values": {
+      "on": true,
+      "color": "#ffaa55",
+      "intensity": 50,
+      "size": 33,
+      "scale": 33,
+      "hasScale": true,
+      "softness": 50,
+      "diffuse": 50,
+      "glow": 50,
+      "floor": 50,
+      "hasSpread": true,
+      "bulb": true,
+      "hasAim": true,
+      "aimTurn": 1,
+      "aimTilt": 1
+     }
+    }
+   ]
+  }
+ ]
+}
