@@ -1,0 +1,2518 @@
+<!doctype html>
+<html lang="en" data-tool="paper-rocket" data-single="true">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paper Rocket — Tactile Gizmo V2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #0c0d10;
+    --panel: #14171d;
+    --line: #2d333b;
+    --ink: #e6e8eb;
+    --dim: #9aa3ad;
+    --blue-disc: radial-gradient(circle at 45% 42%, var(--gz-accent-strong) 0%, #1d4ed8 48%, #162456 95%);
+    --slate-disc: radial-gradient(circle at 45% 42%, #1a1e27 0%, #151820 60%, #101217 100%);
+    --blue-glow: var(--gz-accent-glow);
+    --ax-y: #57ad83; /* Green Y (Elevation) */
+    --ax-x: #dd7285; /* Coral/Red X (Lateral) */
+    --ax-z: #8a80dd; /* Lavender/Blue Z (Depth) */
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 100vh;
+  }
+  body { min-height: 100svh; }
+  main {
+    width: 100%;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 12px;
+  }
+
+  /* Bottom Card: Single Gizmo Controller Card */
+  .gizmo-card {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    min-height: 360px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 0 54px;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid #c4d5ec;
+    outline-offset: 4px;
+  }
+  @media (max-width: 380px) {
+    .wheel-status-pill { font-size: 11px; padding-inline: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  /* The Controller Disc */
+  .disc-wrapper {
+    position: relative;
+    width: 236px;
+    height: 236px;
+    margin: 6px 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 45% 42%, #222630 0%, #1a1e27 60%, #12141a 100%);
+    border: 1px solid #2d333b;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.08), inset 0 0 25px rgba(0, 0, 0, 0.5);
+    touch-action: none;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .25s var(--ease);
+  }
+  .disc-wrapper.mode-3d {
+    background: radial-gradient(circle at 45% 42%, #242933 0%, #1c2029 65%, #13151c 100%);
+    border: 1px solid #333a47;
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.1), inset 0 0 25px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Center Group (Puck + 3D Petals) */
+  .center-group {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  /* Central White Puck */
+  .center-puck {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f8fafc 50%, #cbd5e1 100%);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 2px 2px rgba(255, 255, 255, 0.8), inset 0 -3px 6px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    font-weight: 800;
+    color: #0c0d10;
+    cursor: grab;
+    z-index: 25;
+    touch-action: none;
+    pointer-events: auto;
+    user-select: none;
+    will-change: transform;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 2px 2px rgba(255, 255, 255, 0.8), inset 0 -3px 6px rgba(0, 0, 0, 0.2);
+  }
+  .center-puck.dragging {
+    cursor: grabbing;
+    box-shadow: 0 0 35px rgba(255, 255, 255, 0.95), 0 12px 28px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Compact numeric readout that stays inside the 48px puck at every host scale. */
+  #puckDistanceText {
+    max-width: 36px;
+    overflow: hidden;
+    color: #0c0d10;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1 !important;
+    pointer-events: none;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* Concentric Reticle Dot (The Exact Center Eye from Original) */
+  .reticle-outer {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.22);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .reticle-inner {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #0f172a;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+  }
+
+  /* 3D Petal Axis Capsules (Green Y, Red X, Blue Z) */
+  .petals-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    display: none;
+    transition: opacity .15s ease;
+  }
+  .petals-layer.show {
+    display: block;
+    pointer-events: none;
+  }
+  .petal-btn {
+    position: absolute;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    pointer-events: auto;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    touch-action: none;
+    transition: transform .12s var(--ease), filter .12s var(--ease);
+  }
+  .petal-btn:hover { filter: brightness(1.2); transform: scale(1.06); }
+  .petal-btn:active { transform: scale(0.94); filter: brightness(0.9); }
+
+  /* Petal Green Y (Top, Vertical) */
+  .petal-y {
+    width: 20px;
+    height: 32px;
+    background: var(--ax-y);
+    top: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .petal-y:hover { transform: translateX(-50%) scale(1.06); }
+  .petal-y:active { transform: translateX(-50%) scale(0.94); }
+
+  /* Petal Red X (Left, Horizontal) */
+  .petal-x {
+    width: 32px;
+    height: 20px;
+    background: var(--ax-x);
+    left: -28px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .petal-x:hover { transform: translateY(-50%) scale(1.06); }
+  .petal-x:active { transform: translateY(-50%) scale(0.94); }
+
+  /* Petal Blue Z (Right, Horizontal) */
+  .petal-z {
+    width: 32px;
+    height: 20px;
+    background: var(--ax-z);
+    right: -28px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .petal-z:hover { transform: translateY(-50%) scale(1.06); }
+  .petal-z:active { transform: translateY(-50%) scale(0.94); }
+
+  /* Outer Rim Control Pills (Dark Charcoal/Slate) */
+  .disc-pill {
+    font: inherit;
+    color: #b6c3d5;
+    padding: 0;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(38, 38, 38, 0.85);
+    border: 1px solid rgba(64, 64, 64, 0.6);
+    color: #94a3b8;
+    cursor: pointer;
+    touch-action: none;
+    z-index: 30;
+    transition: background .15s var(--ease), transform .15s var(--ease), border-color .15s var(--ease);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  }
+  .disc-pill:hover {
+    background: rgba(55, 65, 81, 0.9);
+    border-color: rgba(100, 116, 139, 0.8);
+    color: #ffffff;
+    filter: brightness(1.15);
+  }
+  .disc-pill:active {
+    background: #333c4d;
+    filter: brightness(0.85);
+  }
+  .disc-pill.active {
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+    color: #0c0d10 !important;
+    box-shadow: 0 0 16px rgba(255, 255, 255, 0.7);
+  }
+  .disc-pill.active .pill-bar-h,
+  .disc-pill.active .pill-bar-v {
+    background: #0c0d10 !important;
+    opacity: 1 !important;
+  }
+
+  /* Stylized Pill Inner Glyphs */
+  .pill-bar-h {
+    width: 16px;
+    height: 5px;
+    background: currentColor;
+    border-radius: 999px;
+    opacity: 0.8;
+  }
+  .pill-bar-v {
+    width: 5px;
+    height: 16px;
+    background: currentColor;
+    border-radius: 999px;
+    opacity: 0.8;
+  }
+  .pill-dots {
+    display: flex;
+    gap: 2.5px;
+    align-items: center;
+  }
+  .pill-dots span {
+    width: 3.5px;
+    height: 3.5px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.85;
+  }
+
+  /* Pill Positions */
+  .pill-top {
+    top: 10px;
+    left: calc(50% - 22px);
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+  }
+  .pill-top:hover { filter: brightness(1.15); }
+  .pill-top:active { filter: brightness(0.85); }
+
+  .pill-right {
+    top: calc(50% - 22px);
+    right: 10px;
+    width: 24px;
+    height: 44px;
+    border-radius: 999px;
+  }
+  .pill-right:hover { filter: brightness(1.15); }
+  .pill-right:active { filter: brightness(0.85); }
+
+  .pill-left {
+    top: calc(50% - 22px);
+    left: 10px;
+    width: 24px;
+    height: 44px;
+    border-radius: 999px;
+  }
+  .pill-left:hover { filter: brightness(1.15); }
+  .pill-left:active { filter: brightness(0.85); }
+
+  /* MODE 2: Radial Scrubber Dial */
+  .dial-layer {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    touch-action: none;
+    cursor: pointer;
+  }
+  .dial-layer.show {
+    display: flex;
+  }
+  .dial-ticks-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .dial-tick {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 9px;
+    border-radius: 999px;
+    background: rgba(75, 85, 99, 0.55);
+    transform-origin: 50% 0;
+    margin-left: -1px;
+    margin-top: 0;
+    transition: background .12s, box-shadow .12s;
+  }
+  .dial-tick.active {
+    background: #ffffff;
+    box-shadow: 0 0 7px rgba(255, 255, 255, 0.9);
+  }
+  .dial-hub {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0c0d10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 2px 2px rgba(255, 255, 255, 0.95), inset 0 -3px 6px rgba(0, 0, 0, 0.15);
+    font-family: 'Geist Mono', monospace;
+    font-weight: 800;
+    user-select: none;
+    cursor: pointer;
+    z-index: 25;
+    transition: transform .12s var(--ease);
+  }
+  .dial-hub:active {
+    transform: scale(0.96);
+  }
+  .dial-hub-val {
+    font-size: 15px;
+    line-height: 1;
+    color: #0c0d10;
+  }
+  .dial-hub-sep {
+    width: 20px;
+    height: 1.5px;
+    background: #cbd5e1;
+    margin: 3px 0;
+  }
+  .dial-hub-max {
+    font-size: 11px;
+    line-height: 1;
+    color: #64748b;
+    font-weight: 600;
+  }
+
+  /* MODE 3: 3D Sphere Trackball */
+  .trackball-layer {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    touch-action: none;
+  }
+  .trackball-layer.show {
+    display: flex;
+  }
+  .trackball-socket {
+    position: relative;
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    background: #09090b;
+    border: 2px solid #27272a;
+    box-shadow: inset 0 6px 20px rgba(0, 0, 0, 0.95), 0 6px 16px rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: grab;
+  }
+  .trackball-socket:active, .trackball-socket.dragging {
+    cursor: grabbing;
+  }
+  #trackballCanvas {
+    width: 124px;
+    height: 124px;
+    display: block;
+    border-radius: 50%;
+  }
+
+  /* Dynamic Footer Status Readout Pill */
+  .wheel-status-pill {
+    margin-top: 14px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(22, 27, 34, 0.9);
+    border: 1px solid rgba(64, 75, 92, 0.6);
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    transition: opacity .15s ease, transform .15s ease;
+    user-select: none;
+  }
+
+  /* Floating Bottom-Right Action Button: 3D Axis Tripod Space Switcher */
+  .action-space-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 34px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid #374151;
+    background: #1f242c;
+    color: #94a3b8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    z-index: 15;
+    transition: background .15s var(--ease), transform .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+  }
+  .action-space-btn:hover {
+    background: #2a313d;
+    border-color: #4f5a6b;
+    color: #ffffff;
+  }
+  .action-space-btn:active {
+    transform: scale(0.94);
+  }
+  .action-space-btn.active-3d {
+    background: #ffffff;
+    color: #0c0d10;
+    border-color: #ffffff;
+    box-shadow: 0 4px 16px rgba(255, 255, 255, 0.35);
+  }
+
+  /* Floating Live Delta HUD */
+  #deltaHud {
+    position: fixed;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0c0d10;
+    font-family: 'Geist Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    gap: 8px;
+    z-index: 100;
+    pointer-events: none;
+  }
+  #deltaHud.show { display: flex; animation: popDelta .15s var(--ease); }
+  @keyframes popDelta {
+    from { opacity: 0; transform: translate(-50%, -6px) scale(0.95); }
+    to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  }
+
+  /* 4-Way Cardinal Axis Lock HUD - Disabled to prevent unwanted circular overlay */
+  #snapCrossHud {
+    display: none !important;
+  }
+
+  /* Paper Rockets Camera Sequence / Timeline Bar (WorkBottomFloating) */
+  .timeline-bar {
+    max-width: 600px;
+    margin: 12px auto 0;
+    background: #14171d;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+  .timeline-bar.show { display: flex; animation: slideDown .2s var(--ease); }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .timeline-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .timeline-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #c1cad7;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .timeline-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ctrl-btn {
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid #374151;
+    background: #1f2937;
+    color: #e6e8eb;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: background .15s var(--ease), transform .15s var(--ease);
+  }
+  .ctrl-btn:hover { background: #2d3748; }
+  .ctrl-btn:active { transform: scale(0.95); }
+  .ctrl-btn.primary { background: var(--gz-accent-strong); border-color: var(--gz-accent); color: #fff; }
+
+  .track-wrapper {
+    position: relative;
+    width: 100%;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  .track-rail {
+    position: absolute;
+    left: 0; right: 0;
+    height: 6px;
+    background: #232a35;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .track-progress {
+    height: 100%;
+    width: 0%;
+    background: var(--gz-accent);
+    transition: width .05s linear;
+  }
+  .track-shot-marker {
+    position: absolute;
+    width: 4px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--gz-accent-soft);
+    transform: translate(-50%, -50%);
+    top: 50%;
+    pointer-events: none;
+  }
+  .track-cursor {
+    position: absolute;
+    width: 32px;
+    height: 14px;
+    border-radius: 7px;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    transform: translate(-50%, -50%);
+    top: 50%;
+    left: 0%;
+    cursor: grab;
+    z-index: 10;
+  }
+  .shots-list {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 2px 0 4px;
+  }
+  .shot-chip {
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #1a202c;
+    border: 1px solid #374151;
+    font-size: 11px;
+    font-weight: 500;
+    color: #c1cad7;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .shot-chip.active {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: var(--gz-accent);
+    color: var(--gz-accent-soft);
+    font-weight: 600;
+  }
+
+</style>
+<!-- EDIT COLOURS AND LOOK HERE: theme.css (loaded last, wins over the styles above) -->
+<script>document.write('<link rel="stylesheet" href="./theme.css'+location.search+'">')</script>
+<script>document.write('<link rel="stylesheet" href="./wheel.css'+location.search+'">')</script>
+</head>
+<body>
+
+<main>
+  <!-- Backing elements retained for the original scene and engine handlers. -->
+  <div hidden aria-hidden="true" id="sandboxSupport">
+    <div id="sceneCard"><canvas id="glCanvas"></canvas></div>
+    <span id="camAngleTag"></span><span id="zoomReadout"></span><span id="objPosReadout"></span>
+    <button id="btnResetScene" tabindex="-1"></button>
+    <button id="btnModeDraw" tabindex="-1"></button>
+    <button id="btnFlatScreen" tabindex="-1"></button><button id="btn3DWorld" tabindex="-1"></button>
+    <span id="rowTag"></span>
+  </div>
+
+  <!-- Bottom Card: Gizmo Controller Card -->
+  <section class="gizmo-card" id="gizmoCard" aria-label="Paper Rockets gizmo">
+
+    <!-- The Controller Disc -->
+    <div class="disc-wrapper" id="discWrapper">
+      <!-- MODE 1: Center Interactive Cluster (Joystick & 3D Petals) -->
+      <div class="center-group" id="centerGroup">
+        <!-- 3D Petal Capsules (Green Y, Red X, Blue Z) -->
+        <div class="petals-layer" id="petalsLayer">
+          <!-- Petal Green Y (Top) -->
+          <button class="petal-btn petal-y" id="petalY" title="Y Axis: Drag to move elevation, tap to step"></button>
+          <!-- Petal Red X (Left) -->
+          <button class="petal-btn petal-x" id="petalX" title="X Axis: Drag to move lateral, tap to step"></button>
+          <!-- Petal Blue Z (Right) -->
+          <button class="petal-btn petal-z" id="petalZ" title="Z Axis: Drag to move depth, tap to step"></button>
+        </div>
+
+        <!-- Center Glowing White Puck -->
+        <div class="center-puck" id="centerPuck" title="Center puck: Drag to move">
+          <div class="reticle-outer" id="reticleGraphic">
+            <div class="reticle-inner"></div>
+          </div>
+          <span id="puckDistanceText" style="display:none;">0mm</span>
+        </div>
+      </div>
+
+      <!-- MODE 2: Radial Scrubber Dial Layer -->
+      <div class="dial-layer" id="wheelDialLayer">
+        <div class="dial-ticks-container" id="dialTicksContainer"></div>
+        <div class="dial-hub" id="dialHub" title="Radial Scrubber Dial: Drag around circle to resize">
+          <span class="dial-hub-val" id="dialHubVal">14</span>
+          <div class="dial-hub-sep"></div>
+          <span class="dial-hub-max">50</span>
+        </div>
+      </div>
+
+      <!-- MODE 3: 3D Sphere Trackball Layer -->
+      <div class="trackball-layer" id="trackballLayer">
+        <div class="trackball-socket" id="trackballSocket" title="3D Sphere Trackball: Roll to turn object">
+          <canvas id="trackballCanvas" width="124" height="124"></canvas>
+        </div>
+      </div>
+
+      <!-- Outer Pills on Disc Rim (Clean Monochrome Line-Art) -->
+      <!-- Top Pill: Toggle Number Scrubber Dial (—) -->
+      <button type="button" class="disc-pill pill-top" id="pillTop" title="Top Pill: Toggle Number Scrubber Dial (—)">
+        <div class="pill-bar-h"></div>
+        <svg class="pill-lock" viewBox="0 0 24 24" aria-hidden="true"><path class="pill-lock-body" d="M6 11h12a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 18 21H6a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 6 11Z"/><path class="pill-lock-arc-shut" d="M8 11V8a4 4 0 0 1 8 0v3"/><path class="pill-lock-arc-open" d="M8 11V8a4 4 0 0 1 7.6-1.7"/></svg></button>
+
+      <!-- Right Pill: Toggle 3D Sphere Trackball (|) -->
+      <button type="button" class="disc-pill pill-right" id="pillRight" title="Right Pill: Toggle 3D Sphere Trackball (|)">
+        <div class="pill-bar-v"></div></button>
+
+      <!-- Left Pill: Camera Home / Screen Roll (⟲) -->
+      <button type="button" class="disc-pill pill-left" id="pillLeft" title="Left Pill: Camera Home / Reset View (⟲)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Dynamic Footer Status Readout Pill (from PaperRocketsTactileWheel) -->
+    <div class="wheel-status-pill" id="wheelStatusPill">
+      <span id="wheelStatusText">Flat Screen · Drag white ball to pan</span>
+    </div>
+
+    <!-- Floating Bottom-Right Button: 3D Coordinate Frame Tripod Icon (Space Switcher) -->
+    <button class="action-space-btn" id="btnSpaceIconToggle" aria-label="Switch coordinate space" title="Toggle Coordinate Space (Flat Screen / 3D World)">
+      <svg id="spaceIconSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 12V4" />
+        <path d="M9 7l3-3 3 3" />
+        <path d="M12 12l-7 6" />
+        <path d="M5 14v4h4" />
+        <path d="M12 12l7 6" />
+        <path d="M19 14v4h-4" />
+      </svg>
+    </button>
+  </section>
+
+  <!-- Paper Rockets Camera Sequence / Timeline Bar (WorkBottomFloating) -->
+  <section class="timeline-bar" id="timelineBar">
+    <div class="timeline-header">
+      <div class="timeline-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polygon points="10 8 16 12 10 16 10 8"/>
+        </svg>
+        <span>Camera Sequence Player</span>
+      </div>
+      <div class="timeline-controls">
+        <button class="ctrl-btn" id="btnSeqSpeed">1x</button>
+        <button class="ctrl-btn" id="btnSeqPrev" title="Previous Keyframe">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="ctrl-btn primary" id="btnSeqPlay" title="Play / Pause Animation">
+          <span id="playIcon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </span>
+          <span id="playLabel">Play</span>
+        </button>
+        <button class="ctrl-btn" id="btnSeqNext" title="Next Keyframe">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btnSeqLoop" title="Loop Mode">Loop</button>
+        <button class="ctrl-btn" id="btnSeqAddShot" title="Capture Current View">Add Shot</button>
+      </div>
+    </div>
+
+    <!-- Scrubber Track -->
+    <div class="track-wrapper" id="trackWrapper">
+      <div class="track-rail">
+        <div class="track-progress" id="trackProgress"></div>
+      </div>
+      <div id="trackMarkers"></div>
+      <div class="track-cursor" id="trackCursor"></div>
+    </div>
+
+    <!-- Shots List Chips -->
+    <div class="shots-list" id="shotsList"></div>
+    <div class="seq-edit" id="seqEdit" style="display:none;gap:6px;margin-top:6px">
+      <button class="ctrl-btn" id="btnSeqReplace" title="Replace the selected shot with the current view">Replace</button>
+      <button class="ctrl-btn" id="btnSeqEarlier" title="Move the selected shot earlier">Earlier</button>
+      <button class="ctrl-btn" id="btnSeqLater" title="Move the selected shot later">Later</button>
+      <button class="ctrl-btn" id="btnSeqDelete" title="Delete the selected shot">Delete</button>
+    </div>
+  </section>
+</main>
+
+<!-- Floating Live Delta HUD -->
+<div id="deltaHud">0.00m</div>
+
+<!-- Three.js ES Module + Z Draw V4 Bridge & Sequence Imports -->
+<script src="/viewer-bridge.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { ZDrawEngineBridge } from './ZDrawEngineBridge.js';
+import { createGizmoPort } from './GizmoPort.js';
+import { AtomicHistory, springStep, hapticPulse, parseNumeric, GizmoFunctions } from './GizmoFunctions.js';
+import { sequenceLength, poseAtFrame, advance, shotFrame, MOVE_FRAMES, HOLD_FRAMES } from './cameraSequence.js';
+import { buildPaperRocketsGeometry, buildRocketData } from './paperrocketsShapes.js';
+
+const T = THREE;
+
+
+  /* ─────────────────────────────────────────────────────────────
+     1. THREE.JS 3D SCENE SETUP
+     ───────────────────────────────────────────────────────────── */
+  const canvas = document.getElementById('glCanvas');
+  const sceneCard = document.getElementById('sceneCard');
+  const camAngleTag = document.getElementById('camAngleTag');
+  const zoomReadout = document.getElementById('zoomReadout');
+  const objPosReadout = document.getElementById('objPosReadout');
+  const deltaHud = document.getElementById('deltaHud');
+
+  // Demo preview renderer removed; the scene remains available to the engine hooks.
+
+  const scene = new T.Scene();
+  scene.fog = new T.Fog(0x0c0d10, 14, 40);
+
+  let camera = new T.PerspectiveCamera(40, (document.getElementById("gizmoCard").clientWidth || 380) / 240, 0.1, 100);
+
+  // Camera State
+  const cam = {
+    yaw: 0.0,      // Front view (+Z)
+    pitch: 0.18,   // Slight high angle
+    r: 5.5,
+    target: new T.Vector3(0, 0.4, 0)
+  };
+
+  function updateCamera() {
+    const cp = Math.cos(cam.pitch);
+    camera.position.set(
+      cam.target.x + cam.r * cp * Math.sin(cam.yaw),
+      cam.target.y + cam.r * Math.sin(cam.pitch),
+      cam.target.z + cam.r * cp * Math.cos(cam.yaw)
+    );
+    camera.lookAt(cam.target);
+    camera.updateMatrixWorld();
+
+    let angleName = 'Front (+z)';
+    const degY = ((cam.yaw * 180 / Math.PI) % 360 + 360) % 360;
+    const degP = cam.pitch * 180 / Math.PI;
+    if (degP > 70) angleName = 'Top (+y)';
+    else if (degP < -70) angleName = 'Bottom (-y)';
+    else if (degY >= 315 || degY < 45) angleName = 'Front (+z)';
+    else if (degY >= 45 && degY < 135) angleName = 'Right (+x)';
+    else if (degY >= 135 && degY < 225) angleName = 'Back (-z)';
+    else angleName = 'Left (-x)';
+
+    camAngleTag.innerHTML = `<b>Camera ${angleName}</b>`;
+    zoomReadout.textContent = `zoom ${cam.r.toFixed(1)}`;
+  }
+
+  function onResize() {
+    const w = document.getElementById("gizmoCard").clientWidth || 380;
+    const h = canvas.clientHeight || 240;
+    camera.aspect = w / h;
+    if (camera.isOrthographicCamera) { const extent = cam.r * Math.tan(T.MathUtils.degToRad(40)/2); camera.left=-extent*camera.aspect; camera.right=extent*camera.aspect; camera.top=extent; camera.bottom=-extent; }
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', onResize);
+
+  // Lighting
+  scene.add(new T.HemisphereLight(0xffffff, 0x14171d, 0.7));
+  const sun = new T.DirectionalLight(0xffffff, 0.9);
+  sun.position.set(5, 10, 7);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  scene.add(sun);
+
+  // Scene Floor Grid
+  const grid = new T.GridHelper(20, 20, 0x374151, 0x1a202c);
+  grid.position.y = -0.001;
+  scene.add(grid);
+
+  const floor = new T.Mesh(
+    new T.PlaneGeometry(30, 30),
+    new T.ShadowMaterial({ opacity: 0.4 })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  // Interactive 3D Guide Rays in Scene
+  let sceneGuideRay = null;
+  let scenePivotMarker = null;
+
+  function setSceneGuideRay(origin, dir, color) {
+    if (!sceneGuideRay) {
+      const extent = camera.far * 2;
+      const geo = new T.BufferGeometry().setFromPoints([new T.Vector3(0, -extent, 0), new T.Vector3(0, extent, 0)]);
+      const mat = new T.LineDashedMaterial({ color: 0xffffff, dashSize: 0.25, gapSize: 0.15, depthTest: false });
+      sceneGuideRay = new T.Line(geo, mat);
+      sceneGuideRay.computeLineDistances();
+      sceneGuideRay.renderOrder = 99;
+      scene.add(sceneGuideRay);
+    }
+    if (!dir) { sceneGuideRay.visible = false; return; }
+    sceneGuideRay.visible = true;
+    sceneGuideRay.material.color.set(color);
+    sceneGuideRay.position.copy(origin);
+    sceneGuideRay.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), dir.clone().normalize());
+  }
+
+  function setPivotMarkerVisible(visible, pos) {
+    if (!scenePivotMarker) {
+      const g = new T.Group();
+      const ringGeo = new T.RingGeometry(0.2, 0.24, 32);
+      const ringMat = new T.MeshBasicMaterial({ color: 0xf59e0b, side: T.DoubleSide, depthTest: false });
+      g.add(new T.Mesh(ringGeo, ringMat));
+      const crossGeo = new T.BufferGeometry().setFromPoints([
+        new T.Vector3(-0.35, 0, 0), new T.Vector3(0.35, 0, 0),
+        new T.Vector3(0, -0.35, 0), new T.Vector3(0, 0.35, 0),
+        new T.Vector3(0, 0, -0.35), new T.Vector3(0, 0, 0.35)
+      ]);
+      const crossMat = new T.LineBasicMaterial({ color: 0xf59e0b, depthTest: false });
+      g.add(new T.LineSegments(crossGeo, crossMat));
+      g.renderOrder = 100;
+      scenePivotMarker = g;
+      scene.add(scenePivotMarker);
+    }
+    scenePivotMarker.visible = visible;
+    if (visible && pos) scenePivotMarker.position.copy(pos);
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     2. ARTWORK MODELS: Paper Rocket Ribbon + Purple Sphere, or Walkman
+     ───────────────────────────────────────────────────────────── */
+  let activeModelGroup = new T.Group();
+  scene.add(activeModelGroup);
+  let managedModels = [activeModelGroup];
+  let functions = null;
+  let sculptMode=null,sculptRadius=1,sculptStrength=1;
+  let history = null;
+  let currentArtworkType = 'ribbon';
+
+  function buildPaperRocketRibbonArt() {
+    const group = new T.Group();
+    group.name = 'PaperRocketArt';
+
+    const curve = new T.CatmullRomCurve3([
+      new T.Vector3(-1.4, 0.2, -0.4),
+      new T.Vector3(-0.8, 1.1, 0.2),
+      new T.Vector3(0.0, 0.7, 0.5),
+      new T.Vector3(0.7, 1.3, -0.1),
+      new T.Vector3(1.4, 0.4, 0.3)
+    ]);
+    const tubeGeo = new T.TubeGeometry(curve, 64, 0.14, 16, false);
+    const tubeMat = new T.MeshStandardMaterial({
+      color: 0x14b8a6,
+      roughness: 0.3,
+      metalness: 0.15
+    });
+    const tube = new T.Mesh(tubeGeo, tubeMat);
+    tube.castShadow = true;
+    group.add(tube);
+
+    const sphereGeo = new T.SphereGeometry(0.55, 32, 32);
+    const sphereMat = new T.MeshStandardMaterial({
+      color: 0xa855f7,
+      roughness: 0.25,
+      metalness: 0.2
+    });
+    const sphere = new T.Mesh(sphereGeo, sphereMat);
+    sphere.position.set(-0.25, 0.65, 0.0);
+    sphere.castShadow = true;
+    group.add(sphere);
+
+    const torusGeo = new T.TorusGeometry(0.8, 0.04, 16, 64);
+    const torusMat = new T.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 });
+    const torus = new T.Mesh(torusGeo, torusMat);
+    torus.rotation.x = Math.PI / 3;
+    torus.position.set(-0.25, 0.65, 0.0);
+    group.add(torus);
+
+    return group;
+  }
+
+  function buildWalkmanArt() {
+    const group = new T.Group();
+    group.name = 'Walkman';
+
+    const bodyGeo = new T.BoxGeometry(1.6, 1.1, 0.55);
+    const bodyMat = new T.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.4, metalness: 0.2 });
+    const body = new T.Mesh(bodyGeo, bodyMat);
+    body.position.y = 0.55;
+    body.castShadow = true;
+    group.add(body);
+
+    const winGeo = new T.BoxGeometry(1.0, 0.6, 0.05);
+    const winMat = new T.MeshStandardMaterial({ color: 0x111827, roughness: 0.2 });
+    const win = new T.Mesh(winGeo, winMat);
+    win.position.set(0, 0.55, 0.28);
+    group.add(win);
+
+    const sGeo = new T.CylinderGeometry(0.14, 0.14, 0.06, 16);
+    const sMat = new T.MeshStandardMaterial({ color: 0xe0fbfc });
+    const s1 = new T.Mesh(sGeo, sMat);
+    s1.rotation.x = Math.PI / 2;
+    s1.position.set(-0.26, 0.55, 0.3);
+    group.add(s1);
+    const s2 = s1.clone();
+    s2.position.x = 0.26;
+    group.add(s2);
+
+    return group;
+  }
+
+  function setArtwork(type) {
+    currentArtworkType = type;
+    while(activeModelGroup.children.length > 0) {
+      activeModelGroup.remove(activeModelGroup.children[0]);
+    }
+    const model = (type === 'walkman') ? buildWalkmanArt() : buildPaperRocketRibbonArt();
+    activeModelGroup.add(model);
+    updateObjReadout();
+  }
+  setArtwork('ribbon');
+
+  // Universal Z Draw V4 Engine Bridge & Public API
+  // Prepared for a host, but deliberately disconnected in this package.
+  const bridge = new ZDrawEngineBridge(null, activeModelGroup, camera, {
+    autoDetect: false, autoAttach: false, emitToParent: false
+  });
+  window.bridge = bridge;
+  window.PaperRocketsGizmo = {
+    connectEngine: (eng) => bridge.setEngine(eng),
+    setTarget: (target) => bridge.setFallbackGroup(target, camera),
+    setMode: (mode) => setMode(mode),
+    bridge: bridge
+  };
+  // Existing explicit hook now targets the object actually used by the controls.
+  window.PaperRocketsGizmo.setTarget = target => {
+    if (!target?.isObject3D || !target.children) throw new TypeError('Expected a Three.js Object3D');
+    stopMotion();
+    activeModelGroup = target;
+    if (!managedModels.includes(target)) managedModels.push(target);
+    if (!target.parent) scene.add(target);
+    bridge.setFallbackGroup(target, camera);
+    syncDialFromModel();
+    pushHistory();
+  };
+
+  function updateObjReadout() {
+    const p = activeModelGroup.position;
+    objPosReadout.textContent = `Object pos x: ${p.x.toFixed(1)}, y: ${p.y.toFixed(1)}, z: ${p.z.toFixed(1)}`;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     3. TRANSFORM STATE & COORDINATE FRAMES
+     ───────────────────────────────────────────────────────────── */
+  let gizmoMode = 'flat';      // 'flat' or 'world'
+  let coordFrame = 'world';    // 'world' or 'local'
+  let editPivot = false;       // Pivot editing mode
+  let snapEnabled = true;      // Ground & axis snapping
+  let transformLocked = false; // Paper Rockets Lock: cardinal move, uniform scale, 15° rotation
+  let pivotOffset = new T.Vector3(0, 0, 0);
+
+  // Rotation mode reported by getStatus / set by setRotationMode: 'yaw', 'screen', 'pitch', 'cam'
+  const turnModes = ['yaw', 'screen', 'pitch', 'cam'];
+  let currentTurnIndex = 1;
+
+  // History is committed only after the complete gesture and inertia settle.
+  function pushHistory() { history?.requestCommit(); }
+  function undo() { stopMotion(); stopSeqAnimation(); history?.undo(); }
+  function redo() { stopMotion(); stopSeqAnimation(); history?.redo(); }
+
+  /* ─────────────────────────────────────────────────────────────
+     4. DIRECT CANVAS CAMERA ORBIT & 3D VECTOR RIBBON DRAWING
+     ───────────────────────────────────────────────────────────── */
+  let isOrbiting = false;
+  let orbitStartX = 0, orbitStartY = 0;
+  let startYaw = 0, startPitch = 0;
+
+  let isDrawMode = false;
+  const btnModeDraw = document.getElementById('btnModeDraw');
+  let activeDrawStroke = null;
+  let activeDrawPoints = [];
+  const drawPlane = new T.Plane();
+  const drawRaycaster = new T.Raycaster();
+  const drawPointer = new T.Vector2();
+
+  btnModeDraw.addEventListener('click', () => {
+    isDrawMode = !isDrawMode;
+    if (isDrawMode) {
+      btnModeDraw.classList.add('active');
+      btnModeDraw.textContent = 'Transform Gizmo';
+      btnModeDraw.style.background = 'rgba(20, 184, 166, 0.25)';
+      btnModeDraw.style.borderColor = 'rgba(20, 184, 166, 0.6)';
+      btnModeDraw.style.color = '#2dd4bf';
+      rowTag.textContent = 'DRAW 3D RIBBON MODE (DRAG CANVAS TO DRAW)';
+    } else {
+      btnModeDraw.classList.remove('active');
+      btnModeDraw.textContent = 'Draw 3D Ribbon';
+      btnModeDraw.style.background = '';
+      btnModeDraw.style.borderColor = '';
+      btnModeDraw.style.color = '';
+      rowTag.textContent = `PAPER ROCKET · ${gizmoMode.toUpperCase()} SCREEN`;
+    }
+  });
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (isDrawMode) {
+      canvas.setPointerCapture(e.pointerId);
+      const rect = canvas.getBoundingClientRect();
+      drawPointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      drawPointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+      const camDir = new T.Vector3();
+      camera.getWorldDirection(camDir);
+      drawPlane.setFromNormalAndCoplanarPoint(camDir.negate(), cam.target);
+
+      drawRaycaster.setFromCamera(drawPointer, camera);
+      const hit = new T.Vector3();
+      if (drawRaycaster.ray.intersectPlane(drawPlane, hit)) {
+        activeDrawPoints = [hit.clone()];
+        const geom = new T.BufferGeometry();
+        const mat = new T.MeshStandardMaterial({
+          color: 0x14b8a6,
+          roughness: 0.35,
+          metalness: 0.15,
+          side: T.DoubleSide
+        });
+        activeDrawStroke = new T.Mesh(geom, mat);
+        activeDrawStroke.castShadow = true;
+        activeModelGroup.add(activeDrawStroke);
+      }
+      return;
+    }
+
+    isOrbiting = true;
+    canvas.setPointerCapture(e.pointerId);
+    orbitStartX = e.clientX;
+    orbitStartY = e.clientY;
+    startYaw = cam.yaw;
+    startPitch = cam.pitch;
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (isDrawMode && activeDrawStroke) {
+      const rect = canvas.getBoundingClientRect();
+      drawPointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      drawPointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      drawRaycaster.setFromCamera(drawPointer, camera);
+      const hit = new T.Vector3();
+      if (drawRaycaster.ray.intersectPlane(drawPlane, hit)) {
+        const last = activeDrawPoints[activeDrawPoints.length - 1];
+        if (!last || last.distanceTo(hit) > 0.04) {
+          activeDrawPoints.push(hit.clone());
+          buildPaperRocketsGeometry(activeDrawStroke.geometry, activeDrawPoints, {
+            shape: 'RIBBON',
+            size: 0.14,
+            color: '#14b8a6',
+            opacity: 1
+          });
+        }
+      }
+      return;
+    }
+
+    if (!isOrbiting) return;
+    const dx = e.clientX - orbitStartX;
+    const dy = e.clientY - orbitStartY;
+    cam.yaw = startYaw - dx * 0.008;
+    cam.pitch = Math.max(-1.45, Math.min(1.45, startPitch + dy * 0.008));
+    updateCamera();
+  });
+
+  const endOrbit = (e) => {
+    if (isDrawMode && activeDrawStroke) {
+      try { canvas.releasePointerCapture(e.pointerId); } catch(err) {}
+      if (activeDrawPoints.length >= 2) {
+        buildPaperRocketsGeometry(activeDrawStroke.geometry, activeDrawPoints, {
+          shape: 'RIBBON',
+          size: 0.14,
+          color: '#14b8a6',
+          opacity: 1
+        });
+        pushHistory();
+        updateObjReadout();
+      } else if (activeDrawStroke) {
+        activeModelGroup.remove(activeDrawStroke);
+      }
+      activeDrawStroke = null;
+      activeDrawPoints = [];
+      return;
+    }
+
+    if (isOrbiting) {
+      isOrbiting = false;
+      try { canvas.releasePointerCapture(e.pointerId); } catch(err) {}
+    }
+  };
+  canvas.addEventListener('pointerup', endOrbit);
+  canvas.addEventListener('pointercancel', endOrbit);
+
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    cam.r = Math.max(2.0, Math.min(18.0, cam.r + e.deltaY * 0.005));
+    updateCamera();
+  }, { passive: false });
+
+  /* ─────────────────────────────────────────────────────────────
+     5. MODE SWITCHER: FLAT SCREEN VS 3D WORLD
+     ───────────────────────────────────────────────────────────── */
+  const btnFlatScreen = document.getElementById('btnFlatScreen');
+  const btn3DWorld = document.getElementById('btn3DWorld');
+  const btnSpaceIconToggle = document.getElementById('btnSpaceIconToggle');
+  const rowTag = document.getElementById('rowTag');
+  const discWrapper = document.getElementById('discWrapper');
+  const petalsLayer = document.getElementById('petalsLayer');
+  const petalX = document.getElementById('petalX');
+  const petalY = document.getElementById('petalY');
+  const petalZ = document.getElementById('petalZ');
+  const centerPuck = document.getElementById('centerPuck');
+  const reticleGraphic = document.getElementById('reticleGraphic');
+  const puckDistanceText = document.getElementById('puckDistanceText');
+
+  /* ─────────────────────────────────────────────────────────────
+     5. MODE SWITCHER & 3 INTERCHANGEABLE TOY SUB-MODES
+     ───────────────────────────────────────────────────────────── */
+  const centerGroup = document.getElementById('centerGroup');
+  const wheelDialLayer = document.getElementById('wheelDialLayer');
+  const dialTicksContainer = document.getElementById('dialTicksContainer');
+  const dialHub = document.getElementById('dialHub');
+  const dialHubVal = document.getElementById('dialHubVal');
+  const trackballLayer = document.getElementById('trackballLayer');
+  const trackballSocket = document.getElementById('trackballSocket');
+  const wheelStatusPill = document.getElementById('wheelStatusPill');
+  const wheelStatusText = document.getElementById('wheelStatusText');
+
+  const pillTop = document.getElementById('pillTop');
+  const pillRight = document.getElementById('pillRight');
+  const pillLeft = document.getElementById('pillLeft');
+
+  // Sub-Wheel Toy Mode: 'joystick' | 'dial' | 'ball'
+  let subWheelMode = 'joystick';
+
+  // Configurable Physics Settings (Adjustable via Long-Press Physics Modal)
+  const physicsSettings = {
+    rubberBandStiffness: 420,
+    rubberBandDamping: 24,
+    friction: 0.91,
+    vibrationStrength: 0.65,
+  };
+
+  function updateSubWheelModeUI() {
+    pillTop.classList.toggle('active', transformLocked && gizmoMode === 'flat');
+    pillTop.classList.toggle('is-lock', gizmoMode === 'flat');
+    pillTop.classList.toggle('is-locked', transformLocked && gizmoMode === 'flat');
+    pillRight.classList.remove('active');
+
+    if (subWheelMode === 'joystick') {
+      centerGroup.style.display = 'flex';
+      wheelDialLayer.classList.remove('show');
+      trackballLayer.classList.remove('show');
+      wheelStatusText.textContent = (gizmoMode === '3D')
+        ? '3D Trackball · Drag white ball to rotate'
+        : 'Flat Screen · Drag white ball to pan';
+    } else if (subWheelMode === 'dial') {
+      centerGroup.style.display = 'none';
+      wheelDialLayer.classList.add('show');
+      trackballLayer.classList.remove('show');
+      wheelStatusText.textContent = `Wheel Dial · Slide circle to change size (${dialVal} / 50)`;
+    } else if (subWheelMode === 'ball') {
+      centerGroup.style.display = 'none';
+      wheelDialLayer.classList.remove('show');
+      trackballLayer.classList.add('show');
+      wheelStatusText.textContent = '3D Sphere · Roll the ball to turn';
+    }
+  }
+
+  function setMode(mode) {
+    gizmoMode = mode;
+    if (mode === 'flat') {
+      btnFlatScreen.setAttribute('aria-pressed', 'true');
+      btn3DWorld.setAttribute('aria-pressed', 'false');
+      if (btnSpaceIconToggle) {
+        btnSpaceIconToggle.classList.remove('active-3d');
+        btnSpaceIconToggle.setAttribute('title', 'Switch to 3D World Space');
+      }
+      rowTag.textContent = 'PAPER ROCKET · FLAT SCREEN';
+      discWrapper.classList.remove('mode-3d');
+      petalsLayer.classList.add('show');
+      petalZ.style.display = 'block'; // Uniform scale handle in Flat Screen
+      petalY.style.display = 'block';
+      petalX.style.display = 'block';
+      centerPuck.title = 'Move in screen space';
+      petalX.title = 'Scale width';
+      petalY.title = 'Scale height';
+      petalZ.title = 'Scale uniformly';
+      pillLeft.title = 'Rotate in screen';
+      pillTop.title = 'Toggle transform lock';
+      pillRight.title = 'Unused in Flat mode';
+      reticleGraphic.style.display = 'flex';
+      puckDistanceText.style.display = 'none';
+    } else {
+      btnFlatScreen.setAttribute('aria-pressed', 'false');
+      btn3DWorld.setAttribute('aria-pressed', 'true');
+      if (btnSpaceIconToggle) {
+        btnSpaceIconToggle.classList.add('active-3d');
+        btnSpaceIconToggle.setAttribute('title', 'Switch to Flat Screen Space');
+      }
+      rowTag.textContent = 'PAPER ROCKET · 3D WORLD';
+      discWrapper.classList.add('mode-3d');
+      petalsLayer.classList.add('show');
+      petalZ.style.display = 'block'; // All 3 petals shown in 3D World
+      petalY.style.display = 'block';
+      petalX.style.display = 'block';
+      centerPuck.title = 'Free 3D trackball rotation';
+      petalX.title = 'Move on global X axis';
+      petalY.title = 'Move on global Y axis';
+      petalZ.title = 'Move on global Z axis';
+      pillLeft.title = 'Rotate global X axis';
+      pillTop.title = 'Rotate global Y axis';
+      pillRight.title = 'Rotate global Z axis';
+      reticleGraphic.style.display = 'flex';
+      puckDistanceText.style.display = 'none';
+    }
+    currentTurnIndex = mode === 'flat' ? 1 : 0;
+    updateSubWheelModeUI();
+  }
+
+  btnFlatScreen.addEventListener('click', () => setMode('flat'));
+  btn3DWorld.addEventListener('click', () => setMode('3D'));
+  if (btnSpaceIconToggle) {
+    btnSpaceIconToggle.addEventListener('click', () => {
+      setMode(gizmoMode === 'flat' ? '3D' : 'flat');
+    });
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     6. MODE 1: CENTER WHITE PUCK (Drag to Move in Flat or 3D)
+     ───────────────────────────────────────────────────────────── */
+  let isDraggingPuck = false;
+  let puckStartX = 0, puckStartY = 0;
+  let puckStartObjPos = new T.Vector3();
+  let puckLockAxis = null;
+  let puckVx = 0, puckVy = 0;
+  let puckLastTime = 0;
+  let puckFrictionAnim = null;
+  let puckSpringAnim = null;
+  let puckLastDx = 0, puckLastDy = 0;
+  let puckEmittedX = 0, puckEmittedY = 0;
+  let puckVisual = { x: 0, y: 0 };
+  function vibrate(kind) { return hapticPulse(navigator, physicsSettings.vibrationStrength, kind); }
+  function returnPuck() {
+    if (puckSpringAnim) cancelAnimationFrame(puckSpringAnim);
+    centerPuck.style.transition = 'none';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      centerPuck.style.transform = ''; puckVisual = {x:0,y:0}; return;
+    }
+    const sx={x:puckVisual.x,v:0}, sy={x:puckVisual.y,v:0}, scale={x:0.08,v:0};
+    let previous=performance.now();
+    const step=now=>{
+      const dt=(now-previous)/1000; previous=now;
+      springStep(sx,physicsSettings,dt);springStep(sy,physicsSettings,dt);springStep(scale,physicsSettings,dt);
+      puckVisual={x:sx.x,y:sy.x};
+      centerPuck.style.transform=`translate(${sx.x}px, ${sy.x}px) scale(${1+scale.x})`;
+      if(sx.x||sy.x||scale.x)puckSpringAnim=requestAnimationFrame(step);
+      else {puckSpringAnim=null;centerPuck.style.transform='';}
+    };
+    puckSpringAnim=requestAnimationFrame(step);
+  }
+
+  centerPuck.addEventListener('pointerdown', (e) => {
+    e.stopPropagation();
+    stopMotion();
+    isDraggingPuck = true;
+    centerPuck.setPointerCapture(e.pointerId);
+    centerPuck.classList.add('dragging');
+    centerPuck.style.transition = 'none';
+    if (petalsLayer) petalsLayer.style.opacity = '0';
+    puckStartX = e.clientX;
+    puckStartY = e.clientY;
+    puckLastTime = performance.now();
+    puckVx = 0;
+    puckVy = 0;
+    puckLastDx = 0; puckLastDy = 0;
+    puckEmittedX = 0; puckEmittedY = 0;
+    puckStartObjPos.copy(activeModelGroup.position);
+    puckLockAxis = null;
+    deltaHud.classList.add('show');
+    reticleGraphic.style.display = 'none';
+    puckDistanceText.textContent = '0mm';
+    puckDistanceText.style.display = 'inline';
+    if (puckFrictionAnim) cancelAnimationFrame(puckFrictionAnim);
+    vibrate('start');
+  });
+
+  centerPuck.addEventListener('pointermove', (e) => {
+    if (!isDraggingPuck) return;
+    const rawDx = e.clientX - puckStartX;
+    const rawDy = e.clientY - puckStartY;
+    let dx = rawDx;
+    let dy = rawDy;
+    const now = performance.now();
+    const dt = Math.max(1, now - puckLastTime);
+    const frameDx=dx-puckLastDx,frameDy=dy-puckLastDy;
+    puckVx = puckVx * 0.35 + ((dx - puckLastDx) / dt) * 16.67 * 0.65;
+    puckVy = puckVy * 0.35 + ((dy - puckLastDy) / dt) * 16.67 * 0.65;
+    puckLastTime = now;
+    puckLastDx=dx; puckLastDy=dy;
+
+    const rawDist = Math.hypot(rawDx, rawDy);
+    // Tactile elastic travel on the white puck (up to 32px)
+    const maxTravel = 32;
+    const visualDist = Math.min(maxTravel, rawDist * 0.75);
+    const visualX = rawDist > 0 ? (rawDx / rawDist) * visualDist : 0;
+    const visualY = rawDist > 0 ? (rawDy / rawDist) * visualDist : 0;
+    puckVisual={x:visualX,y:visualY};
+    centerPuck.style.transform = `translate(${visualX.toFixed(1)}px, ${visualY.toFixed(1)}px) scale(1.08)`;
+
+    if(sculptMode){
+      const right=new T.Vector3(),up=new T.Vector3();camera.matrixWorld.extractBasis(right,up,new T.Vector3());
+      const vector=right.multiplyScalar(frameDx*0.003).add(up.multiplyScalar(-frameDy*0.003));
+      const amount=sculptMode==='push'?sculptStrength:sculptMode==='inflate'?-frameDy*0.005*sculptStrength:Math.hypot(frameDx,frameDy)*0.01*sculptStrength;
+      functions.sculpt({mode:sculptMode,center:functions.pivotWorld().toArray(),radius:sculptRadius,strength:amount,vector:vector.toArray()});
+      wheelStatusText.textContent=sculptMode[0].toUpperCase()+sculptMode.slice(1)+' · Drag to sculpt';
+      deltaHud.textContent='Brush radius '+sculptRadius.toFixed(2)+' m';
+      return;
+    }
+    if (gizmoMode === 'flat') {
+      // Paper Rockets Lock chooses one cardinal axis and keeps it for the drag.
+      if (transformLocked && rawDist > 5) {
+        if (!puckLockAxis) { puckLockAxis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y'; vibrate('snap'); }
+        if (puckLockAxis === 'x') dy = 0;
+        else dx = 0;
+      }
+
+      const right = new T.Vector3();
+      const up = new T.Vector3();
+      camera.matrixWorld.extractBasis(right, up, new T.Vector3());
+
+      const scaleFactor = 0.003 * (cam.r / 5.5);
+      const moveVec = right.clone().multiplyScalar(dx * scaleFactor).add(up.clone().multiplyScalar(-dy * scaleFactor));
+      activeModelGroup.position.copy(puckStartObjPos).add(moveVec);
+      port.updateGesture({kind:'move-2d',dx:dx-puckEmittedX,dy:dy-puckEmittedY,locked:transformLocked});
+      puckEmittedX=dx; puckEmittedY=dy;
+
+      if (snapEnabled && Math.abs(activeModelGroup.position.y) < 0.08) {
+        activeModelGroup.position.y = 0;
+      }
+
+      updateObjReadout();
+      const mmDist = Math.round(rawDist * 0.4);
+      puckDistanceText.textContent = `${mmDist}mm`;
+      deltaHud.textContent = `dX: ${(dx * scaleFactor).toFixed(2)}m  dY: ${(-dy * scaleFactor).toFixed(2)}m | ${mmDist}mm`;
+      wheelStatusText.textContent = puckLockAxis
+        ? `Pan Flat Screen · Locked ${puckLockAxis.toUpperCase()} Axis (${mmDist}mm)`
+        : `Pan Flat Screen · ${mmDist}mm`;
+    } else {
+      // Paper Rockets's 3D center is a free trackball, not camera-plane translation.
+      functions.rotate('y',frameDx*0.007,'world');
+      functions.rotate('x',frameDy*0.007,'world');
+      port.updateGesture({kind:'trackball',dx:frameDx,dy:frameDy});
+      const mmDist = Math.round(rawDist * 0.4);
+      puckDistanceText.textContent = `${mmDist}mm`;
+      deltaHud.textContent = 'Free 3D Rotate';
+      wheelStatusText.textContent = '3D Trackball · Drag to rotate';
+    }
+  });
+
+  const endPuckDrag = (e) => {
+    if (isDraggingPuck) {
+      isDraggingPuck = false;
+      centerPuck.classList.remove('dragging');
+      returnPuck();
+      if (petalsLayer) petalsLayer.style.opacity = '1';
+      deltaHud.classList.remove('show');
+      reticleGraphic.style.display = 'flex';
+      puckDistanceText.style.display = 'none';
+      wheelStatusText.textContent = (gizmoMode === '3D')
+        ? '3D Trackball · Drag white ball to rotate'
+        : 'Flat Screen · Drag white ball to pan';
+      try { centerPuck.releasePointerCapture(e.pointerId); } catch(err) {}
+
+      if(sculptMode){puckVx=puckVy=0;pushHistory();return;}
+      // Friction momentum coasting
+      const friction = physicsSettings.friction;
+      let vx = puckVx * 0.008;
+      let vy = puckVy * 0.008;
+      if(puckLockAxis==='x')vy=0;
+      if(puckLockAxis==='y')vx=0;
+      vx=0;vy=0; // objects never coast after release (owner rule)
+      if(e.type==='pointercancel'){vx=0;vy=0;}
+
+      const stepPuckFriction = () => {
+        if (Math.hypot(vx, vy) < 0.002) {
+          puckFrictionAnim = null;
+          wheelStatusText.textContent = (gizmoMode === '3D')
+            ? '3D Trackball · Drag white ball to rotate'
+            : 'Flat Screen · Drag white ball to pan';
+          return;
+        }
+        vx *= friction;
+        vy *= friction;
+        const right = new T.Vector3();
+        const up = new T.Vector3();
+        camera.matrixWorld.extractBasis(right, up, new T.Vector3());
+        activeModelGroup.position.add(right.clone().multiplyScalar(vx).add(up.clone().multiplyScalar(-vy)));
+        if (snapEnabled && Math.abs(activeModelGroup.position.y) < 0.08) {
+          activeModelGroup.position.y = 0;
+        }
+        updateObjReadout();
+        puckFrictionAnim = requestAnimationFrame(stepPuckFriction);
+      };
+
+      if (Math.hypot(vx, vy) > 0.01) {
+        puckFrictionAnim = requestAnimationFrame(stepPuckFriction);
+      } else {
+        wheelStatusText.textContent = (gizmoMode === '3D')
+          ? '3D Trackball · Drag white ball to rotate'
+          : 'Flat Screen · Drag white ball to pan';
+      }
+      pushHistory();
+    }
+  };
+  centerPuck.addEventListener('pointerup', endPuckDrag);
+  centerPuck.addEventListener('pointercancel', endPuckDrag);
+
+  /* ─────────────────────────────────────────────────────────────
+     7. 3D PETAL CAPSULES (Green Y, Red X, Blue Z Drag & Taps)
+     ───────────────────────────────────────────────────────────── */
+  function setupPetal(id, axisName, dirVec, colorHex) {
+    const el = document.getElementById(id);
+    let isDragging = false;
+    let startPointer = { x: 0, y: 0 };
+    let startPos = new T.Vector3();
+    let startScale = new T.Vector3();
+    let startPivot = new T.Vector3();
+    let emittedValue = 0;
+    let emittedFactor = 1;
+    let moved = false;
+
+    el.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      stopMotion();
+      isDragging = true;
+      moved = false; startPivot.copy(pivotOffset);
+      el.setPointerCapture(e.pointerId);
+      startPointer = { x: e.clientX, y: e.clientY };
+      startPos.copy(activeModelGroup.position);
+      startScale.copy(activeModelGroup.scale);
+      emittedValue = 0;
+      emittedFactor = 1;
+      deltaHud.classList.add('show');
+      vibrate('start');
+
+      const targetDir = dirVec.clone();
+      setSceneGuideRay(activeModelGroup.position, targetDir, colorHex);
+    });
+
+    el.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - startPointer.x;
+      const dy = e.clientY - startPointer.y;
+
+      const targetDir = dirVec.clone();
+
+      const camRight = new T.Vector3();
+      const camUp = new T.Vector3();
+      camera.matrixWorld.extractBasis(camRight, camUp, new T.Vector3());
+
+      const screenAxisX = targetDir.dot(camRight);
+      const screenAxisY = -targetDir.dot(camUp);
+      moved ||= Math.hypot(dx,dy)>4;
+      const projectionLength=Math.hypot(screenAxisX,screenAxisY);
+      const projDelta = (projectionLength < 0.15 ? -dy : (dx*screenAxisX+dy*screenAxisY)/projectionLength) * 0.015 * (cam.r / 5.5);
+
+      const step = targetDir.clone().multiplyScalar(projDelta);
+
+      if (gizmoMode === 'flat') {
+        const factor = Math.max(0.02, Math.exp(projDelta * 0.35));
+        const semanticAxis = axisName === 'X' ? 'width' : axisName === 'Y' ? 'height' : 'uniform';
+        if (semanticAxis === 'width') activeModelGroup.scale.set(startScale.x*factor, transformLocked ? startScale.y*factor : startScale.y, transformLocked ? startScale.z*factor : startScale.z);
+        else if (semanticAxis === 'height') activeModelGroup.scale.set(transformLocked ? startScale.x*factor : startScale.x, startScale.y*factor, transformLocked ? startScale.z*factor : startScale.z);
+        else activeModelGroup.scale.copy(startScale).multiplyScalar(factor);
+        port.updateGesture({kind:'scale-2d',axis:semanticAxis,factor:factor/emittedFactor,locked:transformLocked});
+        emittedFactor=factor;
+        deltaHud.textContent = `${semanticAxis === 'uniform' ? 'Uniform' : semanticAxis}: ${factor.toFixed(2)}×${transformLocked ? ' · Locked' : ''}`;
+      } else if (editPivot) {
+        activeModelGroup.updateWorldMatrix(true,true);
+        const originWorld=activeModelGroup.localToWorld(startPivot.clone());
+        pivotOffset.copy(activeModelGroup.worldToLocal(originWorld.add(step)));
+        setPivotMarkerVisible(true, activeModelGroup.position.clone().add(pivotOffset));
+        deltaHud.textContent = `Pivot d${axisName}: ${projDelta.toFixed(2)}m`;
+      } else {
+        activeModelGroup.position.copy(startPos).add(step);
+        if (snapEnabled && axisName === 'Y' && Math.abs(activeModelGroup.position.y) < 0.08) {
+          activeModelGroup.position.y = 0;
+        }
+        updateObjReadout();
+        const sign = projDelta >= 0 ? '+' : '';
+        deltaHud.textContent = `d${axisName}: ${sign}${projDelta.toFixed(2)}m (${coordFrame.toUpperCase()})`;
+        wheelStatusText.textContent = `Petal ${axisName}: ${sign}${projDelta.toFixed(2)}m`;
+        port.updateGesture({kind:'move-axis',axis:axisName.toLowerCase(),distance:projDelta-emittedValue});
+        emittedValue=projDelta;
+      }
+    });
+
+    const endDrag = (e) => {
+      if (isDragging) {
+        isDragging = false;
+        if(!moved && e.type!=='pointercancel') {
+          if(editPivot) pivotOffset.copy(startPivot).addScaledVector(dirVec,0.01);
+          else if(gizmoMode==='3D') { functions.translate(axisName.toLowerCase(),0.01,'world'); port.updateGesture({kind:'move-axis',axis:axisName.toLowerCase(),distance:0.01}); }
+          vibrate('tick');
+        }
+        deltaHud.classList.remove('show');
+        setSceneGuideRay(null);
+        try { el.releasePointerCapture(e.pointerId); } catch(err) {}
+        wheelStatusText.textContent = (gizmoMode === '3D')
+          ? '3D Trackball · Drag white ball to rotate'
+          : 'Flat Screen · Drag white ball to pan';
+        pushHistory();
+      }
+    };
+    el.addEventListener('pointerup', endDrag);
+    el.addEventListener('pointercancel', endDrag);
+  }
+
+  setupPetal('petalY', 'Y', new T.Vector3(0, 1, 0), 0x57ad83);
+  setupPetal('petalX', 'X', new T.Vector3(1, 0, 0), 0xdd7285);
+  setupPetal('petalZ', 'Z', new T.Vector3(0, 0, 1), 0x8a80dd);
+
+  /* ─────────────────────────────────────────────────────────────
+     8. MODE 2: RADIAL SCRUBBER DIAL SETUP & INTERACTION
+     ───────────────────────────────────────────────────────────── */
+  const numDialTicks = 24;
+  const dialTicks = [];
+  let dialExactValue = 14;
+  let dialVal = 14; // Default value 14 / 50
+  let isDialDragging = false;
+  let dialCenter = { cx: 0, cy: 0 };
+  let dialLastAngle = 0;
+  let dialLastTime = 0;
+  let dialVelocity = 0;
+  let dialFrictionAnim = null;
+
+  for (let i = 0; i < numDialTicks; i++) {
+    const tick = document.createElement('div');
+    tick.className = 'dial-tick';
+    const deg = (i / numDialTicks) * 360;
+    tick.style.transform = `rotate(${deg}deg) translateY(-46px)`;
+    dialTicksContainer.appendChild(tick);
+    dialTicks.push(tick);
+  }
+
+  function updateDialUI(val, apply = true) {
+    const previousValue=dialVal;
+    dialExactValue = Math.max(1, Math.min(50, val));
+    dialVal = Math.max(1, Math.min(50, Math.round(val)));
+    if(apply && functions && dialVal!==previousValue)vibrate('tick');
+    dialHubVal.textContent = dialVal;
+    const activeDeg = (dialVal / 50) * 360;
+    dialTicks.forEach((t, i) => {
+      const deg = (i / numDialTicks) * 360;
+      t.classList.toggle('active', deg <= activeDeg);
+    });
+
+    // Scale object in 3D scene (14 is ~0.56x, 25 is 1.0x, 50 is 2.0x)
+    const scaleRatio = dialVal / 25;
+    if (apply) {
+      if(functions) functions.scale("uniform",dialVal/previousValue);
+      else activeModelGroup.scale.set(scaleRatio,scaleRatio,scaleRatio);
+    }
+  }
+  updateDialUI(14);
+
+  function handleDialPointer(e) {
+    const dx = e.clientX - dialCenter.cx;
+    const dy = e.clientY - dialCenter.cy;
+    let angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+    if (angle < 0) angle += 360;
+
+    const now = performance.now();
+    const dt = Math.max(1, now - dialLastTime);
+    let dAngle = angle - dialLastAngle;
+    if (dAngle > 180) dAngle -= 360;
+    if (dAngle < -180) dAngle += 360;
+
+    dialVelocity = dialVelocity * 0.3 + (dAngle / dt) * 16.67 * 0.7;
+    dialLastAngle = angle;
+    dialLastTime = now;
+
+    updateDialUI(dialExactValue + dAngle/360*50);
+
+    wheelStatusText.textContent = `Wheel Dial · ${dialVal} / 50 (${(dialVal / 25).toFixed(2)}x)`;
+    deltaHud.classList.add('show');
+    deltaHud.textContent = `Dial Size: ${dialVal} / 50 | Scale: ${(dialVal / 25).toFixed(2)}x`;
+  }
+
+  wheelDialLayer.addEventListener('pointerdown', (e) => {
+    e.stopPropagation();
+    stopMotion();
+    isDialDragging = true;
+    wheelDialLayer.setPointerCapture(e.pointerId);
+    const rect = wheelDialLayer.getBoundingClientRect();
+    dialCenter = { cx: rect.left + rect.width / 2, cy: rect.top + rect.height / 2 };
+    let angle = Math.atan2(e.clientY - dialCenter.cy, e.clientX - dialCenter.cx) * (180 / Math.PI) + 90;
+    if (angle < 0) angle += 360;
+    dialLastAngle = angle;
+    dialLastTime = performance.now();
+    dialVelocity = 0;
+    handleDialPointer(e);
+    vibrate('start');
+  });
+
+  wheelDialLayer.addEventListener('pointermove', (e) => {
+    if (isDialDragging) handleDialPointer(e);
+  });
+
+  const endDialDrag = (e) => {
+    if (isDialDragging) {
+      isDialDragging = false;
+      deltaHud.classList.remove('show');
+      try { wheelDialLayer.releasePointerCapture(e.pointerId); } catch(err) {}
+
+      // Friction momentum coasting
+      let vAngle = dialVelocity;
+      const friction = physicsSettings.friction;
+      vAngle=0; // objects never coast after release (owner rule)
+      const stepDialFriction = () => {
+        if (Math.abs(vAngle) < 0.25) {
+          dialFrictionAnim = null;
+          wheelStatusText.textContent = `Wheel Dial · Slide circle to change size (${dialVal} / 50)`;
+          return;
+        }
+        vAngle *= friction;
+        updateDialUI(dialExactValue + vAngle/360*50);
+        wheelStatusText.textContent = `Wheel Dial · ${dialVal} / 50 (${(dialVal / 25).toFixed(2)}x)`;
+        dialFrictionAnim = requestAnimationFrame(stepDialFriction);
+      };
+
+      if (Math.abs(vAngle) > 1.2) {
+        dialFrictionAnim = requestAnimationFrame(stepDialFriction);
+      } else {
+        wheelStatusText.textContent = `Wheel Dial · Slide circle to change size (${dialVal} / 50)`;
+      }
+      pushHistory();
+    }
+  };
+  wheelDialLayer.addEventListener('pointerup', endDialDrag);
+  wheelDialLayer.addEventListener('pointercancel', endDialDrag);
+
+  /* ─────────────────────────────────────────────────────────────
+     9. MODE 3: 3D SPHERE TRACKBALL SETUP & INTERACTION
+     ───────────────────────────────────────────────────────────── */
+  let trackballScene, trackballCamera, trackballRenderer, trackballSphereGroup;
+
+  function initTrackball() {
+    const tCanvas = document.getElementById('trackballCanvas');
+    trackballRenderer = new T.WebGLRenderer({ canvas: tCanvas, antialias: true, alpha: true });
+    trackballRenderer.setSize(124, 124);
+    trackballRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    trackballRenderer.toneMapping = T.ACESFilmicToneMapping;
+    trackballRenderer.toneMappingExposure = 1.0;
+
+    trackballScene = new T.Scene();
+    trackballCamera = new T.PerspectiveCamera(40, 1, 0.1, 100);
+    trackballCamera.position.set(0, 0, 4.2);
+
+    const amb = new T.AmbientLight(0xffffff, 0.9);
+    trackballScene.add(amb);
+    const d1 = new T.DirectionalLight(0xffffff, 2.2);
+    d1.position.set(3, 4, 4);
+    trackballScene.add(d1);
+    const d2 = new T.DirectionalLight(0x60a5fa, 1.1);
+    d2.position.set(-3, -2, -2);
+    trackballScene.add(d2);
+
+    trackballSphereGroup = new T.Group();
+    trackballScene.add(trackballSphereGroup);
+
+    // Ceramic marble sphere
+    const sphereRadius = 1.35;
+    const sphereGeom = new T.SphereGeometry(sphereRadius, 48, 48);
+    const sphereMat = new T.MeshStandardMaterial({
+      color: 0xf2ede6,
+      roughness: 0.38,
+      metalness: 0.04,
+    });
+    trackballSphereGroup.add(new T.Mesh(sphereGeom, sphereMat));
+
+    // 13 Distinct tactile grip dots
+    const dotGeom = new T.SphereGeometry(0.085, 20, 20);
+    const dotMat = new T.MeshStandardMaterial({
+      color: 0x56504a,
+      roughness: 0.5,
+      metalness: 0.12,
+    });
+    const dotCoords = [
+      [0, 0, 1], [0.6, 0.4, 0.7], [-0.6, 0.4, 0.7], [0, -0.7, 0.7],
+      [0.85, -0.3, 0.4], [-0.85, -0.3, 0.4], [0.7, 0.7, 0], [-0.7, 0.7, 0],
+      [0, 0.9, -0.4], [0, -0.9, -0.4], [0.7, -0.4, -0.6], [-0.7, -0.4, -0.6],
+      [0, 0, -1]
+    ];
+    dotCoords.forEach(([x, y, z]) => {
+      const v = new T.Vector3(x, y, z).normalize().multiplyScalar(sphereRadius * 0.98);
+      const dotMesh = new T.Mesh(dotGeom, dotMat);
+      dotMesh.position.copy(v);
+      trackballSphereGroup.add(dotMesh);
+    });
+  }
+  initTrackball();
+
+  let isRollingBall = false;
+  let ballLastX = 0, ballLastY = 0;
+  let ballVx = 0, ballVy = 0;
+  let ballLastTime = 0;
+  let ballFrictionAnim = null;
+
+  trackballSocket.addEventListener('pointerdown', (e) => {
+    e.stopPropagation();
+    if (ballFrictionAnim) cancelAnimationFrame(ballFrictionAnim);
+    stopMotion();
+    isRollingBall = true;
+    trackballSocket.setPointerCapture(e.pointerId);
+    trackballSocket.classList.add('dragging');
+    ballLastX = e.clientX;
+    ballLastY = e.clientY;
+    ballLastTime = performance.now();
+    ballVx = 0;
+    ballVy = 0;
+    deltaHud.classList.add('show');
+    vibrate(15);
+  });
+
+  trackballSocket.addEventListener('pointermove', (e) => {
+    if (!isRollingBall) return;
+    const now = performance.now();
+    const dt = Math.max(1, now - ballLastTime);
+    const dx = e.clientX - ballLastX;
+    const dy = e.clientY - ballLastY;
+    ballLastX = e.clientX;
+    ballLastY = e.clientY;
+    ballLastTime = now;
+
+    ballVx = ballVx * 0.35 + (dx / dt) * 16.67 * 0.65;
+    ballVy = ballVy * 0.35 + (dy / dt) * 16.67 * 0.65;
+
+    const rotSpeed = 0.007;
+    trackballSphereGroup.rotation.y += dx * rotSpeed;
+    trackballSphereGroup.rotation.x += dy * rotSpeed;
+
+    // Turn 3D object in scene
+    functions.rotate('y',dx*rotSpeed,coordFrame);
+    functions.rotate('x',dy*rotSpeed,coordFrame);
+
+    const degY = Math.round((activeModelGroup.rotation.y * 180 / Math.PI) % 360);
+    const degP = Math.round((activeModelGroup.rotation.x * 180 / Math.PI) % 360);
+    wheelStatusText.textContent = `Turning 3D · Yaw: ${degY}° Pitch: ${degP}°`;
+    deltaHud.textContent = `Turn Yaw: ${degY}°  Pitch: ${degP}°`;
+  });
+
+  const endBallDrag = (e) => {
+    if (isRollingBall) {
+      isRollingBall = false;
+      trackballSocket.classList.remove('dragging');
+      deltaHud.classList.remove('show');
+      try { trackballSocket.releasePointerCapture(e.pointerId); } catch(err) {}
+
+      // Object rotation stops immediately on release or cancellation.
+      if (ballFrictionAnim) cancelAnimationFrame(ballFrictionAnim);
+      ballFrictionAnim = null;
+      ballVx = 0;
+      ballVy = 0;
+      wheelStatusText.textContent = '3D Sphere · Roll the ball to turn';
+      pushHistory();
+    }
+  };
+  trackballSocket.addEventListener('pointerup', endBallDrag);
+  trackballSocket.addEventListener('pointercancel', endBallDrag);
+
+  /* ─────────────────────────────────────────────────────────────
+     10. OUTER RIM PILLS (Top: Dial, Right: Ball, Left: Reset, Bottom: Options)
+     ───────────────────────────────────────────────────────────── */
+  // The three rim pills keep the same shell: in 3D they are X/Y/Z rotation
+  // arcs; in Flat the left arc rotates and the top pill toggles Paper Rockets Lock.
+  let isRolling = false;
+  function setupRotationPill(pill, axis) {
+    let pointerId=null, startX=0, startY=0, startAngle=0, applied=0, moved=false;
+    pill.title = axis ? `Rotate ${axis.toUpperCase()} axis` : 'Rotate in screen';
+    pill.addEventListener('pointerdown', e=>{
+      e.stopPropagation(); stopMotion(); pointerId=e.pointerId; startX=e.clientX; startY=e.clientY; applied=0; moved=false; isRolling=true;
+      pill.setPointerCapture(e.pointerId);
+      const rect=discWrapper.getBoundingClientRect();
+      startAngle=Math.atan2(e.clientY-(rect.top+rect.height/2),e.clientX-(rect.left+rect.width/2));
+    });
+    pill.addEventListener('pointermove', e=>{
+      if(pointerId!==e.pointerId)return;
+      if(gizmoMode==='flat'&&pill!==pillLeft){
+        if(Math.hypot(e.clientX-startX,e.clientY-startY)>5)moved=true;
+        return;
+      }
+      if(Math.hypot(e.clientX-startX,e.clientY-startY)>5)moved=true;
+      if(!moved)return;
+      const rect=discWrapper.getBoundingClientRect();
+      const current=Math.atan2(e.clientY-(rect.top+rect.height/2),e.clientX-(rect.left+rect.width/2));
+      let total=Math.atan2(Math.sin(current-startAngle),Math.cos(current-startAngle));
+      if(gizmoMode==='flat'&&transformLocked)total=Math.round(total/(Math.PI/12))*(Math.PI/12);
+      const increment=total-applied; applied=total;
+      if(gizmoMode==='flat') {
+        functions.rotate(camera.getWorldDirection(new T.Vector3()),-increment);
+        port.updateGesture({kind:'rotate-2d',radians:increment,locked:transformLocked});
+      } else {
+        functions.rotate(axis,increment,'world');
+        port.updateGesture({kind:'rotate-axis',axis,radians:increment});
+      }
+      deltaHud.classList.add('show');
+      deltaHud.textContent=`Rotate ${(total*180/Math.PI).toFixed(1)}°${gizmoMode==='flat'&&transformLocked?' · Locked 15°':''}`;
+    });
+    const finish=e=>{
+      if(pointerId!==e.pointerId)return;
+      pointerId=null;isRolling=false;deltaHud.classList.remove('show');
+      try{pill.releasePointerCapture(e.pointerId);}catch{}
+      if(!moved&&pill===pillTop&&gizmoMode==='flat'){
+        transformLocked=!transformLocked;
+        pillTop.classList.toggle('active',transformLocked);
+        pillTop.classList.toggle('is-locked',transformLocked);
+        pillTop.setAttribute('aria-pressed',String(transformLocked));
+        wheelStatusText.textContent=transformLocked?'Flat Screen · Lock on':'Flat Screen · Lock off';
+        vibrate('tick');
+      }
+      pushHistory();
+    };
+    pill.addEventListener('pointerup',finish);
+    pill.addEventListener('pointercancel',finish);
+  }
+  setupRotationPill(pillLeft,'x');
+  setupRotationPill(pillTop,'y');
+  setupRotationPill(pillRight,'z');
+
+  document.getElementById('btnResetScene').addEventListener('click', () => {
+    stopMotion(); stopSeqAnimation(); functions.clearMirrors(); functions.symmetryAxes=[];
+    for(const model of managedModels) if(model!==activeModelGroup)model.parent?.remove(model);
+    managedModels=[activeModelGroup];
+    sculptMode=null;
+    controllerPosition={x:0,y:0};document.getElementById('gizmoCard').style.transform='';
+    window.frameElement?.dispatchEvent(new CustomEvent('gz-move-reset'));
+    cam.yaw=0;cam.pitch=0.18;cam.r=5.5;cam.target.set(0,0.4,0);
+    activeModelGroup.visible=true;activeModelGroup.position.set(0,0,0);
+    activeModelGroup.quaternion.identity();activeModelGroup.scale.setScalar(1);
+    pivotOffset.set(0,0,0);editPivot=false;coordFrame='world';snapEnabled=true;
+    Object.assign(physicsSettings,{rubberBandStiffness:420,rubberBandDamping:24,friction:0.91,vibrationStrength:0.65});
+    syncDialFromModel();setPivotMarkerVisible(false);
+    updateCamera();updateObjReadout();pushHistory();vibrate('start');
+  });
+
+  /* ─────────────────────────────────────────────────────────────
+     10. CAMERA SEQUENCE TIMELINE PLAYER (WorkBottomFloating)
+     ───────────────────────────────────────────────────────────── */
+  const timelineBar = document.getElementById('timelineBar');
+  const btnSeqPlay = document.getElementById('btnSeqPlay');
+  const playIcon = document.getElementById('playIcon');
+  const playLabel = document.getElementById('playLabel');
+  const btnSeqSpeed = document.getElementById('btnSeqSpeed');
+  const btnSeqLoop = document.getElementById('btnSeqLoop');
+  const btnSeqPrev = document.getElementById('btnSeqPrev');
+  const btnSeqNext = document.getElementById('btnSeqNext');
+  const btnSeqAddShot = document.getElementById('btnSeqAddShot');
+  const trackWrapper = document.getElementById('trackWrapper');
+  const trackProgress = document.getElementById('trackProgress');
+  const trackCursor = document.getElementById('trackCursor');
+  const trackMarkers = document.getElementById('trackMarkers');
+  const shotsList = document.getElementById('shotsList');
+
+  // The shot list belongs to the app (the project). It starts empty; the host pushes the real shots in.
+  const cameraShots = [];
+  const seqHost = { hooks: null };
+  function driveHost(pose){ try { seqHost.hooks && seqHost.hooks.applyPose && seqHost.hooks.applyPose(pose); } catch (err) { console.error(err); } }
+
+  let currentShotIndex = 0;
+  let isPlayingSeq = false;
+  let playAnimId = null;
+  let seqSpeed = 1.0;
+  let seqLoopMode = 'loop';
+  let seqFrame = 0;
+  let seqDir = 1;
+  let lastAnimTime = 0;
+
+  function renderShotsUI() {
+    shotsList.innerHTML = '';
+    trackMarkers.innerHTML = '';
+
+    const totalLen = sequenceLength(cameraShots.length);
+    btnSeqPlay.disabled = cameraShots.length < 2;
+    if (cameraShots.length < 2 && isPlayingSeq) stopSeqAnimation();
+    if (cameraShots.length < 2) {
+      const note = document.createElement('div');
+      note.className = 'shot-empty';
+      note.textContent = cameraShots.length === 0 ? 'No views yet. Move the view, then press Add Shot.' : 'Add one more view to play.';
+      shotsList.appendChild(note);
+    }
+    const edit = document.getElementById('seqEdit');
+    if (edit) edit.style.display = cameraShots.length ? 'flex' : 'none';
+
+    cameraShots.forEach((shot, i) => {
+      const chip = document.createElement('div');
+      chip.tabIndex=0;chip.setAttribute('role','button');
+      chip.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();jumpToShot(i);}});
+      chip.className = `shot-chip ${i === currentShotIndex ? 'active' : ''}`;
+      chip.textContent = shot.name;
+      chip.addEventListener('click', () => jumpToShot(i));
+      shotsList.appendChild(chip);
+
+      const f = shotFrame(i);
+      const pct = totalLen > 0 ? (f / totalLen) * 100 : 0;
+      const marker = document.createElement('div');
+      marker.className = 'track-shot-marker';
+      marker.style.left = `${pct}%`;
+      trackMarkers.appendChild(marker);
+    });
+
+    updateTimelineCursor();
+  }
+  renderShotsUI();
+
+  function updateTimelineCursor() {
+    const totalLen = sequenceLength(cameraShots.length);
+    const pct = totalLen > 0 ? (seqFrame / totalLen) * 100 : 0;
+    trackProgress.style.width = `${pct}%`;
+    trackCursor.style.left = `${pct}%`;
+  }
+
+  function jumpToShot(index) {
+    currentShotIndex = Math.max(0, Math.min(cameraShots.length - 1, index));
+    seqFrame = shotFrame(currentShotIndex);
+    const target = cameraShots[currentShotIndex];
+    if (!target) { renderShotsUI(); return; }
+    stopSeqAnimation();
+    driveHost(target);
+    cam.yaw = target.theta;
+    cam.pitch = Math.PI / 2 - target.phi;
+    cam.r = target.radius;
+    if (target.target) cam.target.set(target.target[0], target.target[1], target.target[2]);
+    updateCamera();
+    renderShotsUI();
+    pushHistory();
+  }
+
+  btnSeqPrev.addEventListener('click', () => jumpToShot(currentShotIndex - 1));
+  btnSeqNext.addEventListener('click', () => jumpToShot(currentShotIndex + 1));
+
+  btnSeqSpeed.addEventListener('click', () => {
+    if (seqSpeed === 1.0) seqSpeed = 2.0;
+    else if (seqSpeed === 2.0) seqSpeed = 0.5;
+    else seqSpeed = 1.0;
+    btnSeqSpeed.textContent = `${seqSpeed}x`;
+  });
+
+  btnSeqLoop.addEventListener('click', () => {
+    if (seqLoopMode === 'loop') {
+      seqLoopMode = 'pingpong';
+      btnSeqLoop.textContent = 'Ping-Pong';
+    } else if (seqLoopMode === 'pingpong') {
+      seqLoopMode = 'oneway';
+      btnSeqLoop.textContent = 'One-Way';
+    } else {
+      seqLoopMode = 'loop';
+      btnSeqLoop.textContent = 'Loop';
+    }
+  });
+
+  btnSeqAddShot.addEventListener('click', () => {
+    if (seqHost.hooks && seqHost.hooks.add) { seqHost.hooks.add(); vibrate(25); return; }
+    const num = cameraShots.length + 1;
+    cameraShots.push({
+      name: `Shot ${num}`,
+      theta: cam.yaw,
+      phi: Math.PI / 2 - cam.pitch,
+      radius: cam.r,
+      target: [cam.target.x, cam.target.y, cam.target.z]
+    });
+    currentShotIndex = cameraShots.length - 1;
+    seqFrame = shotFrame(currentShotIndex);
+    renderShotsUI();
+    pushHistory();
+    vibrate(25);
+  });
+
+  function startSeqAnimation() {
+    isPlayingSeq = true;
+    try { seqHost.hooks && seqHost.hooks.started && seqHost.hooks.started(); } catch (err) { console.error(err); }
+    playIcon.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
+    playLabel.textContent = 'Pause';
+    btnSeqPlay.classList.add('active');
+    lastAnimTime = performance.now();
+    playAnimId = requestAnimationFrame(stepAnim);
+  }
+
+  function stopSeqAnimation() {
+    isPlayingSeq = false;
+    pushHistory();
+    playIcon.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
+    playLabel.textContent = 'Play';
+    btnSeqPlay.classList.remove('active');
+    if (playAnimId) cancelAnimationFrame(playAnimId);
+  }
+
+  btnSeqPlay.addEventListener('click', () => {
+    if (isPlayingSeq) stopSeqAnimation();
+    else startSeqAnimation();
+  });
+
+  function stepAnim(now) {
+    if (!isPlayingSeq) return;
+    const dt = Math.min(0.1, (now - lastAnimTime) / 1000);
+    lastAnimTime = now;
+    const deltaFrames = dt * 60 * seqSpeed;
+    const totalLen = sequenceLength(cameraShots.length);
+
+    const adv = advance(seqFrame, seqDir, deltaFrames, totalLen, seqLoopMode);
+    seqFrame = adv.frame;
+    seqDir = adv.direction;
+
+    const pose = poseAtFrame(cameraShots, seqFrame);
+    if (pose) {
+      driveHost(pose);
+      cam.yaw = pose.theta;
+      cam.pitch = Math.PI / 2 - pose.phi;
+      cam.r = pose.radius;
+      if (pose.target) cam.target.set(pose.target[0], pose.target[1], pose.target[2]);
+      updateCamera();
+      updateTimelineCursor();
+
+      const step = HOLD_FRAMES + MOVE_FRAMES;
+      const activeIdx = Math.min(cameraShots.length - 1, Math.floor(seqFrame / step));
+      if (activeIdx !== currentShotIndex) {
+        currentShotIndex = activeIdx;
+        const chips = shotsList.querySelectorAll('.shot-chip');
+        chips.forEach((c, idx) => c.classList.toggle('active', idx === currentShotIndex));
+      }
+    }
+
+    if (adv.ended) {
+      stopSeqAnimation();
+    } else {
+      playAnimId = requestAnimationFrame(stepAnim);
+    }
+  }
+
+  const seekTimeline = (e) => {
+    const rect = trackWrapper.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const totalLen = sequenceLength(cameraShots.length);
+    seqFrame = pct * totalLen;
+    const pose = poseAtFrame(cameraShots, seqFrame);
+    if (pose) {
+      driveHost(pose);
+      cam.yaw = pose.theta;
+      cam.pitch = Math.PI / 2 - pose.phi;
+      cam.r = pose.radius;
+      if (pose.target) cam.target.set(pose.target[0], pose.target[1], pose.target[2]);
+      updateCamera();
+      updateTimelineCursor();
+      pushHistory();
+    }
+  };
+  let isTimelineDragging=false;
+  trackWrapper.addEventListener('pointerdown',e=>{stopSeqAnimation();isTimelineDragging=true;trackWrapper.setPointerCapture(e.pointerId);seekTimeline(e);});
+  trackWrapper.addEventListener('pointermove',e=>{if(isTimelineDragging)seekTimeline(e);});
+  for(const type of ['pointerup','pointercancel'])trackWrapper.addEventListener(type,e=>{isTimelineDragging=false;try{trackWrapper.releasePointerCapture(e.pointerId);}catch{}pushHistory();});
+
+  for (const [id, op] of [['btnSeqReplace', 'replace'], ['btnSeqDelete', 'remove'], ['btnSeqEarlier', 'earlier'], ['btnSeqLater', 'later']]) {
+    document.getElementById(id).addEventListener('click', () => {
+      const h = seqHost.hooks, i = currentShotIndex;
+      if (!cameraShots[i]) return;
+      stopSeqAnimation();
+      if (h && h[op]) { h[op](i); return; }
+      if (op === 'remove') cameraShots.splice(i, 1);
+      else if (op === 'earlier' && i > 0) { [cameraShots[i - 1], cameraShots[i]] = [cameraShots[i], cameraShots[i - 1]]; currentShotIndex = i - 1; }
+      else if (op === 'later' && i < cameraShots.length - 1) { [cameraShots[i + 1], cameraShots[i]] = [cameraShots[i], cameraShots[i + 1]]; currentShotIndex = i + 1; }
+      else if (op === 'replace') Object.assign(cameraShots[i], { theta: cam.yaw, phi: Math.PI / 2 - cam.pitch, radius: cam.r, target: [cam.target.x, cam.target.y, cam.target.z] });
+      currentShotIndex = Math.max(0, Math.min(cameraShots.length - 1, currentShotIndex));
+      seqFrame = Math.min(seqFrame, sequenceLength(cameraShots.length));
+      renderShotsUI();
+    });
+  }
+  // Host (app) API: the app's project owns the shots. The page only shows and plays them.
+  window.PaperRocketsGizmo.sequence = {
+    setHooks(h) { seqHost.hooks = h; },
+    setShots(list, selected) {
+      const wasPlaying = isPlayingSeq;
+      cameraShots.splice(0, cameraShots.length, ...list.map(v => ({ ...v, target: [...v.target] })));
+      if (Number.isInteger(selected)) currentShotIndex = selected;
+      currentShotIndex = Math.max(0, Math.min(cameraShots.length - 1, currentShotIndex));
+      seqFrame = Math.min(seqFrame, sequenceLength(cameraShots.length));
+      renderShotsUI();
+      if (wasPlaying && cameraShots.length < 2) stopSeqAnimation();
+    },
+    pause() { if (isPlayingSeq) stopSeqAnimation(); },
+    isPlaying() { return isPlayingSeq; },
+    getSelected() { return currentShotIndex; }
+  };
+
+  /* ─────────────────────────────────────────────────────────────
+     11. RENDER LOOP
+     ───────────────────────────────────────────────────────────── */
+  function preservePivot(worldBefore) {
+    activeModelGroup.updateMatrixWorld(true);
+    const worldAfter=functions.pivotWorld();
+    if(activeModelGroup.parent) {
+      activeModelGroup.parent.worldToLocal(worldBefore);
+      activeModelGroup.parent.worldToLocal(worldAfter);
+    }
+    activeModelGroup.position.add(worldBefore.sub(worldAfter));
+    activeModelGroup.updateMatrixWorld(true);
+  }
+  function stopMotion() {
+    for(const id of [puckFrictionAnim,ballFrictionAnim,dialFrictionAnim,puckSpringAnim])if(id)cancelAnimationFrame(id);
+    puckFrictionAnim=ballFrictionAnim=dialFrictionAnim=puckSpringAnim=null;
+    puckVx=puckVy=ballVx=ballVy=dialVelocity=0;
+    cameraFlight=null;
+    if(!isDraggingPuck){puckVisual={x:0,y:0};centerPuck.style.transform='';}
+    history?.settle(true);
+  }
+  function syncDialFromModel() {
+    const s=activeModelGroup.scale;
+    updateDialUI(Math.cbrt(Math.abs(s.x*s.y*s.z))*25,false);
+  }
+  function selectTarget(target) {
+    activeModelGroup=target;
+    bridge.setFallbackGroup(target,camera);
+  }
+  function captureDocument() {
+    managedModels.forEach(model=>model.updateMatrixWorld(true));
+    const serializeModel=model=>{
+      const json=model.toJSON(),geometries=new Map();
+      model.traverse(child=>{
+        if(!child.geometry)return;
+        // Parameterized Three.js primitives serialize their recipe, which loses
+        // sculpted vertices on restore. Store actual buffers for every shape.
+        const copy=child.geometry.clone();copy.uuid=child.geometry.uuid;
+        delete copy.parameters;copy.type='BufferGeometry';
+        geometries.set(copy.uuid,copy.toJSON());
+      });
+      if(geometries.size)json.geometries=[...geometries.values()];
+      return json;
+    };
+    return {
+      sculpt:{mode:sculptMode,radius:sculptRadius,strength:sculptStrength},
+      objects:managedModels.map(serializeModel), activeId:activeModelGroup.uuid,
+      camera:{yaw:cam.yaw,pitch:cam.pitch,radius:cam.r,target:cam.target.toArray(),projection:camera.isOrthographicCamera?'orthographic':'perspective',fov:camera.fov||perspectiveFov},
+      pivot:pivotOffset.toArray(),artwork:currentArtworkType,
+      physics:{...physicsSettings},coordinateFrame:coordFrame,editPivot,snapEnabled,
+      shots:cameraShots.map(shot=>({...shot,target:[...shot.target]})),shotIndex:currentShotIndex,
+      sequence:{frame:seqFrame,speed:seqSpeed,loop:seqLoopMode,direction:seqDir},
+      symmetry:[...functions.symmetryAxes]
+    };
+  }
+  function restoreDocument(snapshot) {
+    functions.clearMirrors();
+    managedModels.forEach(model=>model.parent?.remove(model));
+    const loader=new T.ObjectLoader();
+    managedModels=snapshot.objects.map(data=>loader.parse(data));
+    managedModels.forEach(model=>scene.add(model));
+    selectTarget(managedModels.find(o=>o.uuid===snapshot.activeId)||managedModels[0]);
+    Object.assign(cam,{yaw:snapshot.camera.yaw,pitch:snapshot.camera.pitch,r:snapshot.camera.radius});
+    cam.target.fromArray(snapshot.camera.target);pivotOffset.fromArray(snapshot.pivot);
+    if(snapshot.sculpt){sculptMode=snapshot.sculpt.mode;sculptRadius=snapshot.sculpt.radius;sculptStrength=snapshot.sculpt.strength;}
+    currentArtworkType=snapshot.artwork;Object.assign(physicsSettings,snapshot.physics);
+    coordFrame=snapshot.coordinateFrame;editPivot=snapshot.editPivot;snapEnabled=snapshot.snapEnabled;
+    cameraShots.splice(0,cameraShots.length,...snapshot.shots);
+    currentShotIndex=Math.min(snapshot.shotIndex,cameraShots.length-1);
+    if(snapshot.sequence){seqFrame=snapshot.sequence.frame;seqSpeed=snapshot.sequence.speed;seqLoopMode=snapshot.sequence.loop;seqDir=snapshot.sequence.direction;btnSeqSpeed.textContent=seqSpeed+'x';btnSeqLoop.textContent=seqLoopMode==='pingpong'?'Ping-Pong':seqLoopMode==='oneway'?'One-Way':'Loop';}
+    setProjectionInternal(snapshot.camera.projection,snapshot.camera.fov);
+    functions.setSymmetry(snapshot.symmetry);
+    syncDialFromModel();updateCamera();updateObjReadout();renderShotsUI();
+    setPivotMarkerVisible(editPivot,functions.pivotWorld());
+  }
+  let perspectiveFov=40;
+  let cameraFlight=null;
+  function setProjectionInternal(type,fov=perspectiveFov) {
+    if(!['perspective','orthographic'].includes(type))throw new TypeError('Expected perspective or orthographic');
+    if(!Number.isFinite(fov)||fov<10||fov>120)throw new RangeError('FOV must be 10–120 degrees');
+    perspectiveFov=fov;
+    const aspect=camera.aspect||1;
+    camera=type==='orthographic'?new T.OrthographicCamera(-1,1,1,-1,0.01,10000):new T.PerspectiveCamera(fov,aspect,0.01,10000);
+    camera.aspect=aspect;bridge.camera=camera;onResize();updateCamera();
+  }
+  functions=new GizmoFunctions({
+    getTarget:()=>activeModelGroup,getCamera:()=>camera,cam,pivot:pivotOffset,onCamera:updateCamera,
+    addObject:object=>{scene.add(object);managedModels.push(object);},onTarget:selectTarget,
+    onChange:()=>{updateObjReadout();}
+  });
+  function atomic(action) {
+    stopMotion();stopSeqAnimation();history?.commit();
+    const result=action();functions.syncMirrors();syncDialFromModel();history?.commit();return result;
+  }
+  const unitAxis=axis=>new T.Vector3(axis==='x'?1:0,axis==='y'?1:0,axis==='z'?1:0);
+  function flyToOrbitPoint(point, duration=280) {
+    if(!Array.isArray(point)||point.length!==3||!point.every(Number.isFinite))throw new TypeError('Point needs three finite numbers');
+    if(!Number.isFinite(duration)||duration<0||duration>3000)throw new RangeError('Duration must be 0–3000 ms');
+    stopMotion();stopSeqAnimation();history?.commit();
+    cameraFlight={start:performance.now(),duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:duration,from:cam.target.clone(),to:new T.Vector3(...point)};
+    functions.setPivotWorld(cameraFlight.to);pushHistory();
+  }
+  let controllerPosition={x:0,y:0},controllerDrag=null;
+  // Background dragging reuses the existing surface; stationary holds still
+  // open its existing physics menu. No new handle or layout is introduced.
+  discWrapper.addEventListener('pointerdown',event=>{
+    if(event.isPrimary===false||event.target!==discWrapper)return;
+    controllerDrag={pointerId:event.pointerId,x:event.clientX,y:event.clientY,start:{...controllerPosition},moved:false,lastSX:event.screenX,lastSY:event.screenY};
+    discWrapper.setPointerCapture(event.pointerId);
+  });
+  discWrapper.addEventListener('pointermove',event=>{
+    if(!controllerDrag||controllerDrag.pointerId!==event.pointerId)return;
+    const dx=event.clientX-controllerDrag.x,dy=event.clientY-controllerDrag.y;
+    if(Math.hypot(dx,dy)>8)controllerDrag.moved=true;
+    if(!controllerDrag.moved)return;
+    const x=controllerDrag.start.x+dx,y=controllerDrag.start.y+dy;
+    // Keep at least the disc's center reachable on the screen.
+    controllerPosition={x:Math.max(-window.innerWidth/2+32,Math.min(window.innerWidth/2-32,x)),y:Math.max(-window.innerHeight/2+32,Math.min(window.innerHeight/2-32,y))};
+    if(window.frameElement){
+      // Embedded in the app: the app moves the whole box (no clipping). Screen deltas are unaffected by the box moving.
+      const px=controllerDrag.lastSX??event.screenX,py=controllerDrag.lastSY??event.screenY;
+      window.frameElement.dispatchEvent(new CustomEvent('gz-move',{detail:{dx:event.screenX-px,dy:event.screenY-py}}));
+      controllerDrag.lastSX=event.screenX;controllerDrag.lastSY=event.screenY;
+      controllerPosition={x:0,y:0};
+    }else document.getElementById('gizmoCard').style.transform=`translate(${controllerPosition.x}px, ${controllerPosition.y}px)`;
+  });
+  for(const type of ['pointerup','pointercancel'])discWrapper.addEventListener(type,event=>{
+    if(controllerDrag?.pointerId!==event.pointerId)return;
+    controllerDrag=null;try{discWrapper.releasePointerCapture(event.pointerId);}catch{}
+  });
+  Object.assign(window.PaperRocketsGizmo,{
+    functions:{
+      translate:(axis,distance)=>atomic(()=>functions.translate(axis,distance,coordFrame)),
+      rotate:(axis,angle)=>atomic(()=>functions.rotate(axis,angle,coordFrame)),
+      scale:(axis,factor)=>atomic(()=>functions.scale(axis,factor)),
+      dropToGround:()=>atomic(()=>functions.dropToGround()),
+      faceCamera:()=>atomic(()=>functions.faceCamera()),
+      cardinalAlign:()=>atomic(()=>functions.cardinalAlign()),
+      duplicate:()=>atomic(()=>functions.duplicate().uuid),stamp:()=>atomic(()=>functions.stamp().uuid),
+      delete:()=>atomic(()=>{activeModelGroup.visible=false;}),
+      recenter:()=>atomic(()=>functions.recenter()),snapView:axis=>atomic(()=>functions.snapView(axis)),
+      setOrbitPoint:flyToOrbitPoint,
+      pickOrbitPoint:({x,y,width,height})=>{
+        if(![x,y,width,height].every(Number.isFinite)||width<=0||height<=0)throw new TypeError('Picking needs finite viewport coordinates and a positive size');
+        scene.updateMatrixWorld(true);const raycaster=new T.Raycaster();
+        raycaster.setFromCamera(new T.Vector2(x/width*2-1,1-y/height*2),camera);
+        const hit=raycaster.intersectObjects(managedModels.filter(o=>o.visible),true)[0];
+        if(!hit)return null;flyToOrbitPoint(hit.point.toArray());return hit.point.toArray();
+      },
+      orbit:(yaw,pitch)=>atomic(()=>{
+        if(![yaw,pitch].every(Number.isFinite))throw new TypeError('Orbit deltas must be finite');
+        cam.yaw+=yaw;cam.pitch=Math.max(-Math.PI/2+0.00001,Math.min(Math.PI/2-0.00001,cam.pitch+pitch));updateCamera();
+      }),
+      setProjection:(type,fov)=>atomic(()=>setProjectionInternal(type,fov)),
+      setSymmetry:axes=>atomic(()=>functions.setSymmetry(axes)),
+      mirrorDuplicate:axes=>atomic(()=>{
+        if(!Array.isArray(axes)||axes.some(a=>!['x','y','z'].includes(a)))throw new TypeError('Expected axes');
+        const copy=functions.stamp();for(const axis of new Set(axes))copy.scale[axis]*=-1;return copy.uuid;
+      }),
+      sculpt:brush=>atomic(()=>functions.sculpt(brush)),
+      setSculptMode:(mode,brush={})=>atomic(()=>{
+        if(mode!==null&&!['push','pinch','inflate','smooth'].includes(mode))throw new TypeError('Invalid sculpt mode');
+        const bounds=new T.Box3().setFromObject(activeModelGroup);
+        const radius=brush.radius??Math.max(0.01,bounds.getSize(new T.Vector3()).length()*0.35),strength=brush.strength??1;
+        if(!Number.isFinite(radius)||radius<=0||!Number.isFinite(strength)||strength<=0||strength>10)throw new RangeError('Invalid brush radius or strength');
+        sculptMode=mode;sculptRadius=radius;sculptStrength=strength;
+        subWheelMode='joystick';updateSubWheelModeUI();
+        if(mode)wheelStatusText.textContent=mode[0].toUpperCase()+mode.slice(1)+' · Drag white ball to sculpt';
+      }),
+      numeric:({kind,axis,value})=>atomic(()=>{
+        const amount=parseNumeric(value,kind);
+        if(kind==='distance')functions.translate(axis,amount,coordFrame);
+        else if(kind==='scale')functions.scale(axis||'uniform',amount);
+        else functions.rotate(axis==='screen'?camera.getWorldDirection(new T.Vector3()):axis,amount,coordFrame);
+      }),
+      setPhysics:settings=>atomic(()=>{
+        const limits={rubberBandStiffness:[100,800],rubberBandDamping:[10,60],friction:[0.7,0.98],vibrationStrength:[0,1]};
+        for(const [key,value] of Object.entries(settings)) {
+          const range=limits[key];if(!range||!Number.isFinite(value)||value<range[0]||value>range[1])throw new RangeError('Invalid '+key);
+        }
+        Object.assign(physicsSettings,settings);
+      }),
+      setPivot:point=>atomic(()=>{
+        if(!Array.isArray(point)||point.length!==3||!point.every(Number.isFinite))throw new TypeError('Pivot needs three finite numbers');
+        pivotOffset.fromArray(point);setPivotMarkerVisible(editPivot,functions.pivotWorld());
+      }),
+      setFrame:frame=>atomic(()=>{if(!['world','local'].includes(frame))throw new TypeError('Invalid coordinate frame');coordFrame=frame;}),
+      setRotationMode:mode=>{const index=turnModes.indexOf(mode);if(index<0)throw new TypeError('Invalid rotation mode');stopMotion();currentTurnIndex=index;},
+      undo,redo,reset:()=>document.getElementById('btnResetScene').click(),
+      getStatus:()=>({
+        history:history?.status,physics:{...physicsSettings},projection:camera.isOrthographicCamera?'orthographic':'perspective',
+        fov:perspectiveFov,perfectView:functions.perfectView(),orientation:functions.orientation(),
+        rotationMode:turnModes[currentTurnIndex],pivotWorld:functions.pivotWorld().toArray(),
+        targets:managedModels.map(o=>({id:o.uuid,visible:o.visible,active:o===activeModelGroup})),symmetry:[...functions.symmetryAxes],
+        controllerPosition:{...controllerPosition},sculpt:{mode:sculptMode,radius:sculptRadius,strength:sculptStrength},
+        guide:sceneGuideRay?.visible?{origin:sceneGuideRay.position.toArray(),direction:new T.Vector3(0,1,0).applyQuaternion(sceneGuideRay.quaternion).toArray(),color:sceneGuideRay.material.color.getHex(),infinite:true}:null
+      }),
+      exportDocument:()=>captureDocument()
+    }
+  });
+  // Keyboard equivalents use existing elements and the same transform/history path.
+  for(const element of [centerPuck,trackballSocket,dialHub]){
+    element.tabIndex=0;element.setAttribute('role','slider');element.setAttribute('aria-label',element.title);
+    element.addEventListener('keydown',event=>{
+      const direction={ArrowLeft:-1,ArrowRight:1,ArrowUp:1,ArrowDown:-1}[event.key];
+      if(!direction)return;event.preventDefault();
+      atomic(()=>{
+        if(element===dialHub)updateDialUI(dialVal+direction);
+        else if(element===trackballSocket)functions.rotate(['ArrowUp','ArrowDown'].includes(event.key)?'x':'y',direction*Math.PI/180,coordFrame);
+        else functions.translate(['ArrowUp','ArrowDown'].includes(event.key)?'y':'x',direction*0.01,coordFrame);
+      });
+    });
+  }
+  for(const [id,axis] of [['petalX','x'],['petalY','y'],['petalZ','z']])document.getElementById(id).addEventListener('keydown',event=>{
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();atomic(()=>functions.translate(axis,0.01,coordFrame));vibrate('tick');}
+  });
+
+  // Plain-data boundary: no StudioEngine dependency or automatic host wiring.
+  const port = createGizmoPort({
+    readState: () => ({
+      mode: gizmoMode, subMode: subWheelMode, coordinateFrame: coordFrame,
+      model: {
+        position: activeModelGroup.position.toArray(), quaternion: activeModelGroup.quaternion.toArray(),
+        scale: activeModelGroup.scale.toArray(), visible: activeModelGroup.visible
+      },
+      camera: { yaw: cam.yaw, pitch: cam.pitch, radius: cam.r, target: cam.target.toArray(),projection:camera.isOrthographicCamera?'orthographic':'perspective',fov:perspectiveFov },
+      pivot: pivotOffset.toArray()
+    }),
+    writeState: state => {
+      stopMotion();
+      activeModelGroup.position.fromArray(state.model.position);
+      activeModelGroup.quaternion.fromArray(state.model.quaternion).normalize();
+      activeModelGroup.scale.fromArray(state.model.scale);
+      activeModelGroup.visible = state.model.visible;
+      cam.yaw = state.camera.yaw; cam.pitch = state.camera.pitch; cam.r = state.camera.radius;
+      cam.target.fromArray(state.camera.target);
+      setProjectionInternal(state.camera.projection,state.camera.fov);
+      pivotOffset.fromArray(state.pivot);
+      coordFrame = state.coordinateFrame;
+      subWheelMode = state.subMode;
+      setMode(state.mode);
+      syncDialFromModel();
+      updateCamera(); updateObjReadout();
+    }
+  });
+  Object.assign(window.PaperRocketsGizmo, {
+    version: 1, port,
+    setMode: mode => {
+      if (!['flat', '3D'].includes(mode)) throw new TypeError('Expected flat or 3D');
+      setMode(mode);
+    },
+    setSubMode: mode => {
+      if (!['joystick', 'dial', 'ball'].includes(mode)) throw new TypeError('Invalid sub-mode');
+      subWheelMode = mode; updateSubWheelModeUI();
+    }
+  });
+  window.PaperRocketsGizmo.command = (name,args=[])=>{
+    if(!Object.hasOwn(window.PaperRocketsGizmo.functions,name)||typeof window.PaperRocketsGizmo.functions[name]!=='function')throw new TypeError('Unknown gizmo command: '+name);
+    if(!Array.isArray(args))throw new TypeError('Command arguments must be an array');
+    const result=window.PaperRocketsGizmo.functions[name](...args);
+    port.poll();if(!['getStatus','exportDocument'].includes(name))port.action(name);
+    return result;
+  };
+  discWrapper.addEventListener('wheel',event=>{
+    if(!sculptMode)return;event.preventDefault();
+    sculptRadius=Math.max(0.001,Math.min(1000,sculptRadius*Math.exp(-event.deltaY*0.002)));
+    wheelStatusText.textContent=sculptMode+' · Brush radius '+sculptRadius.toFixed(2)+' m';pushHistory();
+  },{passive:false});
+  const gestureControls = '#centerPuck, .petal-btn, #pillLeft, #pillTop, #pillRight';
+  document.getElementById('gizmoCard').addEventListener('pointerdown', event => {
+    if (event.target.closest(gestureControls)) { stopMotion(); history.begin(); port.beginGesture(); }
+  }, true);
+  window.addEventListener('pointerup', () => port.releaseGesture());
+  window.addEventListener('pointercancel', () => port.cancelGesture());
+  function animate() {
+    requestAnimationFrame(animate);
+    if(cameraFlight){
+      const t=cameraFlight.duration?Math.min(1,(performance.now()-cameraFlight.start)/cameraFlight.duration):1;
+      const eased=1-Math.pow(1-t,3);cam.target.copy(cameraFlight.from).lerp(cameraFlight.to,eased);updateCamera();
+      if(t===1){cameraFlight=null;pushHistory();}
+    }
+    history.settle(!cameraFlight&&!isDraggingPuck&&!isDialDragging&&!isRollingBall&&!isRolling&&!isTimelineDragging&&!isPlayingSeq&&!puckFrictionAnim&&!ballFrictionAnim&&!dialFrictionAnim);
+    functions.syncMirrors();
+    port.poll();
+    if (subWheelMode === 'ball' && trackballRenderer && trackballScene && trackballCamera) {
+      trackballRenderer.render(trackballScene, trackballCamera);
+    }
+  }
+  onResize();
+  updateCamera();
+  setMode('flat');
+  history=new AtomicHistory({capture:captureDocument,restore:restoreDocument});
+  animate();
+  // Gizmo Viewer: drive the viewer's shared scene (does nothing when the page is opened alone)
+  // the page starts its model at 0.56 size: tell the viewer the size change since start, not the size itself
+  let vbRef = null, vbS0 = null; const vbObj = { position: null, quaternion: null, scale: { x: 1, y: 1, z: 1 } };
+  const vbModel = () => { const o = activeModelGroup; if (o !== vbRef) { vbRef = o; vbS0 = o.scale.clone(); vbObj.position = o.position; vbObj.quaternion = o.quaternion; } vbObj.scale.x = o.scale.x / vbS0.x; vbObj.scale.y = o.scale.y / vbS0.y; vbObj.scale.z = o.scale.z / vbS0.z; return vbObj; };
+  ViewerBridge.track({ object: vbModel, camera: () => camera, target: () => cam.target, hide: [], gizmo: [document.getElementById('gizmoCard')] });
+  window.dispatchEvent(new CustomEvent('paperrockets-gizmo:ready', { detail: { version: 1 } }));
+</script>
+<script>document.write('<script src="./hint-fade.js'+location.search+'"><\/script>')</script>
+</body>
+</html>

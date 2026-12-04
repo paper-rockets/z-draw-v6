@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>PaperRockets 3D Engine Studio</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-touch-callout: none;
+    }
+    body {
+      background: #101014;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      font-size: 12px;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      touch-action: none;
+    }
+    header {
+      background: #181820;
+      border-bottom: 1px solid #27273a;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      z-index: 10;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 13px;
+      color: #38bdf8;
+      letter-spacing: 0.5px;
+      margin-right: 6px;
+    }
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #20202c;
+      padding: 3px 6px;
+      border-radius: 4px;
+      border: 1px solid #2d2d42;
+    }
+    .label {
+      color: #94a3b8;
+      font-size: 11px;
+      margin-right: 2px;
+    }
+    button, select, input {
+      background: #282838;
+      color: #f1f5f9;
+      border: 1px solid #3d3d56;
+      border-radius: 3px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    button:hover, select:hover {
+      background: #343448;
+      border-color: #64748b;
+    }
+    button.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    input[type="color"] {
+      padding: 1px 2px;
+      width: 26px;
+      height: 22px;
+      cursor: pointer;
+    }
+    input[type="range"] {
+      width: 60px;
+      cursor: pointer;
+    }
+    #viewport-container {
+      position: relative;
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #141418;
+    }
+    #canvas3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    #stats-overlay {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 15, 22, 0.85);
+      border: 1px solid #27273a;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: #94a3b8;
+      pointer-events: none;
+      line-height: 1.5;
+    }
+    #stats-overlay span {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+    #help-overlay {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(15, 15, 22, 0.85);
+      border: 1px solid #27273a;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 10px;
+      color: #64748b;
+      pointer-events: none;
+    }
+    #gizmo-container {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .snap-btn-row {
+      display: flex;
+      gap: 2px;
+    }
+    .snap-btn-row button {
+      padding: 4px 6px;
+      font-size: 10px;
+    }
+    #fileInput {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="brand">PaperRockets</span>
+
+    <!-- Interaction Mode -->
+    <div class="toolbar-group">
+      <button id="btnDrawMode" class="active">Draw</button>
+      <button id="btnOrbitMode">Orbit</button>
+    </div>
+
+    <!-- Brush Profile -->
+    <div class="toolbar-group">
+      <span class="label">Brush:</span>
+      <select id="brushSelect">
+        <option value="POINTY">Pointy Ink</option>
+        <option value="RECT">Flat Marker</option>
+        <option value="CUBE">3D Box</option>
+        <option value="RIBBON">Hue Ribbon</option>
+        <option value="WIDEBRUSH">Wide Brush</option>
+      </select>
+    </div>
+
+    <!-- Style / Shading Material -->
+    <div class="toolbar-group">
+      <span class="label">Shader:</span>
+      <select id="materialSelect">
+        <option value="0">70/30 Cel</option>
+        <option value="1">Marker</option>
+        <option value="2">Screentone</option>
+        <option value="3">Glow Bloom</option>
+      </select>
+    </div>
+
+    <!-- Color & Size -->
+    <div class="toolbar-group">
+      <span class="label">Color:</span>
+      <input type="color" id="brushColor" value="#38bdf8">
+      <span class="label">Size:</span>
+      <input type="range" id="brushRadius" min="0.01" max="0.25" step="0.005" value="0.045">
+      <span class="label">Alpha:</span>
+      <input type="range" id="brushOpacity" min="0.1" max="1.0" step="0.05" value="1.0">
+    </div>
+
+    <!-- History & Actions -->
+    <div class="toolbar-group">
+      <button id="btnUndo" title="Undo (Ctrl+Z)">Undo</button>
+      <button id="btnRedo" title="Redo (Ctrl+Y)">Redo</button>
+      <button id="btnClear">Clear</button>
+    </div>
+
+    <!-- File I/O -->
+    <div class="toolbar-group">
+      <button id="btnExport">Save .rockets</button>
+      <button id="btnLoad">Load</button>
+      <input type="file" id="fileInput" accept=".rockets,.fea">
+    </div>
+
+    <!-- Quality Mode -->
+    <div class="toolbar-group">
+      <button id="btnDraftMode" class="active">120fps Draft</button>
+      <button id="btnPresentationMode">Presentation (DOF+Bloom)</button>
+    </div>
+  </header>
+
+  <div id="viewport-container">
+    <canvas id="canvas3d"></canvas>
+
+    <div id="stats-overlay">
+      FPS: <span id="statFps">60</span> | 
+      Strokes: <span id="statStrokes">0</span> | 
+      Vertices: <span id="statVerts">0</span>
+    </div>
+
+    <div id="help-overlay">
+      Left Click / Stylus: Draw | Right Drag: Orbit | Shift + Drag: Pan | Scroll: Zoom | S-Pen: 4096 Pressure
+    </div>
+
+    <div id="gizmo-container">
+      <div class="snap-btn-row">
+        <button id="snapFront">Front</button>
+        <button id="snapTop">Top</button>
+        <button id="snapRight">Right</button>
+      </div>
+      <div class="snap-btn-row">
+        <button id="btnFrame" style="flex:1;">Frame</button>
+        <button id="btnReset" style="flex:1;">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { PaperRocketsEngine } from './PaperRocketsEngine.js';
+
+    const canvas = document.getElementById('canvas3d');
+    const engine = new PaperRocketsEngine(canvas, {
+      backgroundColor: 0x141418,
+      groundGrid: true
+    });
+    window.engine = engine;
+
+    // UI Elements
+    const btnDrawMode = document.getElementById('btnDrawMode');
+    const btnOrbitMode = document.getElementById('btnOrbitMode');
+    const brushSelect = document.getElementById('brushSelect');
+    const materialSelect = document.getElementById('materialSelect');
+    const brushColor = document.getElementById('brushColor');
+    const brushRadius = document.getElementById('brushRadius');
+    const brushOpacity = document.getElementById('brushOpacity');
+    const btnUndo = document.getElementById('btnUndo');
+    const btnRedo = document.getElementById('btnRedo');
+    const btnClear = document.getElementById('btnClear');
+    const btnExport = document.getElementById('btnExport');
+    const btnLoad = document.getElementById('btnLoad');
+    const fileInput = document.getElementById('fileInput');
+    const btnDraftMode = document.getElementById('btnDraftMode');
+    const btnPresentationMode = document.getElementById('btnPresentationMode');
+
+    const snapFront = document.getElementById('snapFront');
+    const snapTop = document.getElementById('snapTop');
+    const snapRight = document.getElementById('snapRight');
+    const btnFrame = document.getElementById('btnFrame');
+    const btnReset = document.getElementById('btnReset');
+
+    const statFps = document.getElementById('statFps');
+    const statStrokes = document.getElementById('statStrokes');
+    const statVerts = document.getElementById('statVerts');
+
+    // Engine Stats Listener
+    engine.onStatsChange((stats) => {
+      statFps.textContent = stats.fps;
+      statStrokes.textContent = stats.strokeCount;
+      statVerts.textContent = stats.vertexCount.toLocaleString();
+    });
+
+    // Interaction Modes
+    btnDrawMode.addEventListener('click', () => {
+      btnDrawMode.classList.add('active');
+      btnOrbitMode.classList.remove('active');
+      engine.setMode('draw');
+    });
+
+    btnOrbitMode.addEventListener('click', () => {
+      btnOrbitMode.classList.add('active');
+      btnDrawMode.classList.remove('active');
+      engine.setMode('orbit');
+    });
+
+    // Tool Controls
+    brushSelect.addEventListener('change', (e) => engine.setBrushType(e.target.value));
+    materialSelect.addEventListener('change', (e) => engine.setMaterialMode(parseInt(e.target.value, 10)));
+    brushColor.addEventListener('input', (e) => engine.setColor(e.target.value));
+    brushRadius.addEventListener('input', (e) => engine.setBaseRadius(parseFloat(e.target.value)));
+    brushOpacity.addEventListener('input', (e) => engine.setOpacity(parseFloat(e.target.value)));
+
+    // Quality Modes
+    btnDraftMode.addEventListener('click', () => {
+      btnDraftMode.classList.add('active');
+      btnPresentationMode.classList.remove('active');
+      engine.setPresentationMode(false);
+    });
+
+    btnPresentationMode.addEventListener('click', () => {
+      btnPresentationMode.classList.add('active');
+      btnDraftMode.classList.remove('active');
+      engine.setPresentationMode(true);
+    });
+
+    // History
+    btnUndo.addEventListener('click', () => engine.undo());
+    btnRedo.addEventListener('click', () => engine.redo());
+    btnClear.addEventListener('click', () => {
+      if (confirm('Clear all strokes in the scene?')) {
+        engine.clear();
+      }
+    });
+
+    // Cardinal Snapping
+    snapFront.addEventListener('click', () => engine.snapView('front'));
+    snapTop.addEventListener('click', () => engine.snapView('top'));
+    snapRight.addEventListener('click', () => engine.snapView('right'));
+    btnFrame.addEventListener('click', () => engine.frameView());
+    btnReset.addEventListener('click', () => engine.resetView());
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
+        e.preventDefault();
+        if (e.shiftKey) engine.redo();
+        else engine.undo();
+      } else if ((e.ctrlKey || e.metaKey) && e.key === 'y') {
+        e.preventDefault();
+        engine.redo();
+      } else if (e.key === 'd' || e.key === 'D') {
+        btnDrawMode.click();
+      } else if (e.key === 'o' || e.key === 'O') {
+        btnOrbitMode.click();
+      } else if (e.key === 'f' || e.key === 'F') {
+        engine.frameView();
+      }
+    });
+
+    // File Save (.rockets)
+    btnExport.addEventListener('click', () => {
+      const bytes = engine.exportFile('PaperRockets Artwork');
+      const blob = new Blob([bytes], { type: 'application/octet-stream' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `paperrockets_${Date.now()}.rockets`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // File Load
+    btnLoad.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const buffer = await file.arrayBuffer();
+      try {
+        const parsed = engine.loadFile(buffer);
+        alert(`Loaded: ${parsed.title || file.name} (${parsed.strokes.length} strokes)`);
+      } catch (err) {
+        alert(`Failed to load file: ${err.message}`);
+      }
+      fileInput.value = '';
+    });
+
+    // Drag and Drop File Support
+    window.addEventListener('dragover', (e) => e.preventDefault());
+    window.addEventListener('drop', async (e) => {
+      e.preventDefault();
+      const file = e.dataTransfer.files[0];
+      if (file && (file.name.endsWith('.rockets') || file.name.endsWith('.fea'))) {
+        const buffer = await file.arrayBuffer();
+        try {
+          const parsed = engine.loadFile(buffer);
+          alert(`Loaded: ${parsed.title || file.name} (${parsed.strokes.length} strokes)`);
+        } catch (err) {
+          alert(`Failed to load file: ${err.message}`);
+        }
+      }
+    });
+
+    // Pre-populate with demo artwork so the scene starts alive
+    setTimeout(() => {
+      engine.addDemoArtwork();
+    }, 100);
+  </script>
+</body>
+</html>

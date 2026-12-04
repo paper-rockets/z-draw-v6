@@ -1,0 +1,141 @@
+/* ===== TACTILE GIZMO: THE WHEEL'S LOOK (colours and motion borrowed from the app's old navigator) =====
+   Visuals only. Loaded after theme.css. Edit the values here to tune the wheel. */
+
+:root {
+  /* axis colours: the old navigator's dark-theme tones */
+  --ax-y: #84c94f;   /* up and down */
+  --ax-x: #e8697c;   /* left and right */
+  --ax-z: #5e9ff0;   /* depth */
+
+  /* the old navigator's warm neutrals */
+  --wh-ink: #f2ede6;
+  --wh-ink-60: rgba(242, 237, 230, 0.66);
+  --wh-btn: rgba(255, 255, 255, 0.07);
+  --wh-btn-on: rgba(255, 255, 255, 0.16);
+  --wh-edge: rgba(255, 255, 255, 0.14);
+  --wh-hub: rgba(46, 44, 41, 0.96);
+  --wh-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  --wh-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* disc: warm dark, thin light edge, one soft shadow (no heavy black drop) */
+.disc-wrapper,
+.disc-wrapper.mode-3d {
+  background: radial-gradient(circle at 45% 40%, #34312d 0%, #262421 62%, #1c1a18 100%);
+  border: 1px solid var(--wh-edge);
+  box-shadow: var(--wh-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* centre ball: warm white like the old hub text, softer shadow */
+.center-puck {
+  background: radial-gradient(circle at 36% 30%, #fbf8f3 0%, #eee8de 55%, #d3cbbe 100%);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.7), inset 0 -3px 6px rgba(0, 0, 0, 0.14);
+  color: #2b2722;
+  transition: transform 180ms var(--wh-ease), box-shadow 180ms var(--wh-ease);
+}
+.center-puck.dragging { box-shadow: 0 0 22px rgba(242, 237, 230, 0.5), 0 10px 24px rgba(0, 0, 0, 0.5); }
+
+/* axis pills: the old navigator's tones with a soft top highlight and the same lift on press */
+.petal-btn {
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 180ms var(--wh-ease), filter 180ms var(--wh-ease);
+}
+
+/* spacing: the pills sit a little further out so there is a small gap to the ball (about 4px). Raise the three numbers for more air, lower them to touch. */
+.petal-y { top: -34px; }
+.petal-x { left: -34px; }
+.petal-z { right: -34px; }
+
+/* rim handles: quiet glass-free buttons; the selected one is a lighter fill, not a white blaze */
+.disc-pill {
+  background: var(--wh-btn);
+  border: 1px solid var(--wh-edge);
+  color: var(--wh-ink-60);
+  box-shadow: none;
+  transition: background-color 180ms var(--wh-ease), border-color 180ms var(--wh-ease), color 180ms var(--wh-ease), transform 180ms var(--wh-ease);
+}
+.disc-pill:hover { background: var(--wh-btn-on); color: var(--wh-ink); filter: none; }
+.disc-pill:active { transform: scale(0.96); filter: none; }
+.disc-pill.active {
+  background: var(--wh-btn-on) !important;
+  border-color: var(--wh-ink-60) !important;
+  color: var(--wh-ink) !important;
+  box-shadow: none !important;
+}
+.disc-pill.active .pill-bar-h,
+.disc-pill.active .pill-bar-v { background: var(--wh-ink) !important; }
+
+/* the axis switcher when 3D is on: lighter fill like the rim handles, no white blaze */
+.action-space-btn.active-3d {
+  background: var(--wh-btn-on);
+  color: var(--wh-ink);
+  border-color: var(--wh-ink-60);
+  box-shadow: none;
+}
+
+/* motion: modes fade and settle in (0.18 to 0.28 s, the old navigator's easing) instead of snapping */
+@keyframes wh-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+.petals-layer.show,
+.dial-layer.show,
+.trackball-layer.show { animation: wh-in 240ms var(--wh-ease); }
+.trackball-socket { transition: box-shadow 180ms var(--wh-ease); }
+.trackball-socket.dragging { box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--wh-ink-60); }
+
+@media (prefers-reduced-motion: reduce) {
+  .petals-layer.show, .dial-layer.show, .trackball-layer.show { animation: none; }
+}
+
+/* Follow the app's shared Light / Grey / Dark palette. */
+:root {
+  --wh-ink: var(--zd-m-ink);
+  --wh-ink-60: var(--zd-m-muted);
+  --wh-btn: var(--zd-m-surface-2);
+  --wh-btn-on: var(--zd-m-accent-soft);
+  --wh-edge: var(--zd-m-line);
+  --wh-shadow: var(--zd-m-shadow);
+  --gz-surface-hi: var(--zd-m-accent-soft);
+  --gz-accent-strong: var(--zd-m-accent);
+  --gz-accent-soft: var(--zd-m-accent);
+  --gz-accent-glow: var(--zd-m-accent-soft);
+}
+.disc-wrapper, .disc-wrapper.mode-3d {
+  background: radial-gradient(circle at 40% 35%, var(--zd-m-surface), var(--zd-m-surface-2));
+  border-color: var(--zd-m-line);
+  box-shadow: var(--zd-m-shadow);
+}
+.pill-bar-h, .pill-bar-v { background: var(--zd-m-muted); }
+.action-space-btn, .action-space-btn.active-3d {
+  background: var(--zd-m-surface);
+  border-color: var(--zd-m-line);
+  color: var(--zd-m-ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.action-space-btn:hover, .action-space-btn.active-3d:hover {
+  background: var(--zd-m-surface-2);
+  border-color: var(--zd-m-line);
+  color: var(--zd-m-ink);
+}
+.wheel-status-pill { color: var(--zd-m-ink); font-size: 14px; }
+#deltaHud { color: var(--zd-m-ink); font-size: 15px; }
+.ctrl-btn, .coord-readout, .coord-label, .timeline-title { color: var(--zd-m-ink); }
+.ctrl-btn.primary { color: var(--zd-m-on-accent); }
+.shot-chip.active { color: var(--zd-m-ink); }
+.disc-pill:focus-visible,
+.action-space-btn:focus-visible { outline: 2px solid var(--zd-m-ink); outline-offset: 3px; }
+
+/* Lock (the top pill in Flat Screen): a padlock that is open when off and shut + filled when on, so the state is always visible. */
+.pill-lock { display: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pill-lock-arc-open { display: block; }
+.pill-lock-arc-shut { display: none; }
+.disc-pill.is-lock .pill-bar-h { display: none; }
+.disc-pill.is-lock .pill-lock { display: block; }
+.disc-pill.is-lock.is-locked .pill-lock-arc-open { display: none; }
+.disc-pill.is-lock.is-locked .pill-lock-arc-shut { display: block; }
+.disc-pill.is-lock.is-locked .pill-lock-body { fill: currentColor; }
+.disc-pill.is-lock.is-locked {
+  background: var(--wh-ink) !important;
+  border-color: var(--wh-ink) !important;
+  color: #1b1d21 !important;
+}

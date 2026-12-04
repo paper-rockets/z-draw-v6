@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Pen button test</title>
+<style>
+  html, body { margin: 0; background: #fff; color: #000; font: 16px/1.35 monospace; }
+  body { padding: 8px; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .row { display: flex; gap: 8px; margin-bottom: 8px; }
+  button { font: inherit; padding: 12px 10px; flex: 1; }
+  button.on { background: #000; color: #fff; }
+  #pad { height: 260px; border: 2px solid #000; padding: 8px; margin-bottom: 8px; font-size: 18px; }
+  #result { border: 1px solid #000; padding: 8px; margin-bottom: 8px; white-space: pre-wrap; word-break: break-word; font-size: 15px; }
+  #log { border: 1px solid #000; padding: 4px; white-space: pre-wrap; word-break: break-all; font-size: 13px; max-height: 40vh; overflow: auto; }
+</style>
+</head>
+<body>
+<div class="row">
+  <button type="button" data-step="1">1 Hover + button</button>
+  <button type="button" data-step="2">2 Hold button + touch</button>
+  <button type="button" data-step="3">3 Normal line</button>
+</div>
+<div id="pad">Tap a test button above, then do what it says here in this box.</div>
+<div id="result">Results appear here.</div>
+<div id="log"></div>
+<script>
+  const pad = document.getElementById('pad');
+  const result = document.getElementById('result');
+  const log = document.getElementById('log');
+  const steps = {
+    1: 'TEST 1: hold the pen just ABOVE this box (not touching) and press the side button 3 times. Did a Samsung menu pop up? Remember it.',
+    2: 'TEST 2: HOLD the side button down, then tap this box with the pen 3 times, then draw a short line while still holding the button.',
+    3: 'TEST 3: draw a normal line here, no button.',
+  };
+  const results = {};
+  let step = 0;
+  let s = null;
+  const fresh = () => ({ penDown: 0, penMoves: 0, buttonsSeen: {}, buttonSeen: {}, sideButton: 0, contextmenu: 0, auxclick: 0, keys: [], blur: 0, otherTypes: {}, maxPressure: 0, hoverMoves: 0 });
+  const add = (text) => { log.textContent = (performance.now() / 1000).toFixed(2) + ' ' + text + '\n' + log.textContent.slice(0, 15000); };
+  const show = () => {
+    const lines = [];
+    for (const k of [1, 2, 3]) {
+      const r = results[k];
+      if (!r) { lines.push('Test ' + k + ': not done'); continue; }
+      lines.push('Test ' + k + ': side button signal = ' + (r.sideButton ? 'YES (' + r.sideButton + ')' : 'NO') +
+        ' | pen touches ' + r.penDown + ' | hover moves ' + r.hoverMoves +
+        ' | buttons values ' + JSON.stringify(r.buttonsSeen) + ' | button values ' + JSON.stringify(r.buttonSeen) +
+        ' | contextmenu ' + r.contextmenu + ' | auxclick ' + r.auxclick + ' | keys ' + (r.keys.join(',') || 'none') +
+        ' | page lost focus ' + r.blur + ' | other pointer types ' + JSON.stringify(r.otherTypes) + ' | max pressure ' + r.maxPressure.toFixed(2));
+    }
+    result.textContent = lines.join('\n\n');
+  };
+  document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
+    step = Number(b.dataset.step);
+    s = results[step] = fresh();
+    document.querySelectorAll('[data-step]').forEach((x) => x.classList.toggle('on', x === b));
+    pad.textContent = steps[step];
+    log.textContent = '';
+    show();
+  }));
+  const note = (e) => {
+    if (!s) return;
+    if (e.pointerType !== 'pen') s.otherTypes[e.pointerType] = (s.otherTypes[e.pointerType] || 0) + 1;
+    s.buttonsSeen[e.buttons] = (s.buttonsSeen[e.buttons] || 0) + 1;
+    s.buttonSeen[e.button] = (s.buttonSeen[e.button] || 0) + 1;
+    if ((e.buttons & 2) || (e.buttons & 32) || e.button === 2 || e.button === 5) s.sideButton++;
+    if (e.pressure > s.maxPressure) s.maxPressure = e.pressure;
+  };
+  let lastKey = '';
+  ['pointerdown', 'pointerup', 'pointercancel'].forEach((type) => window.addEventListener(type, (e) => {
+    if (e.target.closest && e.target.closest('button')) return;
+    if (s && type === 'pointerdown' && e.pointerType === 'pen') s.penDown++;
+    note(e);
+    add(type + ' ' + e.pointerType + ' button=' + e.button + ' buttons=' + e.buttons + ' pressure=' + e.pressure.toFixed(2));
+    show();
+  }, true));
+  window.addEventListener('pointermove', (e) => {
+    note(e);
+    if (s && e.pointerType === 'pen') { s.penMoves++; if (e.buttons === 0 || e.buttons === 2 || e.buttons === 32) s.hoverMoves++; }
+    const key = e.pointerType + ':' + e.button + ':' + e.buttons;
+    if (key !== lastKey) { lastKey = key; add('move ' + e.pointerType + ' button=' + e.button + ' buttons=' + e.buttons); show(); }
+  }, true);
+  ['contextmenu', 'auxclick'].forEach((type) => window.addEventListener(type, (e) => {
+    if (type === 'contextmenu') e.preventDefault();
+    if (s) s[type]++;
+    add(type + ' button=' + e.button);
+    show();
+  }, true));
+  ['keydown', 'keyup'].forEach((type) => window.addEventListener(type, (e) => {
+    if (s && type === 'keydown') s.keys.push(e.key + '/' + e.keyCode);
+    add(type + ' key=' + e.key + ' keyCode=' + e.keyCode);
+    show();
+  }, true));
+  window.addEventListener('blur', () => { if (s) s.blur++; add('PAGE LOST FOCUS (a system menu opened?)'); show(); });
+  add('ready. ' + navigator.userAgent);
+</script>
+</body>
+</html>
